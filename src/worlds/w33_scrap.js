@@ -377,7 +377,48 @@ function w33l2(){
   B.door(239,2,'d').coinBox(242,2,243,4).plat(245,3,3,'y',5,1).row(250,9,'====').drop(252,10).coins(250,10,2).row(254,5,'?L?');
   return B.L;
 }
-function w33l3(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 33-3: Button Relay. Dusk in the laser sheds, the lamps coming on. Timed buttons everywhere: each one puts the red
+   beams out and brings the blue blocks for a few seconds, ticking. A grid to run through; a blue bridge to run across;
+   a relay of buttons, each winding the clock afresh for the next stretch of beams; a blue stair that falls away; and a
+   bridge under beams that blink by themselves. A wall to the sky, and doors through it. Drops: in the first grid; at
+   the top of the blue stair; behind a grid in the room through the second door. For Tumble, a cracked door; for Pogo, a
+   girder seven up; for Pip, coins far out over the last pit. */
+function w33l3(){
+  const B=LevelBuilder(270,'scrap');
+  B.room(0,244).room(247,269,0,15,true);
+  B.ground(0,44).ground(57,139).ground(152,244);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('scrapRat',14);
+  /* the first button: through a grid of red beams, and over a blue bridge */
+  B.sign(19,'A button puts the red beams out and brings the blue blocks, for a while. Run!');
+  B.button(22,2,6).fill(26,9,40,9,HARD).laser(27,9,'d',7,0,0,{sw:'red'}).laser(31,9,'d',7,0,0,{sw:'red'}).laser(35,9,'d',7,0,0,{sw:'red'}).laser(39,9,'d',7,0,0,{sw:'red'}).drop(33,3).coins(28,3,2).coins(36,3,2);
+  B.button(42,2,4).row(45,2,'UUUUUUUUUUUU').coins(47,5,8);
+  B.row(60,6,'I').enemy('scrapWelder',64).enemy('drone',72,4.5,{ry:2});
+  /* the relay: each button winds the clock for the next stretch of beams */
+  B.sign(76,'Each button winds the clock again. Keep going!');
+  B.fill(81,9,103,9,HARD).button(78,2,3).laser(82,9,'d',7,0,0,{sw:'red'}).laser(86,9,'d',7,0,0,{sw:'red'}).laser(90,9,'d',7,0,0,{sw:'red'});
+  B.button(93,2,3).laser(97,9,'d',7,0,0,{sw:'red'}).laser(101,9,'d',7,0,0,{sw:'red'}).coins(83,3,3).coins(98,3,2);
+  B.checkpoint(108).row(111,5,'?M?');
+  /* a blue stair that is only there while the button ticks, up to a girder and the second drop */
+  B.button(116,2,5).row(119,4,'UU').row(122,7,'UU').row(125,10,'UU').row(128,12,'HHH').drop(129,14).coins(119,6,2).coins(122,9,2);
+  /* for Pogo: a girder seven up */
+  B.row(133,8,'===').coins(133,9,3);
+  /* a blue bridge under beams that blink by themselves */
+  B.button(137,2,8).row(140,2,'UUUUUUUUUUUU').fill(142,9,149,9,HARD).laser(143,9,'d',6,3,0,{duty:0.4}).laser(147,9,'d',6,3,1.5,{duty:0.4});
+  /* for Pip: coins far out over the pit */
+  B.coins(142,12,6);
+  B.enemy('scrapWelder',160).enemy('scrapRat',168).row(164,5,'B?B');
+  /* a wall to the sky, and a door through it */
+  B.door(176,2,'a').fill(179,2,180,15,HARD).door(183,2,'a').enemy('drone',190,4.5,{ry:2});
+  B.door(194,2,'b').enemy('volt',200);
+  /* for Tumble: a cracked door, and a store of coins behind it */
+  B.fill(206,2,211,4,HARD).clear(207,2,210,3).cracked(206,2,206,3).coinBox(207,2,210,3).coins(207,5,4);
+  B.enemy('scrapRat',215);
+  B.goal(222);
+  /* the room through the second door: a button, a grid, and the third drop behind it */
+  B.fill(245,2,246,15,GROUND).fill(247,2,247,15,HARD).fill(269,2,269,15,HARD).ground(247,269);
+  B.door(250,2,'b').button(253,2,4).fill(256,9,265,9,HARD).laser(257,9,'d',7,0,0,{sw:'red'}).laser(260,9,'d',7,0,0,{sw:'red'}).laser(263,9,'d',7,0,0,{sw:'red'}).drop(266,3).coinBox(258,2,259,3).row(252,6,'?L?');
+  return B.L;
+}
 function w33l4(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w33l5(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
