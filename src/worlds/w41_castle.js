@@ -300,9 +300,9 @@ THEMES.castle={ music:'castle', air:'embers', w41:0,
     /* the land behind the shelf, the lava moat at the foot of the wall, the wall with its banners and torches */
     far.push([-90,-12,-190,W+180,13.4,184,'#2e2a3c']);
     gf.push([-60,1.42,-7.6,W+120,0.06,1.6,W41_LAVA],[-60,1.46,-7.3,W+120,0.04,0.5,W41_HOT]);
-    w41fWall(far,-60,W+60,-11,1.4,6.5,2.4,'#4a4660',R);
-    for(let x=-40;x<W+40;x+=16){ const bx=x+R()*2; w41fBanner(far,gf,bx,7,-8.58,3.8);
-      const tx=bx+8; far.push([tx-0.15,4.4,-8.7,0.3,0.9,0.3,'#3a3648']); gf.push([tx-0.3,5.3,-8.7,0.6,0.7,0.4,'#ff9a2e'],[tx-0.15,6,-8.6,0.3,0.4,0.3,'#ffe14d']); w41Lamp(tx,5.6,-7.4,1.5,0xff9a3a,9); }
+    w41fWall(far,-60,W+60,-11,1.4,4.4,2.4,'#4a4660',R);
+    for(let x=-40;x<W+40;x+=16){ const bx=x+R()*2; w41fBanner(far,gf,bx,5.4,-8.58,3);
+      const tx=bx+8; far.push([tx-0.15,3.3,-8.7,0.3,0.9,0.3,'#3a3648']); gf.push([tx-0.3,4.2,-8.7,0.6,0.7,0.4,'#ff9a2e'],[tx-0.15,4.9,-8.6,0.3,0.4,0.3,'#ffe14d']); w41Lamp(tx,4.5,-7.4,1.5,0xff9a3a,9); }
     for(let x=-40+R()*20;x<W+40;x+=34+R()*20) w41fTower(S,R,x,-12.5,1.4,9+R()*4,4.2,'#4e4a64',look===4?'#5a1838':'#5a2a5a');
     /* the keep, far off, and its towers; mountains on the skyline */
     const kx=W*(L0.keep===undefined?0.7:L0.keep);

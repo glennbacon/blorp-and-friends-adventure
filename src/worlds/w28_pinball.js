@@ -485,7 +485,7 @@ function w28l5(){
   /* a field of bumpers over the drain, a Tilt-bob swinging over it; for Pip, coins far out */
   B.bumper(128,3).bumper(132,4).bumper(136,3).bumper(140,4).coins(132,7,1).coins(140,7,1).enemy('pinTilt',134,14,{len:5.5,amp:0.9,sp:1.4}).coins(126,13,16);
   /* the ramp up to the top rail and the second drop */
-  B.sign(147,'Ramp!').boost(150,156,1).row(160,8,'=====').drop(162,9).coins(160,9,1).coins(164,9,1);
+  B.sign(147,'Ramp!').boost(150,156,1).row(157,4,'HH').row(160,7,'=====').drop(162,8).coins(160,8,1).coins(164,8,1);
   /* the jackpot run: two buttons, two bridges, a Magnet over the first */
   B.sign(163,'The jackpot run! Press, run, press!').button(167,2,4).row(171,2,'UUUUUUUUU').button(181,3,4).row(184,2,'UUUUUUUUU');
   B.enemy('pinMagnet',175,9,{pull:12}).coins(172,4,7).coins(185,4,7);
