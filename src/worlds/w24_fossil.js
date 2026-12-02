@@ -455,11 +455,11 @@ function w24l3(){
 /* 24-4: Behind the Falls. A cave behind the water, dim, lit by amber and by the daylight that comes through the falls.
    Stalactites that shiver and drop; a creeper to swing over the underground river; the spray behind the falls,
    rising in bubbles to a high road over a flooded gallery where piranhas patrol (fall in, and swim to a gap to leap
-   back up); bone scales over the river; a chimney up into the light with a geyser in it; and a tar wall to kick up. */
+   back up); bone scales over the river; a chimney up into the light with a geyser in it; and a tar wall to kick up, out into the open at the end. */
 function w24l4(){
   const B=LevelBuilder(254,'fossil');
   B.room(0,225).room(230,253,0,15,true);
-  B.fill(0,12,225,15,GROUND).clear(140,12,160,15);
+  B.fill(0,12,193,15,GROUND).clear(140,12,160,15);
   B.ground(0,36).ground(50,55).ground(56,90).ground(91,104).ground(116,117).ground(130,177).ground(178,205,9).ground(206,225);
   B.sign(4,'Behind the falls. Mind the roof!').coins(8,3,3).row(11,5,'?M?').enemy('bones',16);
   B.sign(19,'Stalactites shiver, then drop. Tease them down, or run under.');
@@ -474,7 +474,7 @@ function w24l4(){
   B.checkpoint(96).row(100,5,'?M?');
   /* bone scales over the river: the pan stood on sinks, the other rises */
   B.sign(103,'Bone scales! Jump from the sinking pan to the rising one.');
-  B.scales(106,3,111,3,3,3).scales(119,3,124,3,3,3).enemy('fossilPiranha',114,2,{rise:4}).enemy('fossilPiranha',127.5,2,{rise:4,phase:0.7});
+  B.scales(106,5,111,5,3,3).scales(119,5,124,5,3,3).enemy('fossilPiranha',114,2,{rise:4}).enemy('fossilPiranha',127.5,2,{rise:4,phase:0.7});
   /* for Tumble: a cracked door into a cache of coins */
   B.fill(133,2,137,4,HARD).clear(134,2,136,3).cracked(133,2,133,3).coinBox(134,2,136,3);
   /* the chimney into the light: a geyser to a ledge with the second drop, and a pipe */

@@ -461,7 +461,7 @@ function w27l3(){
   B.sign(5,'The ink is rising! Climb!').coins(2,3,2).row(6,5,'?M?').enemy('paperFortune',15);
   B.row(11,5,'=====').row(18,8,'=====').row(25,11,'======').drop(20,12).coins(12,7,3);
   B.fill(32,2,37,4,HARD).clear(33,2,36,3).cracked(32,2,32,3).coinBox(33,2,36,3);
-  B.fill(1,14,32,14,HARD).row(33,14,'======');
+  B.fill(1,14,28,14,HARD).row(29,14,'==========');
   /* the second floor: a chimney of sticky tape on the left; the door to the filing room on the right */
   B.door(36,15,'w27d').enemy('paperHopper',24,15).coins(27,16,3);
   B.sign(11,'Sticky tape! Kick up between the strips.',15);
