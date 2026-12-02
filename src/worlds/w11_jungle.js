@@ -404,7 +404,49 @@ function w11l2(){
   B.warp(221,2,'in',true).coinBox(225,3,228,4).pod(231,2,0,22).row(229,11,'=====').drop(231,13).coins(229,12,2).row(238,5,'?L?').warp(245,2,'out');
   return B.L;
 }
-function w11l3(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 11-3: The Temple Stair. A golden afternoon, and the long climb up the face of the temple, tier upon tier, back and
+   forth: steps of crumbling stone, a cannon up to the next tier, a bridge that falls away behind, a shaft to kick up,
+   a rope across a broken terrace, and a cannon over the lip of the top. A fall only costs a tier. */
+function w11l3(){
+  const H=52, B=LevelBuilder(100,'jungle',H);
+  B.room(0,71,0,H-1).room(76,99,0,13,true);
+  B.ground(0,71).fill(0,17,1,H-1,HARD);
+  /* the foot of the temple */
+  B.sign(3,'Up the temple! Old stones crumble: keep moving.');
+  B.coins(4,3,3).row(7,5,'?M?').enemy('snippy',30);
+  B.row(13,5,'KKK');
+  /* for Rocko: a bed of spikes under the first tier, with coins on it */
+  B.spikes(40,50,2).coins(40,3,11);
+  /* tier one: a cannon up to tier two */
+  B.fill(19,7,71,8,GROUND);
+  B.fill(23,9,27,11,HARD).clear(24,9,26,10).cracked(27,9,27,10).coinBox(24,9,26,10);
+  B.enemy('copycat',34,9).drop(42,11).coins(40,10,5).enemy('ribbit',52,9);
+  B.pod(66,9,-25,24).coinCol(62,14,3);
+  /* tier two: a crumbling bridge, then the shaft at the far end */
+  B.fill(0,15,30,16,GROUND).row(31,16,'KKKKKKK').fill(38,15,56,16,GROUND);
+  B.enemy('jungleToucan',34,22,{rx:4}).enemy('boing',46,17).coins(32,18,5);
+  B.sign(10,'Kick up the shaft: jump at one wall, then at the other.',17);
+  B.fill(6,20,6,23,HARD);
+  /* tier three: the halfway flag, a Swingabout, a Prickle on a pedestal, and a rope across the broken terrace */
+  B.fill(6,24,40,25,GROUND).fill(52,24,71,25,GROUND);
+  B.checkpoint(10,26).row(14,29,'?M?');
+  B.enemy('jungleSwinger',25,32,{len:4,sp:1.8});
+  B.fill(33,26,34,27,HARD).enemy('prickle',33,28);
+  B.vine(46,32,5).coins(44,30,5).drop(46,30);
+  B.row(67,29,'KK').row(64,32,'KK');
+  /* tier four: a pipe to the drum room, and a cannon up over the lip */
+  B.fill(20,33,62,34,GROUND);
+  B.warp(55,2,'in',false,35).warp(50,3,'out',true,35);
+  B.enemy('jungleToucan',40,40,{rx:5}).enemy('copycat',36,35).row(28,38,'?B?');
+  B.pod(21,35,25,26).coinCol(24,40,3);
+  /* the top */
+  B.fill(30,42,71,43,GROUND).row(33,48,'?L?').enemy('boing',38,44);
+  B.goal(47,44);
+  /* the drum room inside the temple: a cannon up to the drum with the third drop */
+  w11Hut(B,76,99,H).fill(77,14,98,H-1,HARD);
+  B.warp(78,2,'in',true).coinBox(82,3,85,4).pod(88,2,0,20).row(86,10,'=====').drop(88,11).coins(86,11,2).row(92,5,'?m?').warp(95,2,'out');
+  return B.L;
+}
 function w11l4(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w11l5(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 

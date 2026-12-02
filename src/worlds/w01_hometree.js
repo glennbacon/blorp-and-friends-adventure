@@ -440,7 +440,7 @@ function w01l4(){
   B.checkpoint(108);
   B.row(112,5,'?F?').enemy('puff',120,6,{rx:3});
   /* two ropes again, a stump to catch your breath on, and one more */
-  B.vine(133,10,6).vine(142,10,6,0.9,1.7,1.2).coins(132,4,2).coins(141,4,2).vine(159,10,6).coins(158,4,2);
+  B.vine(132,10,6).vine(141,10,6,0.9,1.7,1.2).coins(131,4,2).coins(140,4,2).vine(159,10,6).coins(158,4,2);
   /* for Pip: coins far out over the drop */
   B.coins(126,9,6);
   B.row(167,6,'===').enemy('hometreeBandit',168,7).enemy('balloon',171,5).coins(170,10,3);

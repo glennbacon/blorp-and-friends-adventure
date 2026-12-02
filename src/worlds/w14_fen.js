@@ -403,7 +403,36 @@ function w14l4(){
   B.goal(231);
   return B.L;
 }
-function w14l5(){ const B=LevelBuilder(64,'fen'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 14-5: King Croak's Court. The King's night, under a great green-gold moon. The way in by lantern light: pads, a
+   Dozy and a ring of Wisps, a creeper over the moat, swamp gas up to the high walk where the second drop is kept, two
+   frogs glaring at each other across a gap, and a bank with a cracked lid over a hollow (a pipe out of it comes up
+   further on). Then in under the gate to his pond, walled to the sky. */
+function w14l5(){
+  const B=LevelBuilder(200,'fen'); B.liquid(1.5).set('dark',0.45);
+  B.ground(0,24).ground(41,60).ground(75,107).ground(112,199);
+  w14Lamps(B,[4,12,20,[28,1.2],[36,1.2],44,54,[67,1.2],79,90,101,[110,1.2],116,[128,7],140,150,158,170,182,192]);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('ribbit',18);
+  B.fall(26,2,2).fall(30,2,2).fall(34,2,2).fall(38,2,2).enemy('fenGulper',32.5,2,{rise:3,phase:0.6}).drop(30.5,5).coins(26,4,2).coins(38,4,2);
+  B.enemy('fenDozy',46,2,{rx:2}).row(50,5,'B?B').row(56,6,'?').enemy('wisp',56,6.4,{rx:2.3,ry:2.3,sp:1.1}).enemy('wisp',56,6.4,{rx:2.3,ry:2.3,sp:1.1,phase:Math.PI/1.1});
+  /* the moat, and a creeper over it; for Pip, coins high over it */
+  B.vine(67,10,6).enemy('fenGulper',70,2,{rise:3,phase:1}).coins(62,12,10);
+  /* gas up to the high walk and the second drop */
+  B.geyser(81,2,8,4.5).coinCol(81,4,4).row(83,9,'=====').coins(83,10,2).drop(87,10).enemy('buzz',92,7);
+  B.enemy('ribbit',96).checkpoint(100).row(104,5,'?M?');
+  /* two frogs across a gap */
+  B.enemy('ribbit',105).enemy('ribbit',114);
+  /* a bank with a cracked lid; down in the hollow, the third drop and a pipe out */
+  B.ground(122,135,7).clear(124,2,133,5).cracked(128,6,129,6).drop(125,2).coins(126,2,2).warp(131,2,'w14h');
+  B.sign(119,'A cracked lid! Press {down} in the air to pound through it.');
+  /* for Blorp: a lone post on a block */
+  B.row(140,5,'BHB').fill(141,6,141,13,HARD).coinCol(141,14,2);
+  B.warp(144,3,'w14h',true).enemy('gloop',149).row(152,5,'?L?').row(155,5,'?M?');
+  B.sign(158,'King Croak! Jump his tongue, dodge his leap, and stomp him while he is winded.');
+  /* the King's pond: in under the gate, stone to the sky at the far end */
+  B.fill(162,5,162,15,HARD).fill(196,2,199,15,HARD);
+  B.boss(188,164,194,12,'croak');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* King Croak's throne: a great stump with a lily for a cushion, a crown carved on its back, and a torch each side */

@@ -414,7 +414,7 @@ function w10l1(){
   B.row(173,6,'H=====H').row(173,7,'H').row(179,7,'H').enemy('spikit',176,7).coins(174,8,5);
   B.enemy('foghornLobster',172).enemy('volt',186,2,{phase:1.2});
   /* for Blorp: a lone pillar of rock */
-  B.fill(183,2,183,12,HARD).coinCol(183,13,2);
+  B.row(182,5,'?H?').fill(183,6,183,12,HARD).coinCol(183,13,2);
   B.warp(190,2,'w10a').warp(195,3,'w10b',true);
   B.stairs(198,5).fill(203,2,203,6,HARD);
   B.goal(208);
@@ -456,7 +456,7 @@ function w10l2(){
   /* for Tumble: a cracked rock with a cache in it */
   B.ground(188,193,5).clear(189,2,192,3).cracked(188,2,188,3).coinBox(189,2,192,3).enemy('foghornLobster',197);
   /* for Blorp: a lone mooring post */
-  B.fill(201,2,201,12,HARD).coinCol(201,13,2);
+  B.row(200,5,'?H?').fill(201,6,201,12,HARD).coinCol(201,13,2);
   B.stairs(204,5).fill(209,2,209,6,HARD);
   B.goal(214);
   /* the hold of the wreck: dark and dripping, crates to climb, and the last drop up in the rafters */

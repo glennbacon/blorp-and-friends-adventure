@@ -418,7 +418,45 @@ function w16l4(){
   B.warp(125,2,'s',true).coinBox(129,3,131,4).row(134,2,'J').coinCol(134,5,3).row(136,8,'====').drop(138,9).coins(136,9,2).row(141,5,'?L?').warp(144,2,'t');
   return B.L;
 }
-function w16l5(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 16-5: The Great Mouth. The green cavern of the giant mushrooms, and the way out at last, toward the sunrise:
+   a long chain of caps over the goo with Battys about, a timed bridge to run for, ropes of silk over the widest
+   lake, a cap that only a pound throws high enough for the second drop, Glow-worms and Sporelings all the way, and the cave mouth opening onto the morning. */
+function w16l5(){
+  const B=LevelBuilder(290,'grotto');
+  B.room(0,261); w16Hut(B,266,289);
+  B.ground(0,30).ground(59,84).ground(104,124).ground(151,183).ground(200,261);
+  w16Roof(B,0,231).clear(187,12,193,14).set('grottoOpen',232).set('dark',0.4).set('lightR',5.5);
+  B.sign(4,'The great cavern! The way out is near.');
+  B.coins(7,3,3).row(11,5,'?M?').enemy('grottoToddle',18).enemy('grottoSporeling',25);
+  /* a chain of caps over the goo, at all heights; the first drop over the fourth */
+  B.row(34,2,'J').row(39,4,'J').row(44,3,'J').row(49,5,'J').row(54,3,'J').drop(49,10).enemy('batty',42,8.5,{rx:3,ry:0.5}).enemy('batty',53,9,{rx:2,ry:0.6,phase:2});
+  /* for Pip: coins far out over the caps */
+  B.coins(33,11,22);
+  B.enemy('grottoWorm',63,11).row(66,5,'B?B');
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(70,74).coins(70,3,5).enemy('grottoToddle',78);
+  /* a timed bridge over the goo */
+  B.sign(80,'Step on the button, then run!');
+  B.button(83,2,7).row(85,2,'UUUUUUUUUUUUUUUUUUU').coins(87,5,15);
+  B.checkpoint(112);
+  B.row(116,5,'?M?').enemy('grottoSporeling',121);
+  /* ropes of silk over the widest lake */
+  B.vine(129,11,7).vine(138,11,7,0.9,1.7,1.4).vine(146,11,7,0.9,1.7,2.6).coins(128,4,2).coins(137,4,2).coins(145,4,2);
+  /* for Nutmeg: a Spikit on a shelf of coins; for Rocko and the big: a floor of bricks over coins */
+  B.row(155,6,'H=====H').coins(156,7,5).enemy('spikit',158,7);
+  B.ground(163,172,5).clear(166,2,172,3).coinBox(166,2,171,3).row(166,4,'BBBBBBB').enemy('grottoToddle',168,5).enemy('grottoWorm',176,11);
+  /* a cap that only a pound throws high enough: the second drop is up in the crack of the roof */
+  B.sign(181,'Pound a cap, and up you go, higher than any jump!');
+  B.row(186,2,'J').row(190,2,'J').drop(190,13).coinCol(190,6,5).row(194,3,'J');
+  /* Glow-worms, Sporelings and Toddlestools to the mouth */
+  B.enemy('grottoSporeling',205).row(209,5,'?B?').enemy('grottoWorm',213,11);
+  B.warp(217,2,'g').enemy('grottoToddle',222).warp(226,3,'h',true);
+  B.stairs(232,5).fill(237,2,237,6,HARD);
+  B.goal(244);
+  /* a cellar under the mouth: caps up to the third drop, and a life */
+  B.warp(268,2,'g',true).coinBox(271,3,273,4).row(276,2,'J').row(280,4,'J').coinCol(276,5,3).row(282,9,'===').drop(283,10).coins(282,10,1).row(285,5,'?L?').warp(286,2,'h');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:16,name:'Glowshroom Grotto',theme:'grotto',levels:[w16l1,w16l2,w16l3,w16l4,w16l5],

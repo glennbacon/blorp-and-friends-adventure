@@ -239,6 +239,8 @@ THEMES.theatre={ music:'theatre', air:'crowd', play:'forest',
      from behind (dim, with the puppeteers' lamps), and there are ladders and flats leaning on brick. */
   scenery(S,R){
     const W=S.W, far=S.far, gf=S.glowFar, play=TH.play||'forest', scr=w19Scr[play]||w19Scr.forest, back=play==='back';
+    /* a level with an under-stage raises the whole view to the upper stage; the under-stage gets a dark back wall */
+    const oy=S.L.stageY||0, n0=far.length, n1=gf.length;
     /* the stage floor, back to the screens, and the dark under it */
     for(let x=-60;x<W+60;x+=16){ far.push([x,-8,-15,16.05,9.7,9.2,x%32?'#b07a46':'#a87242']);
       for(let z=-14;z<-6;z+=1.4) far.push([x,1.705,z,16.05,0.02,0.06,'#7a5030']); }
@@ -263,7 +265,7 @@ THEMES.theatre={ music:'theatre', air:'crowd', play:'forest',
       for(let x=20;x<W;x+=60+R()*30) movers.push({f:w19fShip,key:'w19Ship',k:1,x,y:4.4,z:-14.5,amp:0.25,rate:1,roll:0.08,ph:x}); }
     if(play==='castle'||play==='moon') for(let x=30;x<W;x+=70+R()*40) movers.push({f:w19fDragon,key:'w19DragonFar',k:1,x,y:9+R()*2,z:-14.2,amp:0.6,rate:0.8,roll:0.05,ph:x,dx:1.2});
     for(const q of movers){ const m=new T.Mesh(geo(q.key,()=>scaled(q.f(),q.k*8),1/8),MAT.vox); world.add(m);
-      critters.push({tick(dt,time){ m.position.set(q.x+(q.dx?Math.sin(time*0.3+q.ph)*q.dx*3:0),q.y+Math.sin(time*q.rate+q.ph)*q.amp,q.z); m.rotation.z=Math.sin(time*q.rate*1.3+q.ph)*q.roll; }}); }
+      critters.push({tick(dt,time){ m.position.set(q.x+(q.dx?Math.sin(time*0.3+q.ph)*q.dx*3:0),q.y+oy+Math.sin(time*q.rate+q.ph)*q.amp,q.z); m.rotation.z=Math.sin(time*q.rate*1.3+q.ph)*q.roll; }}); }
     /* backstage: a brick wall behind it all, flats leaning on it, ladders and work lamps */
     if(back){ for(let x=-50;x<W+50;x+=2) for(let y=11.6;y<20;y+=0.8) far.push([x+((y*1.25)&1),y,-16.4,1.95,0.75,0.4,(R()<0.5)?'#5a3a36':'#4e3230']);
       for(let x=-30;x<W+30;x+=9+R()*10){ const c=pick(R,['#4a6a5a','#6a4a5a','#5a5a7a']); far.push([x,1.7,-14.8,4,7+R()*3,0.3,c],[x+0.5,4,-14.45,3,0.15,0.05,shade(c,1.3)]); } }
@@ -277,8 +279,19 @@ THEMES.theatre={ music:'theatre', air:'crowd', play:'forest',
     /* a batten of stage lights, with beams; sandbags on their ropes */
     for(let x=-30;x<W+30;x+=3.6) far.push([x,14,-9,3.62,0.2,0.2,'#2a2430']);
     for(let x=-20;x<W+20;x+=7+R()*5){ put(far,w19fSpot(),x,13.2,-9); gf.push([x-0.25,13.05,-8.75,0.5,0.25,0.4,back?'#ffb860':scr[0]]);
-      if(R()<0.6) S.addShaft(x,7.5,-8.5,1.6+R(),12,back?'#ffc890':scr[1],(R()-0.5)*0.6); }
+      if(R()<0.6) S.addShaft(x,7.5+oy,-8.5,1.6+R(),12,back?'#ffc890':scr[1],(R()-0.5)*0.6); }
     for(let x=-20;x<W+20;x+=11+R()*14){ const h=3+R()*6, z=-7.2-R()*2; far.push([x,h+0.8,z,0.07,18-h,0.07,'#d8c8a0']); put(far,scaled(w19dSandbag(0),1/8),x,h,z); }
+    /* the paper dragons the levels ride: each is a rail cart, hidden, with a dragon drawn where it is */
+    for(const d of (S.L.dragons||[])){ const c=play==='moon'?'#e8e8ff':'#c8384a', g=new T.Group(), body=new T.Mesh(geo('w19DSeg'+d[2]+c,()=>w19mDragonSeg(d[2],c),1),MAT.vox),
+        head=new T.Mesh(geo('w19DHead'+c,()=>w19mDragonHead(c),1),MAT.vox), tail=new T.Mesh(geo('w19DTail'+c,()=>w19mDragonTail(c),1),MAT.vox);
+      head.position.set(d[2]-0.2,0.1,0); g.add(body,head,tail); world.add(g); let pl=null;
+      critters.push({tick(dt,time){ if(typeof plats==='undefined') return;
+        if(!pl||plats[pl.i]!==pl){ pl=null; for(const q of plats) if(q.ax==='r'&&Math.abs(q.ox-d[0])<0.01&&Math.abs(q.oy-d[1])<0.01){ pl=q; break; } }
+        if(!pl){ g.position.set(d[0],d[1],0); return; } if(pl.mesh) pl.mesh.visible=false;
+        const going=pl.trig===1?1:pl.trig===3?-1:0; g.position.set(pl.x,pl.y,0); head.rotation.z=Math.sin(time*(going?6:2))*0.12+(going>0?0.1:0); head.position.y=0.1+Math.sin(time*3)*0.06; tail.rotation.z=Math.sin(time*5+1)*0.25; }}); }
+    if(oy){ for(let i=n0;i<far.length;i++) far[i][1]+=oy; for(let i=n1;i<gf.length;i++) gf[i][1]+=oy;
+      for(let x=-40;x<W+40;x+=4){ far.push([x,1.7,-3.2,4.02,oy-1.6,0.4,(x/4)&1?'#2a1c26':'#241820'],[x,oy-2.4,-3,4.02,0.5,0.4,'#5a3a2a']);
+        if(R()<0.3){ gf.push([x+1.6,oy-3.4,-2.75,0.6,0.5,0.1,'#ffe0a0']); lamps.push({x:x+1.9,y:oy-3.6,z:-2.5,col:0xffd8a0,power:1,reach:6}); } } }
     /* dust in the light */
     S.addWeather('dust',{n:60,size:[0.07,0.07],vel:[0.1,0.12,0],sway:[0.4,0.3,0.5],cols:[scr[1],'#fff4e0'],op:0.8,glow:1});
     if(play==='moon') S.addWeather('petal',{n:30,cols:['#ffffff','#f0e8ff','#ffd8e8'],vel:[-0.6,-0.8,0]});
@@ -289,8 +302,10 @@ THEMES.theatre={ music:'theatre', air:'crowd', play:'forest',
   decor(S,D,R){
     if(D.wet) return;
     const play=TH.play||'forest', y=D.ty*8, r=R();
+    const roofed=[3,4,5,6,7,8,9,10].some(k=>tileAt(D.x,D.ty+k)===GROUND);
     /* footlights every other tile, on the lip in front */
     if(D.x%3===0){ const x=D.x*8+4, z=D.zf(); put(S.near,w19dFoot(),x,y,z); S.glow.push([x-0.6,y+1.3,z-0.3,1.2,0.8,0.6,play==='moon'?'#eef0ff':'#ffe0a0']); }
+    if(roofed){ if(r<0.12&&D.free(1)) put(S.near,pick(R,[()=>w19dCrate(R),w19dCoil,w19dTrunk])(),D.jx(),y,D.zb(1.6,2.6)); return; }
     if(r<0.07&&D.free(6)&&D.open){
       if(play==='forest') put(S.flora,w19dTreeFlat(R),D.jx(),y,D.zb(3,4.6),0.08);
       else if(play==='castle') put(S.near,w19dWallFlat(R),D.jx(),y,D.zb(3,4.6));
@@ -360,10 +375,195 @@ function w19l1(){
   B.door(212,2,'s').coinBox(215,3,218,4).row(221,2,'J').coinCol(221,5,3).row(223,9,'====').drop(225,10).coins(223,10,1).row(229,5,'?L?');
   return B.L;
 }
-function w19l2(){ const L=w19stub(); L.look=1; return L; }
-function w19l3(){ return w19stub(); }
-function w19l4(){ return w19stub(); }
-function w19l5(){ return w19stub(); }
+/* 19-2: Scene by Scene. The rose-red castle play, told in five scenes, each a stage of its own walled to the flies
+   and joined to the next by a stage door: the castle gate, where a lever raises the red curtain for a few seconds;
+   the great hall, with the Wirebirds and a bell-rope over the moat; the tower, climbed on blue flats that swing in
+   while the curtain is up; the throne room (the checkpoint), with Snapjaw under the boards; and the last scene. */
+function w19l2(){
+  const B=LevelBuilder(272,'theatre');
+  /* the throne room comes first, so the checkpoint in it counts */
+  B.room(151,205).room(0,46).room(47,100).room(101,150).room(206,241).room(246,271,0,15,true);
+  for(const x of [46,47,100,101,150,151,205,206]) B.fill(x,2,x,15,HARD);
+  /* scene one: the castle gate */
+  B.ground(0,25).ground(32,46);
+  B.sign(3,'The castle play, in five scenes. Through each stage door to the next!');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('blob',17);
+  /* for Pogo: a balcony too high to jump to */
+  B.row(14,9,'==').coins(14,10,2);
+  B.sign(20,'This lever raises the red curtain for six seconds. Blue flats swing in. Hurry!');
+  B.button(23,2,6).row(26,2,'UUUUUU').drop(28,4).fill(37,2,37,15,RED).enemy('theatreKnight',40).door(43,2,'a');
+  /* scene two: the great hall */
+  B.ground(47,65).ground(77,100);
+  B.door(49,2,'a');
+  B.sign(52,'A Wirebird flaps before it swoops. Duck out of the way, or stomp it!');
+  B.enemy('theatreBird',61,8).row(57,5,'B?BIB');
+  /* the moat, a bell-rope over it; for Pip, coins far out */
+  B.vine(70,10,6).coins(68,11,6);
+  B.enemy('blob',82);
+  /* a drum under the minstrels' gallery: bounce high for the second drop */
+  B.row(86,1,'J').coinCol(86,4,3).fill(88,9,92,9,HARD).drop(91,10).coins(88,10,2).enemy('theatreBird',95,8).door(97,2,'b');
+  /* scene three: the tower, climbed on the blue flats */
+  B.ground(101,150);
+  B.door(103,2,'b').row(107,5,'?B?').enemy('theatreMoth',114,7,{rx:2});
+  B.sign(110,'The tower! Pull the lever, then up the blue flats.');
+  B.button(113,2,8).row(118,4,'UU').row(122,6,'UU').row(126,8,'UU').row(131,10,'UU');
+  B.fill(136,2,144,10,HARD).door(141,11,'c').coins(137,11,3).enemy('blob',143,11);
+  /* for Tumble: a cracked way into the foot of the tower */
+  B.clear(137,2,143,3).cracked(136,2,136,3).coinBox(138,2,142,3);
+  /* scene four: the throne room */
+  B.ground(151,167).ground(170,205);
+  B.door(153,2,'c').checkpoint(157);
+  B.row(161,5,'?M?').enemy('theatreCroc',168.5,2,{gap:2.4}).coins(166,7,5);
+  B.enemy('theatreBird',178,8).enemy('theatreKnight',183);
+  /* for Rocko: coins on a bed of spikes in the throne's foot */
+  B.fill(186,2,186,3,HARD).spikes(187,189,2).coins(187,3,3).fill(190,2,190,3,HARD);
+  B.sign(193,'One more curtain. Pull and run!');
+  B.button(195,2,6).fill(199,2,199,15,RED).enemy('blob',201).door(203,2,'d');
+  /* scene five: the bows, and a door to the secret room */
+  B.ground(206,241);
+  B.door(208,2,'d').enemy('theatreKnight',214).door(212,2,'e');
+  B.goal(220);
+  /* the green room: a drum up to the third drop */
+  w19Hut(B,246,271,16);
+  B.door(248,2,'e').coinBox(251,3,254,4).row(257,2,'J').coinCol(257,5,3).row(259,9,'====').drop(261,10).coins(259,10,1).row(265,5,'?L?');
+  return B.L;
+}
+
+/* 19-3: The Paper Sea. The jade sea play: the sea is painted cloth, and can be swum. A paper dragon carries the hero
+   over the widest water while Wirebirds swoop like gulls, Snapjaw snaps from between the boards of the jetties, a
+   puppet string swings over the strait, a second, longer dragon flies past a perch in the sky, and a door on the last
+   jetty leads to a flooded grotto. */
+function w19l3(){
+  const B=LevelBuilder(260,'theatre');
+  B.room(0,230).room(235,259,0,15,true);
+  B.ground(0,30).ground(45,60).ground(95,130).ground(142,149).ground(152,160).ground(193,230);
+  B.sign(3,'The sea play! The waves are only painted cloth: you can swim in them.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('blob',17).row(22,5,'B?B');
+  /* the first strait, with planks to hop and Snapjaw between them */
+  B.row(33,4,'===').row(39,4,'===').enemy('theatreCroc',37,2,{gap:2.2,rise:3});
+  B.enemy('theatreKnight',53);
+  /* the first dragon: the first drop rides at the top of its flight */
+  B.sign(57,'A paper dragon! Climb on its back and away you go.');
+  w19Dragon(B,61,2,4,[[8,3],[14,0],[8,-3]]).drop(78,7).enemy('theatreBird',80,11,{span:8});
+  /* for Pip: coins far out over the open sea */
+  B.coins(66,11,9);
+  B.checkpoint(102);
+  B.row(106,5,'?M?').enemy('theatreMoth',112,6,{rx:3}).enemy('blob',118);
+  /* for Pogo: a buoy too high to jump to */
+  B.row(123,8,'==').coins(123,9,2);
+  /* a puppet string over the second strait */
+  B.vine(135,10,6).coins(133,11,6);
+  B.enemy('theatreCroc',150,2,{gap:2.6});
+  /* the second dragon, longer and higher; the second drop is on a perch in the sky above its back */
+  w19Dragon(B,161,2,4,[[6,4],[16,0],[6,-4]]).fill(175,9,177,9,HARD).drop(176,10).enemy('theatreBird',186,12,{span:7});
+  /* for Blorp: a lighthouse flat with nothing to kick off */
+  B.enemy('theatreKnight',197).door(200,2,'s').fill(205,2,205,12,HARD).coinCol(205,13,2);
+  B.goal(211);
+  /* the flooded grotto: swim down for the third drop */
+  w19Hut(B,235,259,16);
+  B.door(237,2,'s').stairs(240,3).ground(243,253,5).clear(244,1,252,4).water(244,1,252,4).coins(245,2,3).drop(250,1).row(246,9,'?L?');
+  return B.L;
+}
+
+/* 19-4: In the Wings. Backstage in the dim, among ropes, flats and work lamps: a maze of tall flats and doors, the
+   way on sometimes along the floor and sometimes up on the fly gallery; stage lifts on their scales, a sandbag rope,
+   and the spotlights, which look like nothing but burn, swept along a batten one after another. The obvious door at
+   the end of the light gallery is not the way on: it is the way to the props store. */
+function w19l4(){
+  const B=LevelBuilder(250,'theatre');
+  B.room(0,215).room(220,249,0,15,true);
+  B.ground(0,103).ground(115,215);
+  for(const x of [40,70,121,171]) B.fill(x,2,x+1,15,HARD);
+  /* the dock: a lamp, a moth, and a door through the first flat */
+  B.sign(3,'Backstage! Mind the ropes, and find the right door.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('theatreMoth',18,6,{rx:2}).enemy('blob',24);
+  /* for Tumble: a crate of costumes with a cracked lid on its side */
+  B.fill(28,2,32,4,HARD).clear(29,2,31,3).cracked(28,2,28,3).coinBox(29,2,31,3);
+  B.door(37,2,'a');
+  /* the first wing: a lift up to the fly gallery, spotlights over the floor, and a door at each end of the gallery */
+  B.door(44,2,'a');
+  B.sign(46,'Spotlights burn! Wait for one to go dark, then pass.');
+  B.scales(48,3,51,5,2,3).fill(54,8,69,8,HARD).coins(56,9,3).drop(61,9).enemy('blob',64,9).door(67,9,'c');
+  B.laser(58,7,'d',6,3.2,0).laser(63,7,'d',6,3.2,1.6).enemy('theatreKnight',60);
+  /* the floor door goes back to the dock */
+  B.door(67,2,'z').door(20,2,'z',true);
+  /* the second wing: down from the gallery to the floor; the checkpoint; a sandbag rope over the trap room */
+  B.fill(72,8,88,8,HARD).door(74,9,'c').enemy('theatreMoth',84,11,{rx:2});
+  B.checkpoint(92).row(96,5,'?M?');
+  /* a drum under the rigging shelf: bounce high for the second drop */
+  B.row(99,1,'J').coinCol(99,4,3).fill(100,9,103,9,HARD).drop(102,10).coins(100,10,2);
+  B.vine(108,10,6).coins(106,11,6);
+  B.enemy('theatreKnight',117).door(118,2,'d');
+  /* the light gallery: five spotlights swept along their batten, and the lift to the high door */
+  B.door(125,2,'d').door(127,2,'g',true);
+  B.fill(129,13,150,13,HARD);
+  for(let i=0;i<5;i++) B.laser(131+i*4,12,'d',10,3.4,i*0.55,{duty:0.42});
+  B.enemy('blob',146).spikes(152,153).coins(152,4,2);
+  B.scales(155,3,158,5,2,4).fill(161,10,170,10,HARD).door(168,11,'e').coins(162,11,4);
+  B.door(168,2,'f').enemy('theatreMoth',164,6,{rx:2});
+  /* the last wing, out onto the stage for the bows */
+  B.door(174,2,'e').row(178,5,'B?B').enemy('theatreKnight',182).laser(185,12,'d',10,3,0.8);
+  B.stairs(188,4).fill(192,2,192,5,HARD);
+  B.goal(196);
+  /* the props store: the third drop, and a door back to the light gallery */
+  w19Hut(B,220,249,16);
+  B.door(222,2,'f').coinBox(225,3,228,4).fill(231,2,235,4,HARD).row(233,8,'===').drop(234,9).coins(231,5,3).row(239,5,'?L?').door(245,2,'g');
+  return B.L;
+}
+
+/* 19-5: The Quick Change. The moonlit finale, played on two floors at once: the moon-white stage above, and the
+   dark under-stage below it, and the trapdoors and stage doors that swap the hero from one to the other whenever a
+   flat or a wall bars the way. A lever and a blue bridge under the boards, the paper dragon over the orchestra pit,
+   spotlights swept along the batten, Snapjaw in the trapdoors, and under the stage, the prompter's hidey-hole. */
+function w19l5(){
+  const H=28, B=LevelBuilder(272,'theatre',H);
+  B.set('stageY',12).start(3,14);
+  B.ground(0,65).ground(72,93).ground(127,271);
+  /* the stage floor, with the orchestra pit cut through it and two trapdoors */
+  B.fill(0,12,94,13,GROUND).fill(130,12,149,13,GROUND).fill(152,12,271,13,GROUND);
+  /* flats on the stage and walls under it, each closing one floor so the other must be taken */
+  for(const x of [36,198]) B.fill(x,14,x+1,H-1,HARD);
+  for(const x of [30,82,126,200,240]) B.fill(x,2,x+1,11,HARD);
+  B.fill(127,2,129,11,HARD);
+  /* on the stage: the opening */
+  B.sign(5,'The last act! When a flat bars the stage, look for a trapdoor down.',14);
+  B.coins(8,15,3).row(11,17,'?M?').enemy('blob',17,14).enemy('theatreKnight',24,14);
+  /* for Pogo: a cloud of painted paper, too high to jump to */
+  B.row(27,21,'==').coins(27,22,2);
+  B.door(33,14,'a');
+  /* under the stage: a lever, and a blue bridge over the pit; the first drop is on the bridge */
+  B.door(34,2,'a').row(38,5,'B?B').enemy('theatreMoth',44,6,{rx:2});
+  B.sign(48,'Under the stage! The lever turns the flats round for six seconds.');
+  B.button(51,2,6).fill(60,2,60,11,RED).row(66,2,'UUUUUU').drop(68,4).enemy('blob',76);
+  /* for Tumble: a cracked crate of coins */
+  B.fill(77,2,79,3,HARD).cracked(77,2,77,3).clear(78,2,79,2).coins(78,2,2);
+  B.door(80,2,'b');
+  /* up again, and the dragon over the orchestra pit; the second drop is on a perch above its flight */
+  B.door(86,14,'b');
+  B.sign(88,'The paper dragon is waiting!',14);
+  w19Dragon(B,95,14,4,[[10,3],[12,0],[10,-3]]).fill(110,20,112,20,HARD).drop(111,21).enemy('theatreBird',118,24,{span:8});
+  /* for Pip: coins far out over the pit */
+  B.coins(100,23,8);
+  B.checkpoint(134,14).row(138,18,'?M?');
+  /* Snapjaw in the trapdoor, and spotlights swept along the batten */
+  B.enemy('theatreCroc',150.5,14,{gap:2.4});
+  B.fill(156,26,180,26,HARD);
+  for(let i=0;i<5;i++) B.laser(158+i*5,25,'d',12,3.4,i*0.6,{duty:0.42});
+  B.enemy('theatreKnight',184,14).enemy('theatreMoth',190,18,{rx:3});
+  /* for Blorp: a lone flat on the stage */
+  B.fill(193,14,193,22,HARD).coinCol(193,23,2);
+  B.door(196,14,'c');
+  /* below the stage: the prompter's hidey-hole (fall through the trapdoor to find it) with the third drop and a
+     door back up */
+  B.fill(133,4,140,4,HARD).coinBox(134,2,137,3).drop(139,2).enemy('blob',146).door(186,2,'u').door(182,14,'u',true);
+  B.row(160,5,'B?B').enemy('theatreMoth',170,6,{rx:3}).row(176,5,'?L?');
+  /* under the stage again, past the second flat: a lever race, and a last door up */
+  B.door(203,2,'c').enemy('blob',210);
+  B.button(214,2,6).fill(224,2,224,11,RED).coins(228,3,4).enemy('theatreKnight',236).door(238,2,'d');
+  /* the bows */
+  B.door(244,14,'d').goal(250,14);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:19,name:'Shadowplay Theatre',theme:'theatre',levels:[w19l1,w19l2,w19l3,w19l4,w19l5],

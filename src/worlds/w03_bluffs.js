@@ -384,9 +384,9 @@ function w03l5(){
   B.row(136,9,'==').coins(136,10,2);
   /* a creeper over the river */
   B.vine(146,9,6).coins(145,3,3);
-  /* the sunbloom and the summerhouse: a cracked wall, coins and a life inside */
+  /* the sunbloom and the summerhouse: a cracked wall with a room of coins behind it */
   B.row(157,5,'?O?').enemy('buzz',162,7);
-  B.fill(166,2,172,6,HARD).clear(167,2,171,4).cracked(166,2,166,4).coinBox(167,2,170,3).row(169,5,'H').row(171,2,'L');
+  B.fill(166,2,172,6,HARD).clear(167,2,171,4).cracked(166,2,166,4).coinBox(167,2,171,3);
   B.enemy('gloop',176);
   /* the fountain stair to the lookout */
   B.geyser(180,2,7,4.5).coinCol(180,4,4).ground(182,194,8).enemy('bluffsSnail',187,8).row(189,11,'?B?');
@@ -409,7 +409,7 @@ function w03mpPagodaGlow(){ const b=[]; for(let i=0;i<4;i++){ const s=14-i*2.6, 
 defWorld({n:3,name:'Blossom Bluffs',theme:'bluffs',levels:[w03l1,w03l2,w03l3,w03l4,w03l5],
   map:{
     /* lawn, with drifts of fallen petals on the terrace */
-    ground:(h,p)=>[h>=4&&p<0.4?['#ffc7df','#ffb8d6']:p<0.25?['#a2e88a','#98de80']:['#7fd66a','#74cc60'],['#b9845a','#a97650']],
+    ground:(h,p)=>[h>=4&&p<0.4?['#ffc7df','#ffb8d6']:p<0.25?['#a2e88a','#98de80']:['#7fd66a','#74cc60'],['#e8e0d0','#d8ceba']],
     pond:['#58c4ea','#2f95d6','#1f66b0'],
     scatter(M,c){ const r=c.r;
       if(r<0.11&&c.clear(2.4)) M.put(M.flora,w03dSakura(c.R),c.x,c.y,c.z,0.62+c.r2*0.25,0.2);

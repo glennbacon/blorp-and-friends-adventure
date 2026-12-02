@@ -329,8 +329,8 @@ function w07l1(){
   B.row(166,5,'B?B').enemy('snippy',170).cannon(176,2,3.2,1.5);
   /* for Pogo, a ledge too high to jump to; for Blorp, a lone mast */
   B.row(180,8,'HH').coins(180,9,2);
-  B.fill(186,2,186,12,HARD).coins(185,13,3);
-  w07Masts(B,[[186,2,12]]);
+  B.row(185,5,'?H?').fill(186,6,186,13,HARD).coins(185,14,3);
+  w07Masts(B,[[186,6,13]]);
   /* for Tumble, a cabin with a cracked door */
   B.fill(189,2,193,4,HARD).clear(190,2,192,3).cracked(189,2,189,3).coinBox(190,2,192,3);
   B.warp(195,2,'in').warp(200,3,'out',true);
@@ -361,7 +361,7 @@ function w07l2(){
   B.coins(47,6,4).row(52,9,'?B?').enemy('snippy',57,5);
   B.fill(66,5,72,7,HARD).chute(65,5,3.4,-1).row(69,11,'X');
   /* a blue gangplank to the second ship, the first drop over it, and coins in the deep water under it */
-  B.row(73,7,'UUUUUUU').drop(76,10).water(73,1,79,3).coins(74,1,5);
+  B.row(73,7,'UUUUUUU').drop(76,10).water(73,1,79,3).coins(74,2,5);
   /* the second ship: a cabin with a blue door; the lever is up the rigging, and the key for the bow is inside */
   B.fill(80,0,110,4,HARD);
   w07Masts(B,[[88,5,17],[104,5,17]]);
@@ -381,8 +381,8 @@ function w07l2(){
   B.sign(161,'Two gates, two levers. Bump each as you come to it.');
   B.row(164,5,'X').fill(168,2,168,17,RED).row(173,5,'X').fill(178,2,178,17,BLUE).coins(170,2,3);
   /* for Blorp, a lone mast; for Tumble, a cabin with a cracked door */
-  B.fill(186,2,186,13,HARD).coins(185,14,3);
-  w07Masts(B,[[186,2,13]]);
+  B.row(185,5,'?H?').fill(186,6,186,14,HARD).coins(185,15,3);
+  w07Masts(B,[[186,6,14]]);
   B.fill(190,2,194,4,HARD).clear(191,2,193,3).cracked(190,2,190,3).coinBox(191,2,193,3);
   B.enemy('flinger',199).enemy('swoop',205,9,{span:8});
   B.warp(206,2,'in').warp(211,3,'out',true);
@@ -422,8 +422,8 @@ function w07l3(){
   B.sign(180,'Cannons fire at whatever is coming. Stomp the ball, or hop it!');
   B.cannon(186,2,3.4).row(190,5,'?B?').enemy('bayHermit',196);
   /* for Blorp, a lone mast; for Tumble, a boathouse with a cracked door */
-  B.fill(201,2,201,12,HARD).coins(200,13,3);
-  w07Masts(B,[[201,2,12]]);
+  B.row(200,5,'?H?').fill(201,6,201,13,HARD).coins(200,14,3);
+  w07Masts(B,[[201,6,13]]);
   B.fill(204,2,208,4,HARD).clear(205,2,207,3).cracked(204,2,204,3).coinBox(205,2,207,3).row(205,7,'I');
   B.warp(210,2,'in').warp(214,3,'out',true);
   B.goal(218);
@@ -459,7 +459,7 @@ function w07l4(){
   w07Masts(B,[[100,12,27]]);
   /* rigging across to the fourth wreck, where a cannon fires down the deck */
   B.vine(116,18,5).coins(115,16,3);
-  B.fill(120,0,146,13,HARD).enemy('bayHermit',127,14).cannon(145,14,3.6);
+  B.fill(121,0,146,13,HARD).enemy('bayHermit',127,14).cannon(145,14,3.6);
   /* a crow's nest up the yards, off the way, and the second drop at its top */
   B.row(134,16,'===').row(137,19,'===').row(134,22,'===').drop(135,24).coins(137,20,3);
   w07Masts(B,[[136,14,27]]);
@@ -467,8 +467,8 @@ function w07l4(){
   B.row(147,16,'===').fill(150,0,203,17,HARD);
   /* for Pogo, a ledge too high to jump to; for Blorp, a lone mast; for Tumble, a cabin with a cracked door */
   B.row(155,24,'HH').coins(155,25,2).enemy('swoop',158,25,{span:8});
-  B.fill(160,18,160,28,HARD).coins(159,29,3);
-  w07Masts(B,[[160,18,28]]);
+  B.row(159,21,'?H?').fill(160,22,160,29,HARD).coins(159,30,3);
+  w07Masts(B,[[160,22,29]]);
   B.fill(163,18,167,20,HARD).clear(164,18,166,19).cracked(163,18,163,19).coinBox(164,18,166,19).enemy('flinger',170,18);
   B.warp(172,2,'in',false,18).warp(175,3,'out',true,18);
   B.goal(180,18);
@@ -488,7 +488,7 @@ function w07l5(){
   B.room(0,240).room(245,269,0,19,true);
   B.ground(0,240);
   B.fill(34,2,150,19,HARD).fill(151,2,190,9,HARD);
-  w07Lamps(B,[6,20,[44,2],[100,2],[134,2],[158,10],202,230]);
+  w07Lamps(B,[6,20,[44,2],[100,2],[134,2],[158,10],202]);
   B.coins(5,3,3).row(9,5,'?M?').enemy('snippy',14);
   B.sign(17,'Old Soak, the ghostly pirate. He fades out and back in: stomp him while you can see him, slip by while you cannot.');
   B.enemy('bayGhost',25,2.4,{rx:3});
@@ -509,7 +509,7 @@ function w07l5(){
   w07Masts(B,[[164,10,19],[181,10,19]]);
   B.stairs(191,8,-1).enemy('bayGhost',203,2.4,{rx:3,phase:0.7});
   /* for Blorp, a lone post; for Tumble, a beach hut with a cracked door */
-  B.fill(207,2,207,12,HARD).coins(206,13,3);
+  B.row(206,5,'?H?').fill(207,6,207,13,HARD).coins(206,14,3);
   B.fill(210,2,214,4,HARD).clear(211,2,213,3).cracked(210,2,210,3).coinBox(211,2,213,3);
   B.warp(216,2,'in').warp(219,3,'out',true);
   B.goal(222);

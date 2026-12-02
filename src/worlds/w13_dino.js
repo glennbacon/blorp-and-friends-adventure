@@ -305,6 +305,14 @@ THEMES.dino={ music:'dino', air:'birds',
       put(nr,[[-12,0,-44,24,6,32,hide],[-10,6,-41,20,4,28,hide],[-7,10,-37,14,3,22,dk],[-6.5,1.5,-12.3,13,9,0.5,WHITE],[-2.5,2.5,-11.8,6,7,0.5,INK],[-1.5,6.8,-11.3,2,1.6,0.3,WHITE],[-8,10,-13,16,2,2,dk],
         [14,0,-20,3,2,3,dk],[14,0,-34,3,2,3,dk]],(hx-3)*8,hy*8,0);
       for(let i=0;i<6;i++) put(S.flora,[[0,0,-1,7-i*0.5,0.6,2,i%2?'#4a9a3a':'#5aa040']],(hx+1.6)*8+i*1.2,hy*8-34-i*1.6,-6+i*2,0.6); }
+    /* the sleeping stegosaur: moss on its back, its flank behind, its head asleep at one end and its spiked tail at
+       the other, and a row of plates along its spine behind the ledges */
+    if(Lv.stego){ const x0=Lv.stego[0], x1=Lv.stego[1], c='#8aa04a', d='#5e7430', p='#e8603a', nr=S.near;
+      for(let x=x0;x<=x1;x++){ let top=0; for(let y=S.H-1;y>=2;y--) if(tileAt(x,y)===GROUND){ top=y+1; break; } if(top<3) continue;
+        nr.push([x*8,8,-34,8.02,top*8-12,24,c]); if(x%3===0) nr.push([x*8+1,top*8-4,-26,6,10+Math.sin(x)*3,3,p]); }
+      put(nr,[[-14,0,-26,14,12,14,c],[-18,0,-24,6,9,10,c],[-16,7,-12.4,3,0.6,0.4,INK],[-9,7,-12.4,3,0.6,0.4,INK],[-19,3,-14.4,4,1,0.4,d],[-8,0,-26,8,6,14,d]],x0*8,16,0);
+      put(nr,[[0,0,-24,26,7,10,c],[24,2,-22,10,4,6,c],[26,6,-19,1.2,6,1.2,'#fff4dc'],[30,6,-19,1.2,6,1.2,'#fff4dc'],[26,6,-23,1.2,6,1.2,'#fff4dc'],[30,6,-23,1.2,6,1.2,'#fff4dc']],(x1+1)*8,16,0);
+      for(let i=0;i<3;i++) put(S.glow,[[0,0,0,2.4,0.6,0.3,'#ffffff'],[1.8,0.6,0,0.6,1.2,0.3,'#ffffff'],[0,1.8,0,2.4,0.6,0.3,'#ffffff']],x0*8-20+i*4,16+14+i*5,-12); }
   },
   /* On the jungle floor: giant ferns and cycads, horsetails, nests of eggs, ribcages and bones, black rocks and
      steam vents; glowing toadstools at night. On the front lip, small ferns and the odd pebble. */
@@ -493,13 +501,59 @@ function w13l4(){
   B.coins(172,10,26).row(201,5,'?B?');
   /* the last raft, under swooping pterosaurs */
   B.cart(206,2,3,[[34,0]],4.4).enemy('swoop',218,8,{span:10,dir:1}).enemy('swoop',236,8,{span:10,dir:-1});
+  /* for Splosh: a ledge high over the river */
+  B.row(224,9,'==').coins(224,10,2);
   B.enemy('copycat',246).goal(250);
   /* a hollow in the cliff: eggs to bounce on, and the third drop */
   w13Hut(B,275,305,16);
   B.warp(277,2,'in',true).coinBox(281,3,283,4).row(286,2,'JJ').coinCol(286,6,3).row(288,10,'====').coins(288,11,2).drop(290,11).row(294,5,'?L?').warp(299,2,'out');
   return B.L;
 }
-function w13l5(){ return w13Stub(); }
+/* 13-5: Comet Night. The valley by starlight, a comet overhead and toadstools glowing in the ferns, and everything
+   the dell has to give, one after another: tar with a trike on it, a chain of creeper vines, a sleeping stegosaur
+   whose plates are the stairs over its back, eggs rolling out of a nest, steam geysers on stepping-stones, bone
+   ledges, a last flock of pterosaurs, and home. */
+function w13l5(){
+  const B=LevelBuilder(311,'dino');
+  B.set('dark',0.45).set('stego',[100,118]);
+  B.room(0,276).room(281,310,0,15,true);
+  B.ground(0,31).ground(50,70).ground(92,145).ground(168,189).ground(206,216).ground(233,276);
+  B.ground(100,118,4).ground(104,114,6);
+  for(const x of [150,156,162]) B.fill(x,0,x+1,1,HARD);
+  B.sign(4,'The comet is out! One last trek across the valley.');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('dinoHatch',18).enemy('copycat',26);
+  /* tar, and a trike wading in it */
+  B.sticky(32,1,36,1).sticky(38,1,42,1).sticky(44,1,49,1).coins(39,4,3).enemy('dinoTrike',46);
+  /* for Blorp: a lone cycad trunk on a block */
+  B.row(54,5,'?H?').fill(55,6,55,12,HARD).coinCol(55,13,2).enemy('dinoHatch',62);
+  /* two creeper vines over the widest tar; for Pip, coins far out over it */
+  B.vine(75,12,6).vine(86,12,6,0.9,1.7,1.2).coins(73,14,16);
+  B.enemy('copycat',96).row(97,5,'B?B');
+  /* the sleeping stegosaur: its plates are the stairs over its back, and the first drop is on the top one */
+  B.row(101,6,'==').row(105,8,'==').row(108,10,'==').drop(108,12).row(111,8,'==').row(116,6,'==').coins(105,9,2).coins(111,9,2);
+  B.enemy('spikit',122);
+  /* eggs out of a nest overhead, rolling back to the stegosaur */
+  B.fill(128,8,130,8,HARD).chute(130,9,3.2,-1).coins(121,4,5);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(133,8,'==').coins(133,9,2);
+  B.checkpoint(137).row(141,5,'?M?');
+  /* stepping-stones over the tar, each with a geyser; a ride up the middle one reaches the second drop */
+  B.geyser(150,2,6,4,0).geyser(156,2,7,4,1.3).geyser(162,2,6,4,2.6).drop(156,11).coins(150,9,2).coins(162,9,2);
+  B.enemy('copycat',174).enemy('dinoTrike',180).row(176,5,'?B?').row(177,9,'I');
+  /* bone ledges over the tar */
+  B.enemy('swoop',186,9).fall(192,4,3).fall(197,5,3).fall(202,4,3);
+  /* for Rocko: coins on a bed of spikes */
+  B.row(208,2,'^^^').coins(208,3,3);
+  /* the last flock of pterosaurs */
+  B.flock(214,236,4,1.6,-1,0.5).coins(220,9,10);
+  B.enemy('dinoHatch',238).enemy('dinoHatch',240).row(243,5,'B?B');
+  B.warp(246,2,'in').enemy('copycat',250).warp(253,3,'out',true);
+  B.goal(258);
+  /* a hollow under the ferns: eggs to bounce on, and the third drop */
+  w13Hut(B,281,310,16);
+  B.warp(283,2,'in',true).coinBox(287,3,289,4).row(292,2,'JJ').coinCol(292,6,3).row(294,10,'====').coins(294,11,2).drop(296,11).row(300,5,'?L?').warp(305,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:13,name:'Dino Dell',theme:'dino',levels:[w13l1,w13l2,w13l3,w13l4,w13l5],

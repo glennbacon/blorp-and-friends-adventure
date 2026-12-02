@@ -444,11 +444,9 @@ function w18l3(){
   B.row(172,8,'B?B').enemy('batty',177,7,{rx:2}).enemy('hollowJack',179,4);
   /* the second coach: down to the gate of the graveyard */
   B.cart(183,4,3,[[6,0],[6,-2],[8,0]]).coins(190,7,4).enemy('batty',196,7,{rx:3});
-  B.enemy('bones',214).row(216,5,'?B?');
-  /* the mausoleum door, into the vault */
-  B.fill(207,2,211,6,HARD).clear(208,2,210,4).door(209,2,'vault');
-  B.door(222,2,'back',true);
-  B.goal(220);
+  /* the mausoleum door, into the vault, and the way out of it by the gate */
+  B.fill(207,2,211,6,HARD).clear(208,2,210,4).door(209,2,'vault').door(214,2,'back',true);
+  B.goal(218);
   /* the vault: coins and a stair of coffins to the third drop, and a door out by the gate */
   B.fill(238,2,241,15,GROUND).ground(242,269).fill(242,2,242,15,HARD).fill(269,2,269,15,HARD);
   B.door(245,2,'vault',true).coinBox(248,3,251,4).stairs(254,3).row(258,7,'===').coins(258,8,3).drop(260,10).row(259,12,'L').door(265,2,'back');

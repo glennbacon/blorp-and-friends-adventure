@@ -71,9 +71,10 @@ defEnemy('candyglim',{w:0.8,h:0.6,stomp:true, init(e){ e.vx=-1; },
 /* Gobstopper: a jawbreaker in rings of colour, with a face, as round as a boulder. It sits until the hero comes within
    seven tiles on its own level, rocks on the spot for half a second (the tell), and rolls at him, fast, until it hits a
    wall; then it sits dizzy for a second and a half, stars round its head. Its top is safe to stomp at any time. */
-function w17GobBody(){ const R=['#ff5fa8','#fff2f9','#3fd8ee','#ffe14d','#a678ff'], b=[];
-  for(let i=0;i<5;i++){ const r=3.6-i*0.55; b.push([-r,-r+0.5,-r,r*2,r*2-1,r*2,R[i]],[-r+0.5,-r,-r+0.5,r*2-1,r*2,r*2-1,R[i]]); }
-  b.push(...eye(-2,0.3,3.55,1.5,1.7,0.7,0.8,0.5,0.4),...eye(0.5,0.3,3.55,1.5,1.7,0.7,0.8,0.4,0.4),[-1,-1.4,3.6,2,0.45,0.2,INK],[-2.9,-0.9,3.5,0.9,0.5,0.2,'#ff9fc8'],[2,-0.9,3.5,0.9,0.5,0.2,'#ff9fc8']);
+function w17GobBody(){ const R=['#ff5fa8','#fff2f9','#3fd8ee','#ffe14d','#a678ff','#fff2f9'], b=[];
+  /* a ball in stripes of colour, built slab by slab */
+  for(let i=0;i<8;i++){ const y=-3.6+i*0.9, m=(y+0.45)/3.6, r=3.6*Math.sqrt(Math.max(0.12,1-m*m)); b.push([-r,y,-r,r*2,0.9,r*2,R[i%6]]); }
+  b.push(...eye(-2,0.1,3.4,1.5,1.7,0.7,0.8,0.5,0.4),...eye(0.5,0.1,3.4,1.5,1.7,0.7,0.8,0.4,0.4),[-1,-1.5,3.45,2,0.45,0.2,INK]);
   return b; }
 defEnemy('candyGob',{w:0.9,h:0.9,stomp:true, init(e){ e.st=0; e.stT=0; e.dir=-1; },
   mesh(){ const g=new T.Group(), b=vmesh('candyGob',w17GobBody); b.position.y=0.45; g.add(b); return g; },
@@ -205,7 +206,6 @@ THEMES.candy={ music:'candy', air:'drips',
 function w17Lamp(B,x,y){ (B.L.w17Lamps=B.L.w17Lamps||[]).push([x,y]); return B; }
 
 /* ---------- the levels ---------- */
-function w17stub(){ const B=LevelBuilder(64,'candy'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 /* 17-1: Glimmer Lane. Into the caverns, half lit by the last of the daylight through the roof: Glimmers to follow,
    a Mimic asleep between two real blocks, the first shards of crystal underfoot, a Gobstopper to dodge, and a hall
    where crystal beams shine down from the roof by turns. After the checkpoint a shelf of blocks climbs to a drop, and
@@ -312,8 +312,6 @@ function w17l3(){
   B.cart(105,2,3,[[30,0]],4.5).fill(108,10,136,15,GROUND);
   B.laser(112,9,'d',9,3,0).laser(118,9,'d',9,3,1.667).laser(124,9,'d',9,3,0.333).laser(130,9,'d',9,3,2);
   B.coins(114,4,3).coins(120,4,3).coins(126,4,3);
-  /* for Splosh: coins along the bed of the lake */
-  B.coins(107,0,4).coins(133,0,3);
   B.checkpoint(142);
   B.row(146,5,'?M?').enemy('candyglim',151).row(154,9,'I');
   /* the climbing cart: from the top of its rise, a ledge to jump up to, the second drop on it, and ledges down the far side */
@@ -332,8 +330,88 @@ function w17l3(){
   w17Lamp(B,45,9); w17Lamp(B,74,10); w17Lamp(B,114,8); w17Lamp(B,166,12); w17Lamp(B,212,4.6); w17Lamp(B,258,10);
   return B.L;
 }
-function w17l4(){ return w17stub(); }
-function w17l5(){ return w17stub(); }
+/* 17-4: The Amber Works. Amber crystal over pits of hot syrup, which is not for swimming. Crystal scales are the lifts:
+   stand on one pan and the other rises, then jump across to climb. Crystal buttons hold the red beams off for a few
+   seconds, and lay a blue bridge, or take the red doors away: step on one and run. The last drop is under a floor
+   with cracks in it. */
+function w17l4(){
+  const B=LevelBuilder(224,'candy');
+  B.ground(0,17).ground(18,25,5).ground(38,58,8).ground(67,82,8).ground(83,88,5).ground(89,121).ground(119,121,5).ground(135,170,9).ground(171,175,6).ground(176,223);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('candyglim',14);
+  /* the first scales: a pan to sink, a pan to rise, and the bank above */
+  B.sign(20,'Crystal scales! One pan sinks and the other rises. Jump from the low pan to the high one.',5);
+  B.scales(27,5,33,5,3,2.5).coins(28,8,2).coins(34,9,2);
+  B.enemy('candyglim',42,8);
+  /* the first button: beams out and a bridge of blue crystal, for seven seconds */
+  B.sign(39,'A crystal button puts the red beams out, and lays a blue bridge. Step on it, and run!',8).button(41,8,7);
+  B.fill(44,12,58,15,GROUND).laser(47,11,'d',3,0,0,{sw:'red'}).laser(52,11,'d',3,0,0,{sw:'red'}).laser(56,11,'d',3,0,0,{sw:'red'});
+  B.row(59,7,'UUUUUUUU').coins(49,8,2).coins(54,8,1).drop(62,10);
+  /* Mimics on the far bank */
+  B.row(70,8,'?').enemy('mimic',72,8).row(74,8,'?').row(77,11,'?M?');
+  B.enemy('candyGob',98).spikes(102,105).coins(102,3,4);
+  B.checkpoint(108).row(112,5,'?M?').enemy('candyglim',116);
+  /* the second scales, higher; the second drop hangs over the rising pan */
+  B.scales(123,5,130,5,3,3).drop(131,12);
+  B.enemy('candyglim',139,9);
+  /* the second button: two red doors and a beam between them */
+  B.sign(136,'Two red doors! Step on the button and run through.',9).button(138,9,6);
+  B.fill(142,9,142,12,RED).fill(142,13,142,15,HARD).fill(144,14,149,15,GROUND).laser(146,13,'d',4,0,0,{sw:'red'}).fill(149,9,149,12,RED).fill(149,13,149,15,HARD);
+  /* a cellar under a cracked floor: pound through, with the third drop inside and a step to climb out by */
+  B.clear(155,5,165,7).cracked(158,8,159,8).row(158,5,'H').drop(163,5).coins(156,5,2).coins(164,6,1);
+  B.row(167,12,'B?B');
+  B.row(182,5,'?B?').enemy('candyGob',192).row(186,2,'H');
+  /* for Blorp: a lone pillar with coins on top */
+  B.fill(196,5,196,13,HARD).coinCol(196,14,2);
+  B.stairs(198,3).fill(201,2,201,4,HARD);
+  B.goal(205);
+  w17Lamp(B,31,10); w17Lamp(B,62,13); w17Lamp(B,127,11); w17Lamp(B,161,5.6); w17Lamp(B,184,8);
+  return B.L;
+}
+/* 17-5: Daybreak Gate. The way out, with everything the caverns have taught: the crystal turns red and blue on its
+   own clock, so stepping stones over the syrup come and go and the beams shine by turns; sugar bricks that only a dash
+   breaks, round a tunnel and a vault; a cart over the last lake, and a gallery of beams with a door in it to a stash.
+   Then the cave mouth: the dark lifts, and the flag stands on the mountainside in the morning sun. */
+function w17l5(){
+  const B=LevelBuilder(280,'candy');
+  B.room(0,239).room(244,279,0,15,true).set('dark',0.62).set('lightR',5).set('w17Open',204).set('w17Fade',[40,50]);
+  B.beat(3);
+  B.ground(0,33).ground(56,114).ground(152,239);
+  B.coins(5,3,3).sign(8,'A sunbloom! In sun form, press {run} to dash. A dash breaks sugar bricks.').row(12,5,'?O?');
+  B.enemy('candyglim',18).row(22,5,'B?B');
+  /* stepping stones on the clock, with a hard perch halfway and the first drop over it */
+  B.sign(27,'The crystal turns over by itself: red, then blue. Count the ticks, and jump as it turns.');
+  B.row(36,3,'RR').row(40,4,'UU').fill(44,5,45,5,HARD).row(48,4,'UU').row(52,3,'RR').drop(44,8).coins(45,8,1);
+  B.enemy('candyglim',61);
+  /* a mound of rock candy with a tunnel through it, stopped at both ends with sugar bricks; Mimics on top */
+  B.sign(60,'Sugar bricks give way to a dash, and to nothing else.');
+  B.fill(64,2,80,4,HARD).clear(65,2,79,3).fill(64,2,64,3,BRICK).fill(80,2,80,3,BRICK).coins(66,2,13);
+  B.row(68,5,'?').enemy('mimic',71,5).row(74,5,'?');
+  /* the sugar vault: only a dash gets in, and the second drop is inside */
+  B.fill(86,2,92,4,HARD).clear(87,2,91,3).fill(86,2,86,3,BRICK).drop(90,2,'sun').coins(88,2,2);
+  B.row(96,6,'I');
+  B.checkpoint(100);
+  B.row(105,5,'?O?');
+  /* the last lake: a cart up and over, and coins to jump for at the top */
+  B.sign(110,'The last lake. All aboard!');
+  B.cart(115,2,3,[[6,0],[6,4],[10,0],[6,-4],[6,0]]).coins(127,10,5).enemy('batty',134,9,{rx:2,ry:0.5}).arc(122,4,5);
+  /* for Rocko: coins on a bed of shards */
+  B.spikes(155,158).coins(155,3,4);
+  /* the beam gallery: red beams and blue by turns, and a door in the middle of it */
+  B.sign(158,'Beams on the clock. Wait between them, and go as one goes out.');
+  B.fill(161,10,190,15,GROUND);
+  B.laser(162,9,'r',2,0,0,{sw:'red'}).laser(165,9,'d',7,0,0,{sw:'red'}).laser(172,9,'d',7,0,0,{sw:'blue'}).laser(179,9,'d',7,0,0,{sw:'red'}).laser(186,9,'d',7,0,0,{sw:'blue'}).laser(189,9,'l',2,0,0,{sw:'blue'});
+  B.door(169,2,'stash').coins(175,2,3).enemy('candyglim',182);
+  B.row(193,2,'?').enemy('mimic',195).row(197,2,'?').door(200,2,'back',true);
+  /* for Blorp: a lone pillar of crystal at the cave mouth */
+  B.fill(203,5,203,13,HARD).coinCol(203,14,2);
+  B.enemy('candyGob',207).stairs(209,3).fill(212,2,212,4,HARD);
+  B.goal(216);
+  /* the miners' stash: scales up to the third drop, and a life */
+  B.fill(240,2,243,15,GROUND).ground(244,279).fill(244,2,244,15,HARD).fill(279,2,279,15,HARD);
+  B.door(247,2,'stash',true).coinBox(250,3,252,5).scales(255,4,262,4,3,3).row(266,9,'===').drop(267,10).row(262,12,'L').door(275,2,'back');
+  w17Lamp(B,44,10); w17Lamp(B,72,9); w17Lamp(B,89,7); w17Lamp(B,128,13); w17Lamp(B,169,7); w17Lamp(B,258,10);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the mouth of the caverns: a great geode split open, lined with crystals of every colour */
