@@ -464,7 +464,51 @@ function w41l3(){
   B.goal(39,SY);
   return B.L;
 }
-const w41l4=stubLevel('castle'), w41l5=stubLevel('castle');
+/* 41-4: The Dungeons. Under the keep, by torchlight, with the roof low overhead. A key to snatch in mid-jump over a
+   lava pit opens the first portcullis; then a row of doors into cells, each of which leads somewhere different (one
+   to a Sentry and the way on, one to a drop, one to nothing much); a crumbling bridge under an ember chain, and a
+   long low passage with ember chains turning in its roof and the second key at its end. */
+function w41l4(){
+  const B=LevelBuilder(278,'castle');
+  B.room(0,247).room(252,277,0,15,true).set('dark',0.72).set('lightR',6).set('roofY',12);
+  B.ground(0,47).ground(57,125).ground(132,247).fill(0,12,217,15,GROUND);
+  B.sign(3,'The dungeons. Keep to the torchlight!');
+  B.coins(6,3,3).row(9,5,'?M?');
+  B.enemy('bones',18).firebar(26,5,6,1.6).enemy('castleShell',35);
+  /* the first key, over a lava pit; the first drop over the falling ledge */
+  B.sign(42,'A key! Snatch it on the way over.');
+  B.fall(50,3,3).key(54,6).drop(51,7).enemy('ember',55,2,{rise:3,gap:2.2});
+  B.enemy('spikit',63).locks(70,2,70,11);
+  /* the cells: three doors, and a fourth up on a ledge */
+  B.sign(72,'Doors! Press {down} at one to go through.');
+  B.door(73,2,'p').door(76,2,'q').row(77,5,'HHH').door(78,6,'r').fill(80,2,80,11,HARD);
+  /* a cell with nothing but coins and old bones */
+  B.door(83,2,'p').coinBox(86,3,87,5).enemy('bones',85).fill(89,2,89,11,HARD);
+  /* the cell with the way on, and a Sentry in it */
+  B.door(91,2,'q').enemy('castleArmour',94).door(96,2,'s').fill(98,2,98,11,HARD);
+  /* a cell with the second drop */
+  B.door(101,2,'r').coins(102,3,3).drop(104,4).fill(106,2,106,11,HARD);
+  B.door(109,2,'s').enemy('castleBat',113,6,{rx:2.5,ry:1});
+  B.checkpoint(116).row(118,5,'?M?');
+  /* for Tumble: a cracked wall with coins behind it */
+  B.fill(121,2,124,4,HARD).clear(122,2,123,3).cracked(121,2,121,3).coinBox(122,2,123,3);
+  /* a crumbling bridge over a lava channel, under an ember chain */
+  B.row(126,2,'KKKKKK').firebar(128,6,5,-1.6);
+  B.enemy('bones',137);
+  /* the low passage: ember chains in its roof, and the second key at its end */
+  B.sign(138,'Low roof, and ember chains in it. Time it!').fill(140,6,172,11,GROUND);
+  B.firebar(146,5,6,1.4).firebar(154,5,6,-1.4).firebar(162,5,6,1.4,1.5).key(169,2);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(177,179).coins(177,3,3).enemy('castleBat',186,6,{rx:3,ry:1}).enemy('castleShell',190);
+  B.locks(196,2,196,11);
+  B.enemy('bones',203).warp(207,2,'c').row(212,5,'?B?').enemy('bones',215).warp(219,3,'d',true);
+  B.goal(226);
+  /* the cellar: the third drop beyond an ember chain */
+  w41Cellar(B,252,277);
+  B.warp(254,2,'c',true).coinBox(258,3,259,4).firebar(264,4,5,1.7).drop(267,3).row(266,7,'L').enemy('bones',270).warp(273,2,'d');
+  return B.L;
+}
+const w41l5=stubLevel('castle');
 
 /* ---------- the island on the map ---------- */
 /* the keep: a square tower of dark stone with battlements, four corner turrets with pointed red roofs, lit windows,

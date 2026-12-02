@@ -74,7 +74,7 @@ function w40dEmitter(){ return [[-6,0,-3,12,1,6,W40_DEEP],[-5,1,-2.4,10,0.5,4.8,
 function w40fTower(S,R,x,z,base,h,w){ const col=shade('#2a1f5c',0.8+R()*0.5), far=S.far, gf=S.glowFar;
   far.push([x,base,z,w,h,w*0.8,col],[x-0.3,base+h,z-0.3,w+0.6,0.6,w*0.8+0.6,shade(col,1.3)],[x+w*0.25,base+h+0.6,z+0.1,w*0.5,1.5+R()*2,w*0.5,col]);
   const sp=base+h+2+R()*2; gf.push([x+w*0.4,sp,z+w*0.3,w*0.2,1.2+R()*2,w*0.2,pick(R,W40_GLOWS)]);
-  for(let wy=base+1.2;wy<base+h-0.8;wy+=1.8) for(let wx=x+0.4;wx<x+w-0.6;wx+=1.1) if(R()<0.45) gf.push([wx,wy,z+w*0.8+0.02,0.5,0.8,0.1,pick(R,['#ffe680','#7df9ff','#ff9be0'])]); }
+  for(let wy=base+1.2;wy<base+h-0.8;wy+=1.8) for(let wx=x+0.4;wx<x+w-0.6;wx+=1.1) if(R()<0.32) gf.push([wx,wy,z+w*0.8+0.02,0.4,0.6,0.1,pick(R,['#ffe680','#7df9ff','#ff9be0'])]); }
 /* a crystal spire: stacked glowing prisms, narrowing */
 function w40fSpire(S,R,x,z,base,h,c){ let w=2.2+R()*1.4, y=base; const n=4+((R()*3)|0);
   for(let k=0;k<n;k++){ const hh=h/n; S.glowFar.push([x-w/2,y,z-w/2,w,hh,w,k%2?c:shade(c,1.15)]); y+=hh; w*=0.72; }
@@ -301,10 +301,10 @@ THEMES.citadel={ music:'citadel', air:'hum', grav:0.6,
       far.push([x,top-20,z-3,w,20,4,col],[x+0.5,top,z-2.4,w-1,0.4,3,shade(col,1.25)]);
       if(R()<0.4) far.push([x+1+R()*(w-3),top+0.4,z-1.8,1.2+R(),0.7+R(),1.2,shade(col,1.15)]); }
     /* the citadel: towers in two rows, the near ones bigger */
-    for(let x=-40;x<W+40;x+=7+R()*10) w40fTower(S,R,x,-30+R()*8,-8,12+R()*16,3+R()*3);
-    for(let x=-60;x<W+60;x+=12+R()*12) w40fTower(S,R,x,-52-R()*10,-6,20+R()*16,4+R()*4);
+    for(let x=-40;x<W+40;x+=9+R()*12) w40fTower(S,R,x,-40-R()*8,-8,10+R()*14,3+R()*3);
+    for(let x=-60;x<W+60;x+=12+R()*12) w40fTower(S,R,x,-64-R()*12,-6,18+R()*16,4+R()*4);
     /* crystal spires behind them; more inside the spire's level */
-    for(let x=-50;x<W+50;x+=(TH.spires?16:34)+R()*24) w40fSpire(S,R,x,-44-R()*14,-2,14+R()*14,pick(R,W40_GLOWS));
+    for(let x=-50;x<W+50;x+=(TH.spires?16:34)+R()*24) w40fSpire(S,R,x,-72-R()*14,-2,12+R()*14,pick(R,W40_GLOWS));
     /* masts with lamps that blink together */
     const blink=[]; for(let x=-30;x<W+30;x+=20+R()*26){ const z=-20-R()*6, m=w40dMast(R), k=0.16; put(far,scaled(m.near,k),x,-1,z); put(blink,scaled(m.lamp,k),x,-1,z); }
     if(blink.length){ const lm=new T.Mesh(tmpGeo(voxGeo(blink,1)),MAT.glow); world.add(lm); critters.push({tick(dt,time){ lm.visible=(time*1.2%1)<0.5; }}); }
@@ -470,7 +470,84 @@ function w40l3(){
   B.goal(27,57);
   return B.L;
 }
-const w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
+/* 40-4: Spacewalk. Out on the citadel's hull under the whole length of the comet's tail: chains of launch pods that
+   fire the hero from one to the next over the void, a blue bridge held up only while a button ticks, with lasers
+   over it, an asteroid field with jellies, Sputniks and a Zapbot, a pod up to a high rock for the second drop, lasers
+   across the deck to time, and a last chain of pods home. Long stretches with nothing under them. */
+function w40l4(){
+  const B=LevelBuilder(290,'citadel',18);
+  B.room(0,261).room(266,289,0,17,true);
+  B.ground(0,30).ground(54,80).ground(100,140).ground(190,209).ground(229,261);
+  B.sign(4,'Out on the hull. Mind your step: there is nothing below.');
+  B.coins(7,3,3).row(11,5,'?M?').enemy('blob',18).enemy('citadelSaucer',23,8,{rx:3});
+  /* the first chain of launch pods */
+  B.sign(26,'Launch pods! Step in, and hold {jump} to go far.');
+  B.pod(29,2,40,19).pod(40,9,45,18).coins(34,8,3).coins(45,13,3);
+  B.enemy('drone',63,6);
+  /* for Tumble: a locker with a cracked door */
+  B.fill(66,2,70,4,HARD).clear(67,2,69,3).cracked(70,2,70,3).coinBox(67,2,69,3);
+  /* the blue bridge, held while the button ticks; lasers over it */
+  B.sign(72,'The button holds the blue bridge up while it ticks. Run!');
+  B.button(76,2,5).row(81,2,'UUUUUUUUUUUUUUUUUUU').fill(86,12,94,12,HARD).laser(88,11,'d',8,2.4,0).laser(93,11,'d',8,2.4,1.2);
+  /* for Pip and Zig: coins far out over the bridge */
+  B.coins(83,8,14);
+  B.checkpoint(106);
+  B.row(110,5,'?M?').enemy('citadelMeteor',117,2,{period:2.6}).enemy('citadelMeteor',121,2,{period:2.6,phase:1.3}).enemy('citadelSat',128,6,{r:2.5});
+  /* for Pogo: a ledge far overhead */
+  B.row(133,15,'==').coins(133,16,2).enemy('blob',136);
+  /* the asteroid field */
+  w40Rock(B,146,149,5); w40Rock(B,155,158,8); w40Rock(B,164,167,6); w40Rock(B,174,176,9); w40Rock(B,183,186,5);
+  B.enemy('citadelJelly',151,4,{ry:0.8}).enemy('citadelSat',161,11,{r:2.4,sp:1.1}).enemy('drone',171,12,{ry:2}).enemy('citadelJelly',179,5,{ry:0.8,phase:1});
+  B.coins(146,5,4).coins(155,8,4).coins(174,9,3).coins(183,5,4);
+  /* a pod on a rock fires up and back to a high rock and the second drop */
+  B.pod(167,6,-30,20); w40Rock(B,155,159,14); B.drop(157,14).coins(155,14,2);
+  /* lasers across the deck, and a drop in plain sight between them */
+  B.laser(198,2,'l',6,2.6,0).laser(205,2,'l',6,2.6,1.3).drop(201,4).enemy('puff',194,7,{rx:2});
+  /* the last chain of pods home */
+  B.pod(209,2,40,19).pod(220,9,45,18).coins(214,12,10);
+  B.warp(233,2,'v').warp(238,3,'w',true);
+  B.goal(243);
+  /* the vault: pods up a shaft to a shelf */
+  w40Vault(B,266,289);
+  B.warp(268,2,'v',true).coinBox(272,3,273,4).pod(276,2,0,19).row(278,12,'====').drop(280,13).coins(278,13,2).row(282,5,'L').warp(285,2,'w');
+  return B.L;
+}
+/* 40-5: The Observatory. The finale, in a red light: everything the comet has, one after another and close
+   together (a Glorp over the landing, rocks over the void, lasers on a gantry, a wave of meteors, a Sputnik, jellies
+   over the widest gap, a tractor beam up to a rock with the second drop, a pod over the last gap), and then the gate
+   of the observatory and Professor Pulsar in his pod, walled in to the sky. */
+function w40l5(){
+  const B=LevelBuilder(220,'citadel',18);
+  B.room(0,185).room(190,219,0,17,true);
+  B.ground(0,26).ground(39,70).ground(87,120).ground(132,185);
+  B.sign(3,'The observatory! Professor Pulsar is up there, watching.');
+  B.coins(6,3,3).row(9,5,'?M?').enemy('citadelSaucer',17,8,{rx:3}).enemy('citadelMeteor',22,2,{period:2.6});
+  w40Rock(B,31,34,7); B.coins(31,7,4);
+  /* lasers on a gantry, then meteors and a Sputnik */
+  B.fill(44,11,52,11,HARD).laser(46,10,'d',8,2.2,0).laser(50,10,'d',8,2.2,1.1).coins(48,3,2);
+  B.enemy('citadelMeteor',56,2,{period:2.4}).enemy('citadelMeteor',60,2,{period:2.4,phase:0.8}).enemy('citadelMeteor',64,2,{period:2.4,phase:1.6}).drop(60,4);
+  B.enemy('citadelSat',67,7,{r:2.4}).enemy('blob',69);
+  /* jellies over the widest gap; for Pip, coins far out */
+  B.enemy('citadelJelly',75,4,{ry:1}).enemy('citadelJelly',82,5,{ry:1,phase:1.4}).coins(73,12,12);
+  B.checkpoint(92);
+  B.row(96,5,'?M?').enemy('drone',99,6);
+  /* a tractor beam up to a high rock with the second drop */
+  B.wind(103,2,104,12,0,70).coinCol(103,5,5); w40Rock(B,106,111,13); B.drop(110,14).coins(106,13,3);
+  B.warp(113,2,'v');
+  /* for Blorp: a lone pillar */
+  B.fill(117,2,117,14,HARD).coinCol(117,15,2);
+  /* a pod over the last gap */
+  B.pod(120,2,40,19).enemy('blob',136);
+  B.warp(139,3,'w',true);
+  B.sign(143,'Jump his beams, dodge his meteors. Stomp him when his pod overheats!');
+  /* the observatory: a gate at floor level, walls to the sky */
+  B.fill(148,5,148,17,HARD).fill(180,2,185,17,HARD);
+  B.boss(170,150,178,15,'pulsar');
+  /* the vault: jellies up to a shelf */
+  w40Vault(B,190,219);
+  B.warp(192,2,'v',true).coinBox(196,3,198,4).enemy('citadelJelly',202,4,{ry:0.4}).row(205,10,'====').drop(207,11).coins(205,11,2).row(211,5,'?L?').warp(215,2,'w');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the citadel's crystal spire: a stone foot, a stack of glowing prisms, and a ring of masts */
