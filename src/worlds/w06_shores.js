@@ -398,9 +398,9 @@ function w06l3(){
   B.coins(6,3,3).row(10,5,'?M?').enemy('snippy',15);
   /* a parasol under a plank with coins on it */
   w06Parasol(B,22,5,2).row(20,11,'======').coins(20,12,6);
-  /* the first pedalo, a flying fish leaping across its path; the first drop over the water */
+  /* the first pedalo, a flying fish leaping across its path, the first drop over the water; for Pip, coins up high */
   B.sign(29,'A pedalo! Step aboard, and it will carry you over the waves.');
-  B.cart(35,2,3,[[20,0]]).coins(38,5,3).drop(42,6).enemy('snapper',48.5,2,{rise:5,gap:2}).coins(51,5,3);
+  B.cart(35,2,3,[[20,0]]).coins(38,5,3).coins(41,11,8).drop(42,6).enemy('snapper',48.5,2,{rise:5,gap:2}).coins(51,5,3);
   B.fill(64,2,64,4,HARD).enemy('shoresGull',64,5).row(68,5,'B?B').enemy('shoresSandy',74);
   /* up onto the pier, and the rope swing off its end; the second drop hangs on the rope's way */
   B.stairs(80,4); w06Pier(B,84,93,5);
@@ -413,8 +413,6 @@ function w06l3(){
   /* the second pedalo over the swell, Gully on his post by the jetty */
   B.fill(132,2,132,4,HARD).enemy('shoresGull',132,5);
   B.cart(136,2,3,[[8,0],[4,3],[6,0],[4,-3],[8,0]]).arc(140,4,5).coins(150,8,4).enemy('snapper',156.5,2,{rise:5,gap:2.2}).arc(160,4,5);
-  /* for Pip: coins far out over the sea */
-  B.coins(170,10,1);
   /* parasols up to a plank; for Pogo, coins higher still */
   w06Parasol(B,175,5,2); w06Parasol(B,181,7,2); B.row(185,11,'===').coins(185,12,3).row(178,14,'==').coins(178,15,2);
   B.door(192,2,'z').enemy('shoresSandy',198).row(201,5,'B?B');
@@ -425,8 +423,46 @@ function w06l3(){
   return B.L;
 }
 
-function w06l4(){ const B=LevelBuilder(64,'shores'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w06l5(){ return w06l4(); }
+/* 6-4: Castle Sands. Sunset over the sandcastles: a castle whose cracked roof must be pounded through, beach balls to
+   bounce across the water, walls of brick, and a great keep with three floors whose doors lead round and up, to the
+   way out, to a hidden room, and (by a parasol) to the battlements. */
+function w06l4(){
+  const B=LevelBuilder(260,'shores');
+  B.room(0,229).room(234,259,0,15,true);
+  B.ground(0,55).ground(74,174).ground(187,229);
+  B.coins(6,3,3).row(9,5,'?M?').enemy('snippy',15).enemy('shoresSandy',20);
+  /* the first castle: up the steps, pound through the cracked roof, and out under the tower */
+  B.sign(23,'Cracked sand gives way to a ground pound. Press {down} in the air!');
+  B.stairs(26,4).fill(30,2,30,5,HARD).cracked(31,5,43,5).fill(44,4,45,15,HARD);
+  B.coins(32,2,3).drop(37,2).enemy('shoresSandy',40);
+  /* beach balls over the water */
+  B.sign(51,'Beach balls! Bounce from one to the next.');
+  B.bumper(58,3).bumper(62,4).bumper(66,4).bumper(70,3).enemy('snapper',64.5,2,{rise:3,gap:2.4}).coins(58,10,12);
+  /* a sandcastle wall of bricks, and Gully on the gatepost */
+  B.fill(80,2,81,4,BRICK).coins(80,5,2).row(85,5,'BmB').fill(90,2,90,5,HARD).enemy('shoresGull',90,6);
+  /* for Rocko: coins on a bed of urchins; for Nutmeg, a Spikit on a ledge of coins */
+  B.spikes(95,97).coins(95,3,3);
+  B.row(101,6,'HHHHH').coins(101,7,5).enemy('spikit',103,7);
+  B.checkpoint(110);
+  B.row(113,5,'?O?').enemy('snippy',119);
+  /* the keep: a door in, a door up, a door out; a door to a hidden room; a parasol up to the battlements */
+  B.sign(124,'The keep! Doors of one colour go together.');
+  B.fill(130,2,130,15,HARD).fill(160,2,160,15,HARD).fill(131,6,159,6,HARD).fill(131,11,159,11,HARD).clear(140,11,141,11);
+  B.door(127,2,'p').door(133,2,'p').coins(137,2,4).enemy('shoresSandy',146).row(149,5,'?B?').door(157,2,'q');
+  B.door(133,7,'q').enemy('snippy',146,7); w06Parasol(B,140,7,2); B.door(150,7,'s').door(157,7,'r');
+  B.coins(134,12,4).drop(152,12).row(155,12,'L').coins(144,12,6);
+  B.door(163,2,'r');
+  /* beach balls over the last of the water, Gully on a post */
+  B.bumper(177,4).bumper(181,5).bumper(185,4).coins(177,9,9);
+  B.enemy('shoresSandy',193).fill(198,2,198,4,HARD).enemy('shoresGull',198,5);
+  B.goal(205);
+  /* the hidden room: pound the cracked floor for the third drop */
+  B.fill(230,2,233,15,GROUND).ground(230,259).fill(234,2,234,15,HARD).fill(259,2,259,15,HARD);
+  B.door(237,2,'s').stairs(240,3).fill(243,4,252,4,HARD).cracked(246,4,247,4).coins(244,2,2).drop(250,2).coins(248,5,4).row(254,5,'?L?');
+  return B.L;
+}
+
+function w06l5(){ const B=LevelBuilder(64,'shores'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */
 /* a giant sandcastle for the landmark, its flags separate so they can flutter */
