@@ -433,8 +433,8 @@ function w28l4(){
   B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
   /* the bumper stack: bounce from one to the next, up and over the wall; the first drop at the top */
   B.sign(17,'Bounce up the bumpers and over the wall!');
-  B.bumper(23,3).bumper(26,6).bumper(23,9).bumper(26,12).fill(29,2,30,13,HARD).drop(23,13).coins(26,9,1).coins(23,6,1);
-  B.enemy('pinMagnet',38,6).enemy('pinTarget',41);
+  B.bumper(22,3).bumper(25,5).bumper(28,7).bumper(31,9).fill(34,2,35,11,HARD).drop(31,13).coins(25,8,1).coins(28,10,1);
+  B.enemy('pinMagnet',40,7).enemy('pinTarget',42);
   /* narrow ledges over the drain, each with a bumper on its far edge: jump clear of them */
   B.sign(43,'Jump clear of the bumpers!');
   B.row(48,4,'HH').bumper(50,5).row(55,5,'HH').bumper(57,6).row(62,4,'HH').bumper(64,5).row(68,5,'HH').bumper(70,6).coins(52,9,2).coins(59,10,2).coins(66,9,2);
