@@ -487,14 +487,14 @@ function w27l3(){
   B.door(47,46,'w27d',true).coinBox(50,46,51,47).fill(54,46,56,49,HARD).drop(55,51).coins(54,50,3).row(59,50,'?L?').enemy('paperFortune',62,46).door(66,46,'w27e');
   return B.L;
 }
-/* 27-4: The Pop-Up Book, drawn on blueprint. The level is a book of five pages, each a room of its own, walled to the
-   top and joined by doors. A switch folds the red card flat and the blue card up; a bridge over the ink is half of
+/* 27-4: The Pop-Up Book, drawn on blueprint. The level is a book of five pages, each walled off to the top and joined
+   by doors. A switch folds the red card flat and the blue card up; a bridge over the ink is half of
    each, with the switch on an island halfway. The thunderplum's bolt breaks cracked card and flips switches from afar:
    a pocket in the binding hides a drop behind cracked card over the ink. Then a crane flies the fourth page under red
    posts, and a door on the last page leads up to the attic. */
 function w27l4(){
   const B=LevelBuilder(295,'paper');
-  B.room(0,43).room(47,99).room(103,155).room(159,215).room(219,264).room(268,293,0,15,true);
+  B.room(0,264).room(268,293,0,15,true);
   for(const x of [44,100,156,216,265]) B.fill(x,0,x+2,15,GROUND);
   /* page one: the thunderplum, and a switch that opens the red gate */
   B.ground(0,43).coins(4,3,3).row(9,5,'?T?');
@@ -513,10 +513,10 @@ function w27l4(){
   B.ground(103,139).door(105,2,'p2').checkpoint(109).row(113,5,'?T?').enemy('paperStamp',120,9).enemy('paperHopper',125);
   B.door(130,2,'p3').enemy('paperFortune',135).row(135,9,'==').coins(135,10,2);
   B.fill(143,2,155,15,HARD).clear(144,2,146,4).cracked(143,2,143,4).drop(145,2,'storm').coins(146,2,1);
-  /* page four: a crane over the ink, red posts to hop, and a drop for a hop from the crane; for Pip, coins high */
+  /* page four: a crane over the ink, red posts to hop, coins for a hop from the crane; for Pip, coins high */
   B.ground(159,170).door(161,2,'p3').row(164,5,'B?B');
   B.sign(166,'Hop the posts as the crane flies!');
-  B.cart(171,2,3,[[31,0]],4.5).fill(180,2,180,2,RED).fill(194,2,194,2,RED).drop(187,6).coins(182,4,3).coins(196,4,3).coins(176,10,4);
+  B.cart(171,2,3,[[31,0]],4.5).fill(180,2,180,2,RED).fill(194,2,194,2,RED).coins(186,6,3).coins(182,4,3).coins(196,4,3).coins(176,10,4);
   B.ground(205,215).enemy('paperFortune',209).door(213,2,'p4');
   /* page five: the flag, and a door up to the attic */
   B.ground(219,264).door(221,2,'p4').row(225,5,'?L?').door(229,2,'att').enemy('paperHopper',233).goal(238);
@@ -524,8 +524,34 @@ function w27l4(){
   B.ground(268,294).fill(268,2,268,15,HARD).fill(293,2,294,15,HARD).door(271,2,'att').coinBox(274,2,275,3).spring(278,2).row(280,8,'===').drop(281,9).coins(285,3,4);
   return B.L;
 }
-function w27l5(){ const B=LevelBuilder(80,'paper'); B.ground(0,79).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?');
-  B.fill(40,2,41,15,HARD).fill(78,2,79,15,HARD).warp(36,2,'bx').warp(42,2,'bx',true).boss(62,46,76,12,'crumple'); return B.L; }
+/* 27-5: Crumple's Crease, at night under cut-out stars, the lanterns lit. A last climb over everything the peaks have
+   shown: a crane up onto a shelf, a bridge that folds out while the button ticks, a flock of planes over the ink, a
+   paper rope to swing on, and a card box with a cracked lid; then a pipe down into the paper dragon's den. */
+function w27l5(){
+  const B=LevelBuilder(217,'paper');
+  B.ground(0,30).ground(57,80,5).ground(97,120).ground(135,150,4).ground(157,216);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('paperHopper',16).enemy('paperFortune',25);
+  /* a crane up onto the shelf, under a post */
+  B.cart(31,2,3,[[10,0],[5,3],[8,0]],4.5).fill(38,2,38,2,HARD).coins(42,5,3).coins(36,8,3);
+  /* the shelf: a stamp, and for Pogo, a ruler seven up */
+  B.enemy('paperStamp',64,11).row(68,12,'==').coins(68,13,2).enemy('gloop',71,5);
+  /* a bridge that folds out while the button ticks, the first drop over it */
+  B.button(76,5,5).row(81,4,'UUUUUUUUUUUUUUUU').drop(89,7).coins(83,6,3).coins(92,6,3);
+  B.checkpoint(102).row(106,5,'?M?').enemy('paperFortune',113).enemy('swoop',117,12,{span:8});
+  /* planes over the ink; for Pip, coins far out and high */
+  B.flock(121,134,4,1.5,-1).coins(125,10,4);
+  /* a rope over the ink, and the second drop for a leap from the far end of its swing */
+  B.enemy('paperHopper',140,4).row(143,8,'?L?');
+  B.vine(155,10,5).drop(160,10).coins(152,9,2);
+  /* a card box with a cracked lid, and the third drop inside; for Rocko, coins on spikes */
+  B.ground(160,170,5).clear(161,2,168,3).cracked(164,4,165,4).drop(162,2).coins(166,2,2).spikes(173,176).coins(173,3,4);
+  B.sign(171,"Crumple's den. Jump his low swoops, stay under the high ones, and stomp him when he lies flat.");
+  B.warp(178,2,'w27in');
+  /* the den: walls to the top, the pipe out at the left, the dragon in the middle */
+  B.fill(181,2,182,15,HARD).fill(215,2,216,15,HARD).warp(183,2,'w27in',true);
+  B.boss(201,187,212,12,'crumple');
+  return B.L;
+}
 
 defWorld({n:27,name:'Papercraft Peaks',theme:'paper',levels:[w27l1,w27l2,w27l3,w27l4,w27l5],
   map:{

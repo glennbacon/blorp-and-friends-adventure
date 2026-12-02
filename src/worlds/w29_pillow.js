@@ -3,11 +3,13 @@
    bedposts like towers, a lamp and a ticking clock on the bedside table, a mobile of felt planets turning overhead and
    sheep hopping a fence far off for anyone still counting; dusk, then lamplight, then lights out with only the
    night-lights to see by. The last two are the dream itself: pastel skies, clouds of stuffing, staircases that go
-   nowhere, and gravity gone soft (the first low-gravity levels of the game). Pillows are bouncy blocks, and there are a
-   lot of them, often in long chains over nothing: the pits are plain darkness under the bed. Also here: counting sheep to
-   hop across (flocks), dream bubbles (bubble lifts), ticking clocks (red and blue blocks on a beat), spilt cocoa (sticky
-   blocks), scales, falling ledges, Wisps, Mimics and Smudge the bad dream. Its own creatures are the Inchsock, the Dust
-   Bunny and the Rouser, an alarm clock that rings and then runs. No boss: 11-5 is the long climb to the edge of the sky. */
+   nowhere, and gravity gone soft. Pillows are bouncy blocks, and there are a lot of them, often in long chains over
+   nothing: the pits are plain darkness under the bed. Sheets knotted into ropes hang from the bed rails, the dark under
+   the covers is a tunnel to crawl through by your own glow, and in the dream the furniture floats loose among satin
+   bumpers and doors open onto places they should not. Also here: dream bubbles, spilt cocoa (sticky blocks), crumbs
+   that crumble, Wisps, Mimics and Smudge the bad dream. Its own creatures are the Inchsock, the Dust Bunny and the
+   Rouser, an alarm clock that rings and then runs. No boss: 29-5 is the long fall to the bottom of the dream and the
+   climb back up, through doors, to morning. */
 
 /* ---------- the tune ---------- */
 /* @song */
@@ -198,10 +200,10 @@ THEMES.pillow={ music:'pillow', air:'crickets',
     {grav:0.82,dream:true,sky:['#5a8cf0','#c4a0f4','#ffc8e4'],skyMid:0.5,fog:0xd8bcec,fogNear:18,fogFar:150,hemiSky:0xfff4ff,hemiGround:0xb8a0d8,hemiI:0.6,sunI:0.56,sunCol:0xfff0f8,sunDir:[-0.4,0.75,0.5],
       glowCol:0xffe0f8,sunGlow:0.8,cloud:0.55,cloudCol:'#ffffff',cloudShade:'#e8c8f0',cloudY:0.6,stars:0.25,spokes:0.3,disc:['#fff3b0','#ffffff','#e0a0c0'],ring:'#ff9ad0',rays:0.3,
       cloudTints:['#f4e8ff','#ffe8f6','#e4eeff'],sat:1.1,hi:0.1,bloom:0.8,pil:['#ffb8e0','#b0e0ff','#dcc0ff','#ffe8a0','#b8f0d0','#ffc8a8'],skirt:['#c8a8f0','#e0c8ff'],under:'#1c1440',grade:{shadow:[0.98,0.94,1.08],high:[1.04,1.0,1.02]}},
-    /* the edge of the sky: the dream climbing into the stars */
-    {grav:0.82,dream:true,sky:['#140f48','#5a3ea8','#ff9ad0'],skyMid:0.48,fog:0x8a6ab8,fogNear:18,fogFar:150,hemiSky:0xffe8ff,hemiGround:0x8a70b8,hemiI:0.66,sunI:0.6,sunCol:0xffe0f4,sunDir:[-0.5,0.6,0.5],
-      glowCol:0xffb0e0,sunGlow:0.35,stars:0.85,shoot:1,cloud:0.3,cloudCol:'#f0c8f0',cloudShade:'#8a60b0',disc:['#ffb8e8','#ffffff','#8a60c0'],ring:'#9affe0',rays:0.2,
-      neb:['#ff7ac8','#6a8aff'],nebI:0.4,sat:1.12,bloom:0.7,dof:0.35,hi:0.1,cloudTints:['#b8a0e0','#d8a8e0','#a8b8f0'],pil:['#ffb8e0','#b8e0ff','#d8c0ff','#fff0a8','#b8ffd8'],skirt:['#7a5ab8','#9a7ad0'],under:'#0e0a2a',grade:{shadow:[0.94,0.92,1.12],high:[1.05,1.0,1.0]}}],
+    /* morning: the climb out of the dream into the dawn, the last stars going out over a sunrise */
+    {grav:0.82,dream:true,sky:['#34479e','#c98fd0','#ffd09a'],skyMid:0.5,fog:0xe2b4cc,fogNear:18,fogFar:150,hemiSky:0xfff0e4,hemiGround:0xa58cc4,hemiI:0.64,sunI:0.64,sunCol:0xffdcb8,sunDir:[0.5,0.45,0.5],
+      glowCol:0xffc080,sunGlow:0.85,stars:0.3,cloud:0.45,cloudCol:'#ffe2ea',cloudShade:'#c08ac0',cloudY:0.58,disc:['#ffc45a','#fff2c8','#ff8a4a'],rays:0.45,spokes:0.15,
+      neb:['#ff9ac8','#8a9aff'],nebI:0.18,sat:1.1,bloom:0.85,dof:0.35,hi:0.12,cloudTints:['#ffe0ec','#ffe8d4','#e8d8ff'],pil:['#ffc8d8','#ffe4a8','#d8c8ff','#b8e4ff','#ffd8b8'],skirt:['#a88ad0','#c8a8e0'],under:'#1a1240',grade:{shadow:[0.96,0.93,1.08],high:[1.07,1.0,0.93]}}],
   /* The far view. Under the lane, the dark under the bed with a frilled skirt along its top. Behind: mountains of
      pillows, quilted hills, bedposts like towers, the bedside table with its clock (the hands go round) and lamp, sheep
      hopping a fence for whoever is counting, and the mobile of felt planets turning overhead. In the dream the bed falls
@@ -375,9 +377,117 @@ function w29l2(){
   B.goal(244);
   return B.L;
 }
-function w29l3(){ const B=LevelBuilder(64,'pillow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w29l4(){ const B=LevelBuilder(64,'pillow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w29l5(){ const B=LevelBuilder(64,'pillow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 29-3: Under the Covers. Lights out, and the way on is a tunnel under the quilt, lit by a hero's own glow and the odd
+   night-light on a ribbon. A key to fetch from a fold of the quilt up a cocoa chimney, for the locked gate of the
+   sock drawer; Smudge the bad dream on your heels over crumbling crumbs; a pillow to pound up through a hole in the
+   covers to the second drop; star Wisps over cushions in the dark. */
+function w29l3(){
+  const B=LevelBuilder(272,'pillow');
+  B.room(0,247).room(248,271,0,15,true).set('dark',0.72).set('lightR',5.5);
+  B.ground(0,40).ground(49,96).ground(110,180).ground(196,247);
+  /* the covers overhead, low where they sag over the dips */
+  B.fill(0,12,40,15,GROUND).fill(41,10,48,15,GROUND).fill(49,11,96,15,GROUND).fill(97,11,109,15,GROUND).fill(110,11,126,15,GROUND).fill(127,10,140,15,GROUND).fill(141,11,180,15,GROUND).fill(181,10,195,15,GROUND).fill(196,12,226,15,GROUND);
+  B.sign(4,'Under the covers it is dark. Your own glow shows the way.').row(9,5,'?M?').coins(13,3,3).enemy('pillowBunny',17).row(22,5,'B?B').enemy('pillowSock',30);
+  B.bounce(44,45,2).coins(44,6,2);
+  /* the key, in a fold of the quilt at the top of a cocoa chimney */
+  B.sign(51,'The gate ahead is locked. Kick up between the cocoa for the key.');
+  B.sticky(58,5,58,10).sticky(62,5,62,10).clear(59,11,61,11).clear(59,12,73,14).key(71,12).coins(64,12,5).enemy('pillowSock',67);
+  B.coins(59,3,3).locks(80,2,80,10);
+  B.row(84,5,'?B?').enemy('pillowBunny',90);
+  /* Smudge, and crumbs that crumble under the dip */
+  B.sign(86,'Smudge, a bad dream, follows your every step. Keep moving!').enemy('shade',84,2,{until:114});
+  B.row(98,3,'KK').row(102,4,'KK').row(106,3,'KK').coins(98,5,2).coins(102,6,2).coins(106,5,2).drop(102,7);
+  B.checkpoint(114).row(118,5,'?M?').enemy('pillowSock',124);
+  /* a pillow under a hole in the covers: pound it, and up into the fold with the second drop */
+  B.bounce(128,129,1).clear(127,10,130,10).clear(127,11,138,13).drop(136,11).coins(131,11,4).coinCol(128,4,4);
+  B.enemy('pillowAlarm',146).row(150,5,'B?B').row(154,5,'I');
+  /* for Rocko: coins on a row of pins; for Tumble, a tunnel one tile high through a heap of pillows */
+  B.spikes(158,160).coins(158,3,3);
+  B.fill(165,2,175,5,GROUND).clear(165,2,175,2).coins(166,2,9).enemy('pillowBunny',172,6);
+  /* cushions over the dark, with star Wisps turning over them */
+  B.bounce(184,184,3).bounce(188,188,4).bounce(192,192,3).enemy('wisp',186,8,{rx:1}).enemy('wisp',190,8.5,{rx:1,phase:1.5});
+  B.row(200,5,'?').warp(204,2,'in').enemy('pillowSock',210).warp(214,3,'out',true);
+  /* for Pogo: a shelf too high to jump to */
+  B.row(219,8,'==').coins(219,9,2);
+  B.goal(228).fill(246,2,247,15,GROUND);
+  /* the sock drawer: a cocoa chimney up to the third drop */
+  B.ground(248,271).fill(248,2,248,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(250,2,'in',true).sticky(255,3,255,12).sticky(259,3,259,12).coinCol(257,4,7).drop(257,13).coinBox(261,3,264,5).warp(267,2,'out');
+  for(const q of [[6,9],[19,9],[33,9],[44,8],[54,8.5],[66,12.8],[75,8.5],[90,8.5],[103,8.5],[116,8.5],[133,12.6],[145,8.5],[160,8.5],[170,9],[186,7],[190,7],[201,9],[216,9],[232,9],[252,10],[264,10]]) w29Lamp(B,q[0],q[1]);
+  return B.L;
+}
+/* 29-4: Drifting Furniture. Asleep at last, and the bedroom has come loose: a bed adrift with a mattress to spring
+   from, satin bumpers strung across the dark, a chair and a table drifting, a wardrobe hanging in the air with the
+   second drop on its roof, a ledge circling like the mobile, an armchair over nothing, and a door that opens onto a
+   staircase that goes nowhere. Everything floats: jumps go higher and further. */
+function w29l4(){
+  const B=LevelBuilder(272,'pillow',20);
+  B.room(0,245).room(246,271,0,19,true);
+  B.ground(0,22).ground(57,82).ground(108,140).ground(186,245);
+  B.sign(4,'You are dreaming! Everything floats here: jumps go higher, and further.').row(9,6,'?F?').coins(13,3,3).enemy('pillowSock',17);
+  /* a bed adrift: a low footboard, a mattress, a high headboard */
+  B.fill(26,4,36,4,HARD).fill(26,5,26,6,HARD).fill(36,5,36,9,HARD).bounce(27,35,5).coins(29,8,5);
+  /* satin bumpers across the dark; the first drop over the middle one */
+  B.sign(20,'Bumpers bounce you on. Land on top of each!');
+  B.bumper(42,9).bumper(47,11).bumper(52,9).drop(47,15).coins(42,13,1).coins(52,13,1);
+  B.enemy('pillowBunny',62).row(66,6,'?B?').enemy('pillowAlarm',79);
+  /* for Pogo: a shelf too high to jump to, even here */
+  B.row(73,11,'==').coins(73,12,2);
+  /* a chair and a table drifting, and another chair */
+  B.plat(86,4,3,'y',4,1.2).plat(93,6,3,'x',4,1.3).plat(102,5,3,'y',4,1.2,1.5).coins(94,10,3);
+  B.checkpoint(112).row(116,6,'?M?').enemy('pillowSock',121);
+  /* the wardrobe in the air: two bumpers up to its roof and the second drop */
+  B.fill(130,8,135,12,HARD).bumper(124,6).bumper(127,9).drop(133,14).coins(131,13,2);
+  /* a ledge that circles like the mobile, bumpers, an armchair over nothing, and more bumpers */
+  B.plat(146,8,3,'c',3,1.0).bumper(155,7).bumper(160,9).enemy('puff',163,14,{rx:2});
+  B.fill(165,6,169,6,HARD).fill(165,7,165,7,HARD).fill(170,6,170,10,HARD).coins(166,8,3).bumper(175,8).bumper(180,6).row(167,13,'I');
+  B.row(190,6,'?B?').enemy('pillowBunny',195);
+  /* a door standing on its own: it opens onto somewhere else */
+  B.sign(199,'A door to nowhere? Press {down} in front of it and see.').door(203,2,'odd');
+  /* for Rocko: coins on a row of pins */
+  B.spikes(208,210).coins(208,3,3).enemy('pillowAlarm',215);
+  B.goal(224).fill(244,2,245,19,GROUND);
+  /* the other side of the door: a staircase to nowhere, and the third drop at the top of it */
+  B.ground(246,271).fill(246,2,246,19,HARD).fill(271,2,271,19,HARD);
+  B.door(249,2,'odd').row(253,5,'HH').row(256,8,'HH').row(259,11,'HH').row(262,14,'HH').drop(265,17).coins(253,6,2).coins(256,9,2).coins(259,12,2).coinBox(264,3,268,5);
+  return B.L;
+}
+/* 29-5: Back to Morning. The dream's last stretch, still floating, at dawn. First the long fall, from the top of the
+   dream down a shaft past quilt ledges and star Wisps to the very bottom; then the climb back up: a door that comes out
+   on a cliff top, a pillow to spring up the next cliff, a door to a ledge hung in the sky for the second drop, a long
+   knotted sheet across the dark, dream bubbles up a wall, and cushions over nothing to the flag in the sunrise. */
+function w29l5(){
+  const B=LevelBuilder(230,'pillow',48);
+  /* the top of the dream, where the level starts, and the shaft down */
+  B.fill(0,0,20,37,GROUND).start(3,38).ground(21,60).fill(35,8,36,47,HARD);
+  B.sign(6,'Morning is a long way up. But first, the long way down!',38).row(9,41,'?M?').coins(14,39,3);
+  B.row(23,30,'====').coins(23,31,4).row(29,20,'=====').drop(31,23).row(22,11,'===').coins(22,12,3);
+  B.enemy('wisp',27,25,{rx:1.4}).enemy('wisp',31,14,{rx:1.4,phase:2}).coinCol(33,26,6);
+  /* the bottom of the dream; a door that goes somewhere it should not */
+  B.row(40,5,'?B?').enemy('pillowBunny',46);
+  B.sign(50,'Doors in a dream open onto odd places. Press {down} in front of one.').door(57,2,'d1');
+  /* the first cliff: through the door to its top. For Blorp, a wall to scramble up instead. */
+  B.fill(61,0,84,13,GROUND).door(63,14,'d1').enemy('pillowSock',70,14).row(72,18,'B?B');
+  /* a pillow in the cliff top to spring up to the next */
+  B.bounce(80,82,13).coinCol(84,17,4);
+  B.fill(90,0,118,21,GROUND).checkpoint(93,22).row(97,26,'?M?').enemy('pillowAlarm',106,22);
+  /* a door to a ledge hung in the sky, with the second drop on it */
+  B.door(113,22,'d2').fill(97,36,105,36,HARD).door(103,37,'d2').drop(99,38).coins(98,37,4);
+  /* a long knotted sheet across the dark; for Pip, coins far out over it */
+  B.vine(123,32,8,0.9,1.5).coins(120,31,8);
+  B.fill(129,0,150,23,GROUND).enemy('pillowBunny',137,24).row(142,28,'?L?');
+  /* for Pogo: a shelf too high to jump to, even here */
+  B.row(131,32,'==').coins(131,33,2);
+  /* dream bubbles up the wall */
+  B.bubbles(147,24,12).coinCol(146,30,4);
+  B.fill(151,0,170,33,GROUND).enemy('pillowSock',158,34).enemy('pillowAlarm',165,34);
+  /* for Rocko: coins on a row of pins */
+  B.spikes(154,155,34).coins(154,35,2);
+  /* cushions over nothing to the morning; the third drop high over the middle one */
+  B.bounce(174,175,33).bounce(180,181,35).bounce(186,187,33).drop(180,44).coins(174,37,2).coins(186,37,2);
+  B.fill(191,0,229,37,GROUND).goal(198,38);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the pillow fort: a tower of cushions under a blanket roof, a flag on top, and a night-light in its window */
