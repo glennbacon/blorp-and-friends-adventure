@@ -497,8 +497,80 @@ function w25l3(){
   B.goal(66,SY);
   return B.L;
 }
-function w25l4(){ const B=LevelBuilder(64,'magma'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w25l5(){ const B=LevelBuilder(64,'magma'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 25-4: The Eruption. The mountain is awake and throwing rocks. A level to run through: boulders of molten rock
+   bouncing down a stair, an obsidian slide with lava gaps to jump at full tilt, a crumbling bridge, a second stair of
+   boulders, a mine cart across a lake of lava, flame jets firing in a wave, and boost pads to fling you over the last
+   of the lava. */
+function w25l4(){
+  const B=LevelBuilder(286,'magma');
+  B.room(0,255).room(260,285,0,15,true).set('cone',0.45).set('falls',[60,170]);
+  B.ground(0,19).ground(26,32,8).ground(33,44,11).ground(83,96).ground(107,118).ground(123,130,6).ground(131,140,9).ground(145,150).ground(177,198).ground(209,255);
+  B.sign(3,'The mountain is erupting! Run!');
+  B.coins(6,3,3).row(10,5,'?M?').enemy('magmaClinker',16);
+  /* boulders bounce down the stair: hop them, or bounce on their tops */
+  B.stairs(20,6).chute(33,8,3.2,-1).coins(27,10,4);
+  /* the obsidian slide: steps of glassy rock down to the lava, and the first drop over the first gap */
+  B.sign(41,'Obsidian is slippery! Jump the gaps as you slide.',11);
+  [[45,9],[48,7],[51,5],[54,3]].forEach(q=>B.fill(q[0],0,q[0]+2,q[1]-1,GROUND).ice(q[0],q[0]+2,q[1]-1));
+  B.ground(57,64).ice(57,64).ground(69,78).ice(69,78).drop(66,5).coins(70,4,3).arc(79,4,4);
+  B.enemy('magmaClinker',88).warp(91,2,'c').enemy('magmaCone',95);
+  /* a crumbling bridge */
+  B.row(97,2,'KKKKKKKKKK').coins(98,4,8);
+  B.warp(108,3,'d',true).checkpoint(113).row(115,5,'?M?');
+  /* the second stair of boulders; for Pogo, a ledge out of reach; for Tumble, a cracked niche in the terrace */
+  B.stairs(119,4).chute(131,6,2.8,-1).row(125,12,'==').coins(125,13,2);
+  B.clear(137,6,139,7).cracked(140,6,140,7).coinBox(137,6,139,7);
+  B.stairs(141,4,-1);
+  /* the mine cart across the lake; the second drop over its way; for Pip, coins up high */
+  B.cart(151,2,3,[[22,0]],5).drop(162,7).coins(156,5,3).coins(166,5,3).coins(154,11,16);
+  /* flame jets firing in a wave */
+  B.jet(183,2,3,2.4,0).jet(186,2,3,2.4,0.8).jet(189,2,3,2.4,1.6).coins(184,3,2).coins(187,3,2);
+  /* boost pads over the last lava, with a cracked ledge in the middle for anyone who stops */
+  B.boost(193,198,1).fall(203,3,2).coins(200,6,8);
+  B.enemy('magmaCone',214).enemy('magmaClinker',220).row(224,5,'?B?');
+  /* for Rocko: coins on obsidian shards */
+  B.spikes(228,230).coins(228,3,3);
+  B.goal(235);
+  /* the cellar: a step up to the third drop */
+  w25Cellar(B,260,285);
+  B.warp(262,2,'c',true).stairs(266,3).ground(269,276,5).drop(273,8).row(270,9,'?L?').coins(270,6,3).coinBox(278,3,279,4).warp(281,2,'d');
+  return B.L;
+}
+/* 25-5: The Crater Rim. Night, the broken moon over the crater. Everything the mountain has, in tighter turns:
+   Scorchlings and an Emberling between rocks (and a frostberry to stop them), an ember chain by the path, a string of
+   cracked ledges, a ride under another chain, a steam vent up to a shelf. Then the gate in the crater wall, and Sir
+   Scorchalot's court: walled to the sky, with nowhere to hide from his shockwaves, his magma and his charge. */
+function w25l5(){
+  const B=LevelBuilder(192,'magma');
+  B.room(0,163).room(168,191,0,15,true).set('cone',0.6).set('falls',[60]);
+  B.ground(0,24).ground(28,30).ground(34,36).ground(40,52).ground(73,90).ground(107,163);
+  B.sign(3,'The crater rim! Sir Scorchalot is near.');
+  B.coins(6,3,3).row(10,5,'?M?').enemy('magmaClinker',18);
+  /* rocks in the lava: two Scorchlings and an Emberling */
+  B.enemy('magmaScorch',26,2,{rise:4,gap:2}).enemy('magmaScorch',32,2,{rise:4,gap:2,phase:0.7}).enemy('ember',38,2,{rise:4,gap:2,phase:1.4}).coins(28,4,3).coins(34,4,3);
+  /* a frostberry, and an ember chain by the path */
+  B.row(42,5,'?N?').firebar(48,5,4,1.6);
+  /* cracked ledges, down and up */
+  B.fall(54,3,3).fall(59,4,3).fall(64,3,3).fall(69,2,3).coins(54,4,3).coins(59,5,3).coins(64,4,3);
+  B.checkpoint(76).row(79,5,'?M?').enemy('magmaClinker',84);
+  /* for Rocko: coins on obsidian shards */
+  B.spikes(87,88).coins(87,3,2).enemy('magmaCone',90);
+  /* a ride under an ember chain; for Pip, coins high over the lava */
+  B.plat(92,2,3,'x',9,0.9).firebar(98,7,4,1.3).coins(93,12,12);
+  /* the steam vent up to a shelf with the first drop; the second is plain on the way */
+  B.geyser(110,2,7,4).fill(113,8,115,8,HARD).drop(114,9).drop(102,4);
+  /* for Blorp: a pillar on a block */
+  B.row(118,5,'?H?').fill(119,6,119,12,HARD).coinCol(119,13,2);
+  B.warp(121,2,'e').warp(116,3,'f',true);
+  B.sign(124,'Jump his shockwaves. Stomp him while he cools!');
+  /* the court: a gate at floor level, and walls to the sky */
+  B.fill(126,5,126,15,HARD).fill(158,2,163,15,HARD);
+  B.boss(150,128,156,12,'scorchalot');
+  /* the cellar: cracked ledges over a pool, and the third drop over them */
+  w25Cellar(B,168,191); B.clear(175,0,183,1);
+  B.warp(170,2,'e',true).fall(176,2,2).fall(180,3,2).coins(176,3,2).coins(180,4,2).drop(178,6).row(185,5,'L').coins(173,3,2).warp(188,2,'f');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the volcano: a stepped cone of dark rock, rivers of lava down its face and a glowing crater */

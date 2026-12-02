@@ -372,13 +372,13 @@ function w24l1(){
    to be swum under; a cascade of three pools, each a leap out of the water up to the next; boulders down the steps
    from the top; and ribs on chains over the river. A door at the top of the cascade opens on a grotto. */
 function w24l2(){
-  const B=LevelBuilder(250,'fossil',20);
-  B.room(0,224).room(229,249,0,19,true);
+  const B=LevelBuilder(254,'fossil',20);
+  B.room(0,224).room(229,253,0,19,true);
   B.ground(0,25).ground(26,27,3).ground(28,29,4).ground(30,31,5).ground(32,100,6);
   B.coins(6,3,3).row(10,5,'?M?').enemy('bones',18).coins(26,4,2).coins(30,6,2);
   /* the first pool, and its piranha */
   B.sign(33,'Piranhas patrol the pools. Wait for one to turn, then swim.',6);
-  B.clear(36,1,47,5).water(36,1,47,5).enemy('fossilShoal',41,3,{rx:4}).coins(38,1,8);
+  B.clear(36,1,47,5).water(36,1,47,5).enemy('fossilShoal',41,3,{rx:4}).coins(38,2,8);
   B.enemy('fossilRaptor',52,6).row(53,10,'B?B');
   /* for Pogo: a ledge too high to jump to */
   B.row(56,13,'==').coins(56,14,2);
@@ -413,8 +413,8 @@ function w24l2(){
   B.ground(204,224).enemy('bones',212).door(167,2,'t',true);
   B.goal(206);
   /* the grotto behind the door: a geyser to a ledge, the third drop, a life */
-  w24Hut(B,229,249,20);
-  B.door(231,2,'s',true).coinBox(234,3,236,4).geyser(239,2,8,4).coinCol(239,4,5).row(241,11,'====').drop(243,12).coins(241,12,2).row(237,15,'?L?').door(246,2,'t');
+  w24Hut(B,229,253,20);
+  B.door(231,2,'s',true).coinBox(234,3,236,4).geyser(240,2,8,4).coinCol(240,4,5).row(242,11,'====').drop(244,12).coins(242,12,2).row(238,15,'?L?').door(250,2,'t');
   return B.L;
 }
 /* 24-3: The Dig Site. Noon among the diggers' tents, on a shelf of fossil stone with the quarry cut deep below it (a
@@ -457,8 +457,8 @@ function w24l3(){
    rising in bubbles to a high road over a flooded gallery where piranhas patrol (fall in, and swim to a gap to leap
    back up); bone scales over the river; a chimney up into the light with a geyser in it; and a tar wall to kick up. */
 function w24l4(){
-  const B=LevelBuilder(244,'fossil');
-  B.room(0,225).room(230,243,0,15,true);
+  const B=LevelBuilder(254,'fossil');
+  B.room(0,225).room(230,253,0,15,true);
   B.fill(0,12,225,15,GROUND).clear(140,12,160,15);
   B.ground(0,36).ground(50,55).ground(56,90).ground(91,104).ground(116,117).ground(130,177).ground(178,205,9).ground(206,225);
   B.sign(4,'Behind the falls. Mind the roof!').coins(8,3,3).row(11,5,'?M?').enemy('bones',16);
@@ -487,8 +487,8 @@ function w24l4(){
   B.coinCol(176,4,4).enemy('fossilStal',186,11).enemy('fossilStal',192,11).enemy('bones',198,9).row(190,9,'I');
   B.goal(209);
   /* an amber pocket off the pipe: a geyser, a shelf, the third drop */
-  w24Hut(B,230,243,16);
-  B.warp(232,2,'b',true).coinBox(235,3,236,4).geyser(238,2,6,4).coinCol(238,4,4).row(239,9,'===').drop(240,10).row(234,7,'L').warp(241,2,'c');
+  w24Hut(B,230,253,16);
+  B.warp(232,2,'b',true).coinBox(235,3,237,4).geyser(241,2,6,4).coinCol(241,4,4).row(243,9,'====').drop(245,10).row(237,7,'L').warp(250,2,'c');
   return B.L;
 }
 /* 24-5: The Great Skeleton. Sunset, and the climb up the bones of the biggest giant of all, from the river to the top
@@ -497,9 +497,9 @@ function w24l4(){
    from it to the shoulders; the neck, with raptors on it; and the flag on the skull. A fall lands on the bones below.
    A pipe on the hips goes down to a hollow bone with the third drop in it. */
 function w24l5(){
-  const B=LevelBuilder(124,'fossil',60);
-  B.set('rim',50).room(0,99,0,59).room(104,123,0,15,true);
-  B.ground(0,19).ground(35,99).fill(96,2,99,59,GROUND).fill(100,16,123,59,GROUND);
+  const B=LevelBuilder(128,'fossil',60);
+  B.set('rim',50).room(0,99,0,59).room(104,127,0,15,true);
+  B.ground(0,19).ground(35,99).fill(96,2,99,59,GROUND).fill(100,16,127,59,GROUND);
   /* the river at the giant's feet: slabs that drop a moment after they are stood on */
   B.coins(6,3,3).row(9,5,'?M?').enemy('bones',15);
   B.sign(17,'These slabs drop a moment after you land. Do not hang about!');
@@ -526,8 +526,8 @@ function w24l5(){
   B.fill(48,49,95,49,HARD).row(54,49,'=====').spring(62,50).row(52,56,'====').drop(53,57).coins(57,52,3);
   B.enemy('swoop',70,55,{span:9}).goal(74,50);
   /* the hollow bone */
-  w24Hut(B,104,123,16);
-  B.warp(106,2,'s',true).coinBox(109,3,111,4).geyser(114,2,6,4).coinCol(114,4,4).row(115,9,'====').drop(117,10).row(109,7,'L').warp(120,2,'t');
+  w24Hut(B,104,127,16);
+  B.warp(106,2,'s',true).coinBox(109,3,111,4).geyser(115,2,6,4).coinCol(115,4,4).row(117,9,'====').drop(119,10).row(111,7,'L').warp(124,2,'t');
   return B.L;
 }
 

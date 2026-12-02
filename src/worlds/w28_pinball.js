@@ -423,8 +423,81 @@ function w28l3(){
   B.bumper(249,3).row(251,8,'===').drop(252,9).row(254,5,'?L?').door(258,2,'b');
   return B.L;
 }
-function w28l4(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w28l5(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 28-4: Bumper Reef. The ocean table, all bumpers: a stack of them to pinball up and over a wall, narrow ledges over
+   the drain with a bumper on the far edge of each to jump clear of, a pool to swim across, a rope out over the drain
+   with a bumper to catch you between it and the next, and a pipe down to the bumper chimney. */
+function w28l4(){
+  const B=LevelBuilder(262,'pinball');
+  B.room(0,227).room(232,261,0,15,true);
+  B.ground(0,45).ground(72,140).ground(172,227);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
+  /* the bumper stack: bounce from one to the next, up and over the wall; the first drop at the top */
+  B.sign(17,'Bounce up the bumpers and over the wall!');
+  B.bumper(23,3).bumper(26,6).bumper(23,9).bumper(26,12).fill(29,2,30,13,HARD).drop(23,13).coins(26,9,1).coins(23,6,1);
+  B.enemy('pinMagnet',38,6).enemy('pinTarget',41);
+  /* narrow ledges over the drain, each with a bumper on its far edge: jump clear of them */
+  B.sign(43,'Jump clear of the bumpers!');
+  B.row(48,4,'HH').bumper(50,5).row(55,5,'HH').bumper(57,6).row(62,4,'HH').bumper(64,5).row(68,5,'HH').bumper(70,6).coins(52,9,2).coins(59,10,2).coins(66,9,2);
+  B.checkpoint(78).row(82,5,'?M?').enemy('pinSteelie',92);
+  /* the pool: swim across; the second drop on the bottom, under a Puffer; for Splosh, coins in the deep corner */
+  B.fill(99,2,99,6,HARD).fill(119,2,119,6,HARD).water(100,2,118,6).enemy('puffer',109,4,{rx:5}).drop(110,2).coins(101,2,2).coins(116,2,2);
+  /* for Tumble: a bank of targets with coins behind it */
+  B.fill(125,2,129,4,HARD).clear(126,2,128,3).cracked(125,2,125,3).coinBox(126,2,128,3);
+  /* a rope over the drain, a bumper to catch you, and a second rope on; for Pip, coins far out above */
+  B.sign(133,'Rope, bumper, rope!');
+  B.vine(145,9,6).bumper(156,3).vine(163,10,6,0.9,1.7,1.2).coins(148,14,16);
+  B.enemy('pinMagnet',180,7).enemy('blob',184);
+  /* for Pogo: a rail too high to jump to */
+  B.row(176,9,'==').coins(176,10,2);
+  /* for Blorp: a chrome post on a block */
+  B.row(188,5,'?H?').fill(189,6,189,13,HARD).coinCol(189,14,2);
+  B.warp(194,2,'in').enemy('pinTarget',199).warp(201,3,'out',true);
+  /* for Rocko: coins over a pair of spikes */
+  B.spikes(204,205).coins(204,3,2);
+  B.goal(208);
+  /* the bumper chimney: walls to the top, bumpers up it by turns, and the third drop at the top */
+  w28Vault(B,232,261,16);
+  B.warp(234,2,'in',true).fill(239,6,239,15,HARD).fill(247,6,247,15,HARD).bumper(242,3).bumper(245,6).bumper(242,9).bumper(245,12).drop(243,14).coins(240,13,1).coins(246,10,1);
+  B.row(250,5,'?L?').coins(250,3,3).warp(256,2,'out');
+  return B.L;
+}
+/* 28-5: Jackpot! The gold table, and everything the palace has taught: a button that lights the jackpot bridge over
+   the drain, a Steelie and a Magnet, the thunderplum and a vault of drop targets to bolt open, a flipper to kick you
+   over the drain, a field of bumpers under a Tilt-bob, the ramp up to the top rail, and last the jackpot run: two
+   buttons on islands in the drain, two bridges, and a Magnet tugging overhead. */
+function w28l5(){
+  const B=LevelBuilder(250,'pinball');
+  B.ground(0,30).ground(45,104).ground(119,124).ground(146,170).ground(180,183,3).ground(193,249);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
+  /* the first jackpot bridge, lit by a button; the first drop over it */
+  B.sign(16,'Jackpot! Press the button and the bridge lights up. Run!').button(21,2,5).row(31,2,'UUUUUUUUUUUUUU').drop(38,5).coins(33,4,3).coins(41,4,3);
+  B.enemy('pinSteelie',56).enemy('pinMagnet',62,7);
+  /* the thunderplum, and a vault of drop targets: bolt the door open for the third drop */
+  B.sign(65,'A vault of targets! Bolt the door open with the thunderplum.').row(67,5,'?T?');
+  B.fill(76,2,82,5,HARD).clear(77,2,81,4).cracked(76,2,76,4).drop(80,2,'storm').coinBox(77,3,79,4);
+  B.enemy('pinTarget',88).enemy('blob',92);
+  B.checkpoint(96).row(99,5,'?M?');
+  /* a flipper at the edge of the drain kicks you over it */
+  B.sign(101,'Land on the flipper!').enemy('pinFlipper',103,2,{dir:1}).coins(110,9,5);
+  /* for Nutmeg: a Spikit pacing a shelf of coins */
+  B.row(119,6,'HHH').coins(119,7,2).enemy('spikit',121,7);
+  /* a field of bumpers over the drain, a Tilt-bob swinging over it; for Pip, coins far out */
+  B.bumper(128,3).bumper(132,4).bumper(136,3).bumper(140,4).coins(132,7,1).coins(140,7,1).enemy('pinTilt',134,14,{len:5.5,amp:0.9,sp:1.4}).coins(126,13,16);
+  /* the ramp up to the top rail and the second drop */
+  B.sign(147,'Ramp!').boost(150,156,1).row(160,8,'=====').drop(162,9).coins(160,9,1).coins(164,9,1);
+  /* the jackpot run: two buttons, two bridges, a Magnet over the first */
+  B.sign(163,'The jackpot run! Press, run, press!').button(167,2,4).row(171,2,'UUUUUUUUU').button(181,3,4).row(184,2,'UUUUUUUUU');
+  B.enemy('pinMagnet',175,9,{pull:12}).coins(172,4,7).coins(185,4,7);
+  B.row(198,5,'?L?').enemy('pinSteelie',206);
+  /* for Pogo: a rail too high to jump to */
+  B.row(210,9,'==').coins(210,10,2);
+  /* for Blorp: a chrome post on a block */
+  B.row(214,5,'?H?').fill(215,6,215,13,HARD).coinCol(215,14,2);
+  /* for Rocko: coins over a pair of spikes */
+  B.spikes(220,221).coins(220,3,2);
+  B.goal(228);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:28,name:'Pinball Palace',theme:'pinball',levels:[w28l1,w28l2,w28l3,w28l4,w28l5],
