@@ -319,10 +319,171 @@ THEMES.toybox={ music:'toybox', air:'bells',
 };
 
 /* ---------- the levels ---------- */
-function w26l1(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w26l2(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w26l3(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w26l4(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 26-1: The Marble Run. Afternoon sun on the play-mat, and every marble in the box is loose. They roll out of hatches
+   and down a stair of blocks, onto a card bridge over the ball pit, along a belt running the wrong way, and down a
+   rack of rulers stacked three high; the second drop is out along the top ruler over the pit. A pipe at the far end
+   leads down into the marble box itself. */
+function w26l1(){
+  const B=LevelBuilder(262,'toybox');
+  B.room(0,230).room(235,261,0,15,true);
+  B.ground(0,48).ground(59,90,4).ground(91,135).ground(149,163).ground(173,230);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('toyboxTommy',18,2,{beat:2.5});
+  /* a hill of blocks with a hatch on top: the marbles bounce down the stair at you. The first drop hangs over it. */
+  B.sign(21,'Marbles roll out of that hatch. Hop them, or bounce on their tops!');
+  B.stairs(24,4).ground(28,40,6).chute(36,6,3.4,-1).stairs(41,4,-1).coins(29,7,5).drop(32,9);
+  /* a bridge of playing cards over the ball pit: it falls away under you */
+  B.row(49,3,'KKKKKKKKKK').arc(50,6,8);
+  /* a belt running back toward you, and a hatch at its far end */
+  B.row(62,7,'B?B').enemy('toyboxTommy',66,4,{beat:2});
+  B.conveyor(72,84,3,-1).chute(86,4,3.2,-1,1).coins(73,6,10);
+  /* for Pogo: a ruler too high to jump to */
+  B.row(76,10,'===').coins(76,11,3);
+  /* for Tumble: a tin hut with a cracked wall */
+  B.fill(96,2,99,4,HARD).clear(97,2,98,3).cracked(96,2,96,3).coinBox(97,2,98,3);
+  B.enemy('toyboxMouse',104);
+  B.checkpoint(110);
+  B.row(113,5,'?M?');
+  /* the rack: three rulers, one above another, and a hatch at the top. Marbles roll off each and drop to the next. */
+  B.row(124,5,'========').row(120,8,'========').row(124,11,'========').chute(132,12,3.6,-1).coins(125,6,3).coins(121,9,3);
+  /* out along the top ruler over the pit to the second drop; the way below is a sliding toy car */
+  B.row(134,11,'===============').coins(136,12,8).drop(146,13);
+  B.plat(137,3,3,'x',6,1.6).coins(140,6,4);
+  B.enemy('copycat',156);
+  /* a drum in the ball pit; for Pip, coins far out over it */
+  B.row(167,1,'JJ').coins(162,9,12);
+  /* a last stair of blocks, and marbles down it */
+  B.stairs(176,5).ground(181,192,7).chute(191,7,3.2,-1).enemy('toyboxTommy',185,7,{beat:2}).coins(182,9,4);
+  /* for Blorp: a lone post */
+  B.row(198,5,'?H?').fill(199,6,199,13,HARD).coinCol(199,14,2);
+  B.warp(203,2,'in').enemy('toyboxMouse',207).warp(209,3,'out',true);
+  B.goal(212);
+  /* the marble box: rulers up to the third drop, and a life */
+  B.fill(231,2,234,15,GROUND).ground(235,261).fill(235,2,235,15,HARD).fill(261,2,261,15,HARD);
+  B.warp(237,2,'in',true).coinBox(240,3,241,4).row(243,5,'===').row(247,8,'====').drop(249,10).coins(247,9,1).coins(250,9,1).row(253,5,'?L?').coinBox(253,7,255,7).warp(257,2,'out');
+  return B.L;
+}
+/* 26-2: The Clockwork Railway. Late afternoon, and the wooden railway runs right across the ball pit. A long ride over
+   a hump with a toy helicopter on patrol; a level crossing, where a button drops the red signal and lays blue rails
+   for a few seconds; then the points: press the button, catch the train, and be through the signal on the viaduct
+   before it comes back (miss it, and you are only left on the pier under it). A cellar under the next station, a
+   climb on the last train up to the high shelf, and the flag. */
+function w26l2(){
+  const B=LevelBuilder(250,'toybox');
+  B.ground(0,30).ground(68,87).ground(95,123).ground(141,146,4).ground(163,197).ground(218,224,7).ground(225,249);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('toyboxTommy',17,2,{beat:2}).enemy('copycat',25);
+  /* the first train: over a hump, the first drop a hop above it, and a toy helicopter keeping level with you */
+  B.cart(31,2,3,[[10,0],[4,4],[6,0],[4,-4],[10,0]]).coins(36,5,6).drop(48,9).enemy('drone',60,7,{ry:2});
+  /* the level crossing: a button drops the red signal and lays blue rails over the gap, for five seconds */
+  B.sign(70,'A button! It drops the red signal and lays the blue rails, but only for a while. Run!');
+  B.button(76,2,5).fill(81,2,81,15,RED).row(88,2,'UUUUUUU').coins(88,4,7).enemy('toyboxMouse',85);
+  B.row(97,5,'?B?').enemy('toyboxTommy',99,2,{beat:1.5});
+  /* for Tumble: a tunnel too low to walk through */
+  B.fill(102,3,107,4,HARD).coins(102,2,6);
+  B.checkpoint(112);
+  B.row(115,5,'?M?');
+  /* the points: press, board, and be through the signal on the viaduct before it comes back. Under the signal is a
+     pier to fall on, should it beat you. The second drop is on a ruler over the far end of the viaduct. */
+  B.sign(118,'Seven seconds on this one. Press, jump aboard, and through the signal!');
+  B.button(120,2,7).cart(124,2,3,[[10,0],[3,3],[12,0],[3,-3],[8,0]]).fill(144,5,144,15,RED).coins(130,5,4);
+  B.row(147,7,'==========').coins(148,8,3).drop(154,9);
+  /* the station cellar: pound through the cracked block in the platform, and out through the ruler at the far end */
+  B.stairs(166,3).ground(169,184,5).stairs(185,3,-1).cracked(174,4,175,4).clear(171,2,182,3).row(181,4,'=').coinBox(176,2,179,3).drop(172,2).row(177,8,'I');
+  B.enemy('copycat',180,5);
+  /* for Blorp a lone post, and for Pogo a ruler too high to jump to */
+  B.row(188,5,'?H?').fill(189,6,189,13,HARD).coinCol(189,14,2).row(193,9,'===').coins(193,10,3).enemy('toyboxMouse',195);
+  /* the last train, up to the high shelf, the helicopter about again; for Pip, coins far out over the pit */
+  B.cart(198,2,3,[[6,0],[5,5],[6,0]]).enemy('drone',214,11,{ry:2}).coins(201,12,10);
+  B.goal(230);
+  return B.L;
+}
+/* 26-3: The Bookcase. Sunset, high up the bookcase, where the floor is a long way down. Five shelves, climbed one by
+   one, there and back: along the bottom shelf past a marble hatch to a toy lift; back along the next and up a narrow
+   gap between the bookcase's side and a stack of books, kicking from one to the other off a drum; along the third,
+   where a drum in the shelf throws you to a ruler under the shelf above (the second drop) and a cracked book hides a
+   cubbyhole (the third); a jack-in-the-box up to the fourth; and up a stair of card ledges that fall away under you
+   to the top of the bookcase and the flag. */
+function w26l3(){
+  const B=LevelBuilder(90,'toybox',52);
+  B.fill(0,0,1,51,HARD).fill(88,0,89,51,HARD);
+  B.ground(2,29).ground(34,87);
+  B.fill(2,11,77,11,GROUND).fill(6,21,87,21,GROUND).fill(2,31,79,31,GROUND).fill(14,41,87,41,GROUND);
+  /* the bottom shelf, heading right */
+  B.coins(6,3,3).row(9,5,'?M?').enemy('toyboxTommy',16,2,{beat:2});
+  B.stairs(20,3).ground(23,29,5).arc(29,6,6);
+  B.ground(38,44,5).drop(41,8).coins(39,6,5).enemy('toyboxMouse',52).enemy('stack',59).row(65,5,'?B?');
+  B.chute(75,2,3.6,-1);
+  /* a toy lift up to the second shelf */
+  B.plat(80,3,3,'y',10,1.0).coinCol(84,4,6);
+  /* the second shelf, heading left: a gap in it to the shelf below */
+  B.enemy('copycat',70,12).clear(60,11,63,11).arc(59,13,6).row(48,15,'?B?').enemy('toyboxTommy',36,12,{beat:2}).enemy('toyboxMouse',24,12);
+  /* for Pogo: a ruler too high to jump to */
+  B.row(40,18,'==').coins(40,19,2);
+  /* the gap at the end: a drum in the floor, and the bookcase's side and a stack of books close enough to kick between */
+  B.sign(10,'Bounce off the drum, then kick from wall to wall to climb!',12);
+  B.fill(5,15,5,21,HARD).fill(2,11,4,11,BOUNCE).coinCol(3,15,5);
+  /* the third shelf, heading right */
+  B.checkpoint(9,22).row(14,25,'?M?');
+  B.fill(28,25,29,25,HARD).enemy('skitter',28,26,{leash:3});
+  /* a drum in the shelf throws you to a ruler under the shelf above, and the second drop */
+  B.fill(39,21,40,21,BOUNCE).row(42,27,'====').drop(43,28).coins(44,28,2);
+  /* the cubbyhole, under a cracked book in the shelf above: the third drop, and a ruler out */
+  B.fill(50,28,60,31,GROUND).clear(51,29,59,30).cracked(55,31).row(52,31,'=').drop(57,29).coins(53,29,2);
+  B.row(53,25,'I').enemy('clonk',66,28).enemy('toyboxTommy',72,22,{beat:2});
+  /* a jack-in-the-box up to the fourth shelf; for Pip, coins far out over the gap */
+  B.sign(78,'Land on the jack-in-the-box, and up you go!',22).enemy('springle',84,22).coins(74,37,5);
+  /* the fourth shelf, heading left: for Tumble a book-end hut with a cracked wall, a gap in the shelf */
+  B.enemy('toyboxTommy',72,32,{beat:2}).fill(62,32,65,34,HARD).clear(63,32,64,33).cracked(65,32,65,33).coinBox(63,32,64,33);
+  B.enemy('stack',46,32).clear(36,31,39,31).enemy('copycat',26,32);
+  /* card ledges, falling away under you, up to the top */
+  B.fall(10,35,2).fall(5,38,2).fall(10,41,2).coins(5,40,2);
+  /* the top of the bookcase; for Blorp, a lone post */
+  B.coins(18,43,4).enemy('toyboxTommy',26,42,{beat:2}).row(32,45,'?H?').fill(33,46,33,49,HARD).coinCol(33,50,2).enemy('toyboxMouse',44,42);
+  B.goal(54,42);
+  return B.L;
+}
+/* 26-4: Jack-in-the-Box Jamboree. Lamplight, the curtains half drawn, and every spring in the toy box let loose. Toy
+   cannons fire you one into the next across the ball pit (with one down in the pit to fire you back if you fall
+   short); a run of bumpers to bounce along; a jack-in-the-box with a life hidden over his head; a cannon straight up
+   to a ruler and the second drop; a long chain of three cannons; and a pipe down into the toy box, where one more
+   cannon fires you up to the third drop. */
+function w26l4(){
+  const B=LevelBuilder(270,'toybox');
+  B.room(0,240).room(245,269,0,15,true);
+  B.ground(0,28).ground(45,60,7).ground(61,80).ground(99,133).ground(158,201).ground(216,240);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('toyboxTommy',17,2,{beat:2});
+  B.sign(22,'Toy cannons! Step in, and off you go the way it points.');
+  /* the first chain: a cannon off the edge into one in mid-air, up onto the toy chest; one down in the pit fires you back */
+  B.pod(30,3,30,22).pod(37,9,35,20).pod(34,2,-35,19).coins(41,14,3);
+  B.drop(52,9).enemy('copycat',56,7);
+  /* for Pogo: a ruler too high to jump to from the chest */
+  B.row(48,14,'==').coins(48,15,2);
+  B.row(66,5,'B?B').enemy('toyboxMouse',72);
+  /* bumpers across the pit; for Pip, coins far out above them */
+  B.sign(76,'Bumpers! Bounce from one to the next. Hold {jump} for more.');
+  B.bumper(82,3).bumper(86,4).bumper(90,4).bumper(94,3).coins(82,8,13).coins(84,12,10);
+  /* a jack-in-the-box with a life hidden over his head */
+  B.enemy('springle',104).row(104,15,'I').coins(104,7,1);
+  /* for Tumble: a tunnel too low to walk through */
+  B.fill(110,3,115,4,HARD).coins(110,2,6).enemy('toyboxTommy',118,2,{beat:1.5});
+  B.checkpoint(121);
+  B.row(124,5,'?M?');
+  /* a cannon straight up, past a ruler: drift onto it for the second drop */
+  B.pod(129,2,0,24).row(131,10,'=====').drop(133,12).coins(131,11,2).coins(134,11,2);
+  /* the long chain: three cannons, and one in the pit */
+  B.pod(134,3,40,22).pod(142,9,45,20).pod(150,10,50,18).pod(139,2,-40,20).coins(143,13,10);
+  B.enemy('toyboxMouse',165).enemy('balloon',170,6).enemy('balloon',174,8).row(172,12,'===').coins(172,13,3);
+  B.row(178,5,'?B?').enemy('copycat',182);
+  /* for Blorp: a lone post */
+  B.row(186,5,'?H?').fill(187,6,187,13,HARD).coinCol(187,14,2);
+  B.warp(191,2,'in').enemy('toyboxTommy',195,2,{beat:1.5}).warp(198,3,'out',true);
+  /* bumpers over the last of the pit */
+  B.bumper(204,3).bumper(208,4).bumper(212,3).coins(204,7,9);
+  B.goal(222);
+  /* inside the toy box: a cannon straight up to the third drop, and a life */
+  B.fill(241,2,244,15,GROUND).ground(245,269).fill(245,2,245,15,HARD).fill(269,2,269,15,HARD);
+  B.warp(247,2,'in',true).coinBox(250,3,251,4).pod(254,2,0,24).row(256,10,'====').drop(258,12).coins(256,11,1).coins(259,11,1).row(262,5,'?L?').warp(265,2,'out');
+  return B.L;
+}
 function w26l5(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 /* ---------- the island on the map ---------- */
 function w26mpCastle(){ const cs=['#e8443a','#3a7ae8','#ffc928','#4cc35a'], b=[[-14,0,-12,28,1.2,24,'#fff2d6']];

@@ -444,7 +444,7 @@ function w11l3(){
   B.goal(47,44);
   /* the drum room inside the temple: a cannon up to the drum with the third drop */
   w11Hut(B,76,99,H).fill(77,14,98,H-1,HARD);
-  B.warp(78,2,'in',true).coinBox(82,3,85,4).pod(88,2,0,20).row(86,10,'=====').drop(88,11).coins(86,11,2).row(92,5,'?m?').warp(95,2,'out');
+  B.warp(78,2,'in',true).coinBox(82,3,85,4).pod(88,2,0,22).row(86,8,'=====').drop(88,10).coins(86,9,2).row(92,5,'?m?').warp(95,2,'out');
   return B.L;
 }
 /* 11-4: Ruins in the Mist. A green dawn among fireflies, and the old town round the temple, falling to bits: a

@@ -42,13 +42,12 @@ const w21Pots=['#c8643c','#d88a4a','#3f9aa6','#b8503a','#e0a85a'];
 /* A dumpling: a round dome in layers, wide at the foot, and a pinched topknot of pleats. `r` across from the middle,
    `h` tall; in whatever units the caller puts it in. */
 function w21Dome(c,r,h,pleats){ const l=shade(c,1.1), d=shade(c,0.88), b=[], n=8; let y=0;
-  for(let k=0;k<n;k++){ const u=(k+0.5)/n, w=r*Math.sqrt(Math.max(0.04,1-u*u*0.92)), hh=h/n; b.push([-w,y,-w*0.9,2*w,hh*1.02,1.8*w,k===0?d:k>=n-2?l:c]); y+=hh; }
+  for(let k=0;k<n;k++){ const u=k/(n-1), w=r*(1-0.62*u*u), hh=h/n; b.push([-w,y,-w*0.9,2*w,hh*1.02,1.8*w,k===0?d:k>=n-2?l:c]); y+=hh; }
   if(pleats){
     /* the pinched knot on top, twisted a little, and the pleats running down from it */
     b.push([-r*0.22,y-h*0.02,-r*0.2,r*0.44,h*0.1,r*0.4,l],[-r*0.12,y+h*0.08,-r*0.12,r*0.24,h*0.08,r*0.24,c],[-r*0.05,y+h*0.16,-r*0.06,r*0.1,h*0.06,r*0.12,l]);
-    if(pleats!==2) for(let i=-2;i<=2;i++){ const k=n-1-Math.abs(i), u=(k-1.5)/n, w=r*Math.sqrt(Math.max(0.04,1-u*u*0.92));
-      for(let j=0;j<3;j++){ const kk=n-1-j, uu=(kk+0.5)/n, ww=r*Math.sqrt(Math.max(0.04,1-uu*uu*0.92)), x=i*ww*0.38*(1+j*0.15);
-        b.push([x-r*0.03,h*kk/n,ww*0.9-r*0.02,r*0.06,h/n,r*0.05,d]); } } }
+    if(pleats!==2) for(let i=-2;i<=2;i++) for(let j=0;j<3;j++){ const kk=n-1-j, uu=kk/(n-1), ww=r*(1-0.62*uu*uu), x=i*ww*0.38*(1+j*0.15);
+        b.push([x-r*0.03,h*kk/n,ww*0.9-r*0.02,r*0.06,h/n,r*0.05,d]); } }
   return b; }
 /* a date palm: a ringed trunk with a lean, a crown of drooping fronds and a bunch of dates */
 function w21dPalm(R){ const t='#a87a4a',t2='#8a5e34', g=pick(R,['#4fae3a','#5cbc44','#46a03a']), g2=shade(g,0.8), h=12+R()*5, lean=(R()<0.5?-1:1)*(0.12+R()*0.1), b=[];
@@ -87,7 +86,7 @@ function w21fPalm(R){ const h=2.4+R()*1.6, g=pick(R,['#4f9a3c','#5aa844','#44903
 function w21fCamel(){ const c='#c8955a', d='#a87a44'; return [[-0.7,0.9,-0.25,1.4,0.55,0.5,c],[-0.35,1.4,-0.22,0.5,0.35,0.44,c],[0.25,1.35,-0.22,0.35,0.3,0.44,c],[0.65,1.2,-0.12,0.22,0.6,0.24,c],[0.6,1.7,-0.12,0.45,0.22,0.24,d],
   [-0.6,0,-0.2,0.14,0.95,0.14,d],[-0.4,0,0.1,0.14,0.95,0.14,d],[0.4,0,-0.2,0.14,0.95,0.14,d],[0.55,0,0.1,0.14,0.95,0.14,d],[-0.25,1.75,-0.3,0.5,0.12,0.6,'#d8503a'],[-0.8,1.1,-0.05,0.12,0.4,0.1,d]]; }
 /* a far dumpling dune, in tiles, standing on the sand at y */
-function w21Dune(list,x,y,z,r,col){ put(list,w21Dome(col,r,r*0.46,2),x,y,z); }
+function w21Dune(list,x,y,z,r,col){ put(list,w21Dome(col,r,r*0.38,2),x,y,z); }
 /* a pyramid of `n` courses with a gilded capstone that glows */
 function w21Pyr(S,x,y,z,w,n,col){ const hh=w*0.55/n, sh=shade(col,0.84);
   for(let k=0;k<n-1;k++){ const ww=w*(1-k/n); S.far.push([x-ww/2,y+k*hh,z-ww/2,ww/2,hh,ww,k%2?col:shade(col,1.05)],[x,y+k*hh,z-ww/2,ww/2,hh,ww,k%2?sh:shade(sh,1.04)]); }
@@ -220,8 +219,8 @@ THEMES.dunes={ music:'dunes', air:'wind',
   skins:{blob:w21mDumpling, roller:w21mSandBall},
   looks:[null,
     /* 21-2: noon, and a sandstorm blowing in: an ochre sky, the far view lost in flying sand */
-    {sky:['#c89048','#e8b870','#f4d498'],fog:0xe8c088,fogNear:6,fogFar:80,sunI:0.6,hemiI:0.7,sunCol:0xffe0b0,sunDir:[-0.2,0.9,0.4],cloud:0,spokes:0,rays:0.2,sunGlow:0.5,
-      disc:['#fff0c0','#ffe0a0','#c89048'],haze:0.0019,storm:true,grade:{shadow:[1.02,0.96,0.9],high:[1.06,1.0,0.88]}},
+    {sky:['#b07838','#d8a460','#ecc88a'],fog:0xe0b474,fogNear:0,fogFar:58,sunI:0.6,hemiI:0.7,sunCol:0xffe0b0,sunDir:[-0.2,0.9,0.4],cloud:0,spokes:0,rays:0.15,sunGlow:0.3,
+      disc:['#f0d090','#e8c080','#a87838'],haze:0.0019,storm:true,grade:{shadow:[1.02,0.96,0.9],high:[1.06,1.0,0.88]}},
     /* 21-3: afternoon at the oasis: a deeper blue, long warm light, palms round the water */
     {sky:['#3f8ee0','#a8d8f4','#ffe8b8'],fog:0xf4e4c0,sunCol:0xffe8c0,sunDir:[-0.6,0.62,0.5],cloud:0.3,cloudY:0.72,oasis:true,rays:0.4,
       grade:{shadow:[0.98,0.97,1.04],high:[1.06,1.02,0.95]}},
@@ -265,15 +264,15 @@ THEMES.dunes={ music:'dunes', air:'wind',
     for(let x=-80;x<W+80;x+=22+R()*16) w21Dune(far,x,1.2,-44-R()*10,7+R()*5,pick(R,['#f2cc84','#eec27a','#f4d490']));
     for(let x=-100;x<W+100;x+=36+R()*24) w21Dune(far,x,0.8,-90-R()*20,14+R()*8,pick(R,['#f2dcae','#eed6a6','#f4e0b8']));
     /* pyramids in the haze, a great one and its little sisters */
-    for(let x=30+R()*20;x<W+40;x+=80+R()*60){ const z=-66-R()*10, w=34+R()*12; w21Pyr(S,x,1,z,w,12,'#e8a858');
+    for(let x=30+R()*20;x<W+40;x+=90+R()*60){ const z=-96-R()*14, w=28+R()*10; w21Pyr(S,x,1,z,w,12,'#e8a858');
       w21Pyr(S,x+w*0.75,1,z-8,w*0.5,8,'#dc9c50'); if(R()<0.6) w21Pyr(S,x-w*0.7,1,z-4,w*0.38,7,'#e0a454'); }
     /* a camel train on the crest of the dunes */
-    for(let i=0;i<Math.max(1,Math.round(W/150));i++){ const z=-15-R()*3, x0=R()*W, sp=0.35+R()*0.2, n=3+((R()*3)|0), span=W+80, ms=[];
+    for(let i=0;i<Math.max(1,Math.round(W/150));i++){ const z=-33-R()*3, x0=R()*W, sp=0.35+R()*0.2, n=3+((R()*3)|0), span=W+80, ms=[];
       for(let k=0;k<n;k++){ const m=new T.Mesh(geo('w21Camel',w21fCamel,1),MAT.vox); world.add(m); ms.push(m); }
       critters.push({tick(dt,time){ for(let k=0;k<ms.length;k++){ const x=((x0+time*sp-k*2.2)%span+span)%span-40; ms[k].position.set(x,1.8+Math.abs(Math.sin(time*3+k))*0.04,z); } }}); }
     if(!storm) for(let x=-50;x<W+50;x+=24+R()*30) S.addCloud(x,13+R()*6,-50-R()*40,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.5),0.3+R()*0.3);
     skyDisc(TH.disc,null,15);
-    if(storm){ S.addWeather('sand',{n:420,op:0.55});
+    if(storm){ S.addWeather('sand',{n:800,op:0.6,size:[0.7,0.05]});
       S.addWeather('sand',{n:60,z:6,size:[0.9,0.05],vel:[-16,-0.6,0],op:0.45,box:[46,18,4]});
       S.addWeather('dust',{n:120,size:[0.08,0.08],vel:[-6,-0.2,0],cols:['#f4d498','#e8b870'],op:0.7}); }
     else { S.addWeather('dust',{n:60,size:[0.07,0.07],vel:[-0.8,0.05,0],cols:['#fff4d8','#ffe6b0'],op:0.75});

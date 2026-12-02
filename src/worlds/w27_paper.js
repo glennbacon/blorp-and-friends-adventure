@@ -223,6 +223,7 @@ THEMES.paper={ music:'paper', air:'birds',
   liquid:{kind:'ink',a:'#232c66',b:'#5a6ac8',op:0.95,far:70,glint:'#9aaaf0',flow:0.35},
   bounce:{kind:'paperEraser',cols:['#ff9fb4','#ffd0da','#d0607a']}, bounceCol:'#ffd0da',
   sticky:['#efe3b4','#fff8da','#c9b878'], stickyCol:'#fff6d6', crack:['#ece6d8','#fffaf0','#b8ad96'], scale:['#e8c25a','#9a7a2a'],
+  cart:['#ff9ab8','#ffd0de','#c9a24a'], rail:['#f2c94c','#b98a1e'], rope:['#fbf8f1','#d8cdb5','#f58fb3'], door:['#c98a52','#f6cf4a','#2c2447'], bumper:['#f58fb3','#fbf8f1','#f6cf4a'],
   stackCols:['#f58fb3','#f6cf4a','#6cc4a0'], kiteCols:['#fbf8f1','#f6cf4a','#9ad0ff','#f58fb3','#a6e6a8'], rollerCol:'#f4f1ea',
   disc:['#ffd84a','#ffb02e','#2c2447'], bloom:0.8, hi:0.12, rays:0.25, grade:{shadow:[0.97,0.96,1.04],high:[1.04,1.02,0.97]},
   skins:{swoop:w27mCrane,swoopWL:()=>w27mCraneWing(-1),swoopWR:()=>w27mCraneWing(1),kite:w27mPlane,saw:w27mScissors,skitter:w27mSpider,gloop:w27mWad,puff:w27mCloudPuff},
@@ -272,6 +273,7 @@ THEMES.paper={ music:'paper', air:'birds',
     if(lit){ for(let x=-20;x<W+20;x+=5+R()*7){ const z=-20-R()*60, y=8+R()*10; w27StarCut(far,S.glowFar,x,y,z,0.5+R()*0.8,pick(R,['#ffe9a0','#fff2c2','#f6cf4a'])); }
       for(let x=4;x<W;x+=9+R()*9) w27StarCut(S.far,S.glow,x,9+R()*4,-3.5-R()*3,0.22+R()*0.15,'#ffe9a0'); }
     /* scraps of paper on the wind, near and far */
+    if(S.L.plats.some(d=>d.axis==='r')) w27CraneCarts();
     S.addWeather('confetti',{n:70,cols:TH.scraps,size:[0.2,0.14],vel:[-0.5,-0.7,0]}); S.addWeather('confetti',{n:10,z:6,cols:TH.scraps,size:[0.3,0.2],box:[46,18,4],vel:[-0.6,-0.6,0]});
     if(!lit&&!TH.blue) for(let x=12;x<W;x+=16+R()*16) S.addShaft(x,5+R()*3,-3.5-R()*2,2+R()*2,9,'#fff4dc',-0.42);
     /* cranes flapping across the sky, and paper planes looping in the middle distance */
@@ -307,7 +309,7 @@ THEMES.paper={ music:'paper', air:'birds',
   }
 };
 
-/* ---------- the island on the map: a giant origami crane on a stack of books (defWorld, at the end, draws it) ---------- */
+/* ---------- the island on the map ---------- */
 /* a giant origami crane on a stack of books, and its wings */
 function w27mpBooks(){ const b=[]; const cs=['#e8574a','#5a8fe0','#f6cf4a','#6cc47a']; for(let i=0;i<4;i++){ const w=20-i*2.4, d=16-i*1.6, y=i*2.2; b.push([-w/2,y,-d/2,w,2.2,d,cs[i]],[-w/2+0.5,y+0.3,d/2,w-1,1.6,0.15,'#fbf8f1']); } return b; }
 function w27mpCrane(){ const c='#fbf8f1',d='#e2dccf',p='#f58fb3',k='#2c2447', b=[];
@@ -361,8 +363,132 @@ function w27CraneCarts(){ const cr=[];
     const u=g.userData; g.position.set(pl.x+(u.dir<0?u.w:0),pl.y,0); u.wg.rotation.x=-0.5-(pl.trig===1?0.45+Math.sin(time*9+pl.i)*0.45:Math.sin(time*2+pl.i)*0.12); } }}); }
 
 /* ---------- the levels ---------- */
+/* 27-1: Fold-Out Foothills, on a white page in the morning. Bridges and steps of blue card that fold out of the page
+   while a timed button ticks, and a red card gate that folds away with them; the Fortune, which snaps its points open;
+   lanterns over the ink, and the first ride on an origami crane. A pipe goes down to a card box with a cracked lid. */
+function w27l1(){
+  const B=LevelBuilder(270,'paper');
+  B.room(0,239).room(244,269,0,15,true);
+  B.ground(0,40).ground(53,80).ground(91,135).ground(151,185).ground(204,239);
+  /* for Blorp: a pencil of a pillar behind the start, with nothing to kick off */
+  B.fill(0,2,1,12,HARD).coins(0,13,2);
+  B.coins(7,3,3).row(11,5,'?M?');
+  B.sign(16,'A Fortune! When it shivers its points snap open. Stomp it only while it is shut.');
+  B.enemy('paperFortune',22);
+  /* for Tumble: a card box with a cracked door */
+  B.cracked(27,2,27,3).fill(27,4,31,4,HARD).fill(31,2,31,3,HARD).coinBox(28,2,30,3);
+  B.enemy('paperHopper',36);
+  /* the first fold-out bridge, and the first drop over it */
+  B.sign(37,'A fold-out bridge! Step on the button, and run before the blue card folds away.');
+  B.button(39,2,6).row(41,2,'UUUUUUUUUUUU').drop(46,4).coins(42,4,3).coins(49,4,3);
+  B.enemy('gloop',60).row(63,5,'B?B');
+  /* a red gate that folds away while the button ticks; a pipe down to the card box just before it */
+  B.warp(66,2,'w27a').button(73,2,5).fill(78,2,78,15,RED).enemy('paperHopper',76);
+  /* lanterns over the ink */
+  B.sign(80,'Paper lanterns fold away once bounced on.');
+  B.enemy('paperLantern',83,3).enemy('paperLantern',87,3.4).arc(82,7,8);
+  B.warp(93,3,'w27b',true).checkpoint(99).row(103,5,'?M?').enemy('paperFortune',110);
+  /* fold-out steps up to the second drop, on a ruler high over the path */
+  B.button(115,2,6).row(117,4,'UU').row(120,6,'UU').row(123,8,'UU').row(126,10,'UU').row(129,11,'===').drop(130,13).coins(117,6,2).coins(123,10,2);
+  B.enemy('swoop',128,13,{span:8});
+  /* the first crane ride */
+  B.sign(132,'An origami crane! Step aboard and it flies you along its rail.');
+  B.cart(136,2,3,[[12,0]],4.5).coins(139,4,8);
+  B.enemy('paperHopper',158).row(162,5,'B?BIB').enemy('paperFortune',168);
+  /* for Pogo: a ruler seven up */
+  B.row(173,9,'==').coins(173,10,2).enemy('gloop',178);
+  /* a long bridge, and a red post halfway along it that goes as the bridge comes */
+  B.button(183,2,5).row(186,2,'UUUUUUUUUUUUUUUUUU').fill(194,3,194,4,RED).coins(187,4,6).coins(196,4,6);
+  /* for Zig: coins out over the ink, at a full-tilt leap */
+  B.coins(190,7,3);
+  B.enemy('paperFortune',210).goal(216);
+  /* the card box: a cracked lid, the third drop under it, a life, and a pipe back */
+  B.fill(240,0,243,15,GROUND).ground(244,269).fill(244,2,244,15,HARD).fill(269,2,269,15,HARD);
+  B.warp(246,2,'w27a',true).coinBox(250,2,251,3).fill(253,2,263,4,HARD).clear(254,2,262,3).cracked(257,4,258,4).drop(255,2).coins(258,2,4).row(258,8,'?L?').warp(265,2,'w27b');
+  B.sign(250,'Pound the cracked card: {down} in the air.');
+  return B.L;
+}
+/* 27-2: Paper Plane Pass, on coloured card in the warm of the afternoon. Wide gulfs of ink crossed by bouncing from
+   plane to plane as the flocks come over, desk fans blowing up the cliffs, a ruler bridge with scissors running along
+   it, and a door in the cliff top into the fan room. */
+function w27l2(){
+  const B=LevelBuilder(290,'paper');
+  B.room(0,259).room(264,289,0,15,true);
+  B.ground(0,30).ground(41,62).ground(79,91).ground(92,118,9).ground(135,160,6).ground(183,200,6).ground(201,211).ground(225,259);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('paperHopper',17);
+  /* for Pogo: a ruler seven up */
+  B.row(21,9,'==').coins(21,10,2).enemy('paperFortune',26);
+  /* the first flock: bounce on a plane to cross */
+  B.sign(28,'Paper planes fly over in flocks. Bounce from one to the next!');
+  B.flock(31,40,4,1.7,-1).coins(33,7,6);
+  B.enemy('gloop',50).row(53,5,'B?B').enemy('paperHopper',59);
+  /* the long gulf: a chain of planes, the first drop over it; for Pip, coins far out and high */
+  B.flock(63,78,5,1.4,-1).drop(70,9).coins(66,12,3);
+  /* a desk fan blows up the cliff */
+  B.sign(81,'A desk fan! Stand in its draught and float up.');
+  B.wind(86,2,90,13,0,115).coins(88,10,2).enemy('paperFortune',84);
+  B.checkpoint(97,9).row(102,12,'?M?').enemy('paperHopper',110,9);
+  /* a door in the cliff top, to the fan room */
+  B.door(115,9,'w27c');
+  /* the second flock, from the cliff down to the lower shelf */
+  B.flock(119,134,8,1.5,-1).coins(124,11,4);
+  B.enemy('swoop',146,13,{span:9}).fill(150,10,151,10,HARD).enemy('skitter',150,11).row(140,9,'B?B');
+  /* the ruler bridge, scissors running along it */
+  B.row(161,5,'======================').enemy('saw',163,6.2,{rx:9,sp:1}).coins(165,8,12);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(186,189,6).coins(186,7,4).enemy('paperStamp',193,11);
+  /* a fan up to a high ruler, and the second drop on it */
+  B.wind(196,6,197,13,0,115).row(198,12,'===').drop(199,14).coins(198,13,2);
+  B.enemy('paperFortune',206).row(207,5,'?I?');
+  /* the last flock, and for Nutmeg, a Spikit on a ledge of coins */
+  B.flock(212,224,4,1.5,-1).coins(214,7,4);
+  B.row(228,6,'=====').coins(228,7,5).enemy('spikit',230,7);
+  B.goal(236);
+  /* the fan room: a draught up to a high ruler with the third drop, and a life */
+  B.fill(260,0,263,15,GROUND).ground(264,289).fill(264,2,264,15,HARD).fill(289,2,289,15,HARD);
+  B.door(267,2,'w27c').coinBox(270,2,271,3).wind(274,2,275,12,0,115).row(276,11,'=====').drop(279,12).coins(276,12,3).row(283,5,'?L?');
+  return B.L;
+}
+/* 27-3: The Inkwell, on newsprint under a grey sky. Somebody has knocked over the ink, and it is rising up a tall
+   folded cliff from the moment the level begins. Five floors of card to climb ahead of it: rulers stepping up, a chimney
+   of sticky tape to kick up, a lift past a rubber stamp, an eraser to bounce from with jump held, and the last rulers to
+   the flag. A door on the second floor opens on a filing room above the flood, with a door out onto the third. */
+function w27l3(){
+  const B=LevelBuilder(70,'paper',62);
+  B.room(0,39,0,61).room(44,69,44,61,true).rise(0.26,36,6);
+  B.ground(0,39).fill(0,2,0,61,HARD).fill(39,2,39,61,HARD).fill(40,0,43,61,GROUND);
+  /* the first floor: rulers up to the right; for Tumble, a card box with a cracked door */
+  B.sign(5,'The ink is rising! Climb!').coins(2,3,2).row(6,5,'?M?').enemy('paperFortune',15);
+  B.row(11,5,'=====').row(18,8,'=====').row(25,11,'======').drop(20,12).coins(12,7,3);
+  B.fill(32,2,37,4,HARD).clear(33,2,36,3).cracked(32,2,32,3).coinBox(33,2,36,3);
+  B.fill(1,14,32,14,HARD).row(33,14,'======');
+  /* the second floor: a chimney of sticky tape on the left; the door to the filing room on the right */
+  B.door(36,15,'w27d').enemy('paperHopper',24,15).coins(27,16,3);
+  B.sign(11,'Sticky tape! Kick up between the strips.',15);
+  B.fill(1,15,2,25,HARD).sticky(3,15,3,25).sticky(7,17,7,25).coinCol(5,18,6);
+  /* for Pogo: a ruler seven up */
+  B.row(14,21,'==').coins(14,22,2);
+  B.fill(8,26,38,26,HARD);
+  /* the third floor: the halfway flag, a stamp, and a lift up the shaft on the right */
+  B.checkpoint(13,27).row(17,30,'?M?').enemy('paperStamp',23,34).door(27,27,'w27e',true);
+  B.row(9,33,'==').coins(9,34,2);
+  B.plat(32,28,3,'y',11,0.9).coins(33,31,2).coins(33,35,2);
+  B.fill(1,38,30,38,HARD);
+  /* the fourth floor: scissors along it, a lantern up to the second drop, and an eraser to bounce from */
+  B.enemy('saw',10,39.1,{rx:12,sp:0.8}).enemy('paperLantern',22,42).drop(24,46).coins(16,42,3);
+  B.sign(7,'An eraser! Hold {jump} as you land on it to bounce high.',39);
+  B.row(2,38,'JJJJ').row(2,45,'====').coins(2,47,3);
+  B.fill(7,48,38,48,HARD);
+  /* the top: a Fortune, a ruler, and the flag */
+  B.enemy('paperFortune',30,49).row(12,51,'====').row(9,52,'?L?').coins(13,53,2);
+  B.fill(17,53,38,53,HARD).goal(19,54);
+  /* the filing room, high above the flood: the third drop on a stack of files, and a door out to the third floor */
+  B.fill(44,0,69,45,GROUND).fill(44,46,44,61,HARD).fill(69,46,69,61,HARD);
+  B.door(47,46,'w27d',true).coinBox(50,46,51,47).fill(54,46,56,49,HARD).drop(55,51).coins(54,50,3).row(59,50,'?L?').enemy('paperFortune',62,46).door(66,46,'w27e');
+  return B.L;
+}
 function w27stub(){ const B=LevelBuilder(64,'paper'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-const w27l1=w27stub, w27l2=w27stub, w27l3=w27stub, w27l4=w27stub;
+const w27l4=w27stub;
 function w27l5(){ const B=LevelBuilder(80,'paper'); B.ground(0,79).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?');
   B.fill(40,2,41,15,HARD).fill(78,2,79,15,HARD).warp(36,2,'bx').warp(42,2,'bx',true).boss(62,46,76,12,'crumple'); return B.L; }
 
