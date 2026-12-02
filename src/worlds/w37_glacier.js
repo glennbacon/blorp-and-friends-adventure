@@ -113,6 +113,7 @@ function w37mBrrr(){ const f='#f4f8ff',s='#d4e2f2',d='#a6bcd8',k='#6f9ad0',m='#2
   [-5,1,3.6,1.6,1.2,0.6,f],[-2,1,3.8,1.6,1,0.5,f],[1.2,1,3.8,1.6,1,0.5,f],[3.6,1,3.6,1.4,1.2,0.6,f]]; }
 function w37mBrrrArm(sx){ const f='#f4f8ff',s='#d4e2f2',k='#6f9ad0'; const b=[[0,-6,-1.6,2.8,6.8,3.2,f],[-0.3,-4,-1.8,3.4,2,3.6,s],[-0.2,-8,-1.8,3.2,2.2,3.6,k],[0,-8.6,-1.4,0.8,0.8,0.8,'#ffffff'],[1.6,-8.6,-1.4,0.8,0.8,0.8,'#ffffff']]; return sx>0?b:mirrored(b); }
 function w37mBigSnow(){ return scaled(mSnowball(),2.1); }
+function w37mRollSnow(){ return scaled(mSnowball(),1.6); }
 function w37mBigIcicle(){ const c='#bfeaff',d='#7cc4ee',l='#f2fbff'; return [[-2,0,-2,4,3,4,c],[-1.5,-2.4,-1.5,3,2.4,3,c],[-1,-4.4,-1,2,2,2,d],[-0.5,-5.8,-0.5,1,1.4,1,d],[-1.6,1.2,1.9,0.8,1.6,0.2,l]]; }
 
 /* ---------- bouncy snowdrifts and ice shelves ---------- */
@@ -166,10 +167,13 @@ defEnemy('glacierFlurry',{h:0.75,fly:true, init(e,d){ e.oy=d.y; e.ox=d.x; e.rx=d
   anim(e,m,dt,time){ const k=e.zap<0.5?1+Math.sin(time*50)*0.07:1; m.scale.set(k,k,k); m.rotation.y=Math.sin(time*1.5+e.ox)*0.3; if(Math.random()<dt*5) spawnPart(e.x+(Math.random()-0.5)*0.8,e.y,0.2,'#ffffff',0,-1.2,0,0.6,0.06,-1); }});
 
 /* ---------- Big Brrr ---------- */
+/* he crouches to belly-slide, away from the near wall if the hero is right under his nose */
+function w37BrrrCrouch(e,p,rage){ e.st='crouch'; e.stT=0.75-rage*0.15; e.dir=p.x<e.x?-1:1; if(Math.abs(p.x-e.x)<1.5) e.dir=e.x-e.x0>e.x1-e.x?-1:1; }
 /* A yeti the size of a shed. He lobs huge snowballs in high arcs (watch where they come down); crouches, and belly-slides
    the length of his den to the far wall (jump him); then beats the ice with both fists, and icicles fall from the roof
    where the sparkles rise. That leaves him out of breath, and he sits down hard: that is when to stomp him. He cannot
-   be stomped at any other time, but snowballs sting him at any time. */
+   be stomped at any other time, but snowballs sting him at any time. Once he has been sat on twice he grows cross, and
+   after the lobbing he bowls snowballs along the floor as well (two at a time at the last), to be hopped. */
 defBoss('brrr','Big Brrr','Big Brrr has had a lovely sit down. The stars he hoarded fall like snow.',{
   init(e,d){ bossInit(e,d); e.w=2.4; e.h=2.9; e.st='stand'; e.stT=1.6; e.spiky=true; e.n=0; e.arm=0; e.beat=0; e.ic0=0; e.icS=3; e.icN=0; e.dir=-1; },
   mesh(){ const g=new T.Group(), b=vmesh('w37brrr',w37mBrrr), al=vmesh('w37brrrArmL',()=>w37mBrrrArm(-1)), ar=vmesh('w37brrrArmR',()=>w37mBrrrArm(1)), k=1.9;
@@ -183,7 +187,10 @@ defBoss('brrr','Big Brrr','Big Brrr has had a lovely sit down. The stars he hoar
     else if(e.st==='lob'){ e.vx=0; const want=2+(rage>0.5?1:0), due=Math.floor((1.5+(rage>0.5?0.45:0)-e.stT-0.35)/0.45)+1;
       if(due>e.n&&e.n<want&&!p.dead){ e.n++; e.dir=p.x<e.x?-1:1; const x0=e.x+e.dir*0.6, y0=e.y+3.4, aim=p.x+(e.n-1.5)*1.4, t=1.45;
         throwAt(x0,y0,clamp((aim-x0)/t,-9,9),15,w37mBigSnow,'w37bigsnow',{g:24,r:0.6,col:'#ffffff'}); soundAt(e.x); sfx.snow(); }
-      if(e.stT<=0){ e.st='crouch'; e.stT=0.75-rage*0.15; e.dir=p.x<e.x?-1:1; if(Math.abs(p.x-e.x)<1.5) e.dir=e.x-e.x0>e.x1-e.x?-1:1; } }
+      if(e.stT<=0){ if(e.hp<=9){ e.st='bowl'; e.stT=1.35; e.n=0; } else w37BrrrCrouch(e,p,rage); } }
+    else if(e.st==='bowl'){ e.vx=0; const want=e.hp<=3?2:1, due=Math.floor((1.35-e.stT)/0.6);
+      if(due>e.n&&e.n<want&&!p.dead){ e.n++; e.dir=p.x<e.x?-1:1; throwAt(e.x+e.dir*1.5,e.y+0.55,e.dir*7.5,0,w37mRollSnow,'w37rollsnow',{g:0,r:0.5,flat:true,life:5,col:'#ffffff'}); soundAt(e.x); sfx.glide(); }
+      if(e.stT<=0) w37BrrrCrouch(e,p,rage); }
     else if(e.st==='crouch'){ e.vx=0; if(e.stT<=0){ e.st='slide'; e.vx=e.dir*(9.5+rage*2); soundAt(e.x); sfx.glide(); } }
     else if(e.st==='slide'){ e.vx=e.dir*(9.5+rage*2); if(Math.random()<dt*30) dust(e.x-e.dir*1,e.y,1,-e.dir,'#ffffff'); }
     else if(e.st==='pound'){ e.vx=0; const due=Math.floor((1.3-e.stT)/0.32);
@@ -204,12 +211,13 @@ defBoss('brrr','Big Brrr','Big Brrr has had a lovely sit down. The stars he hoar
     b.scale.set(1/Math.sqrt(sq),sq,1); b.rotation.y=e.dir*0.45;
     let la=0, ra=0;
     if(e.st==='lob'){ const k=Math.sin(time*9); la=-2.4+k*0.4; ra=-2.4-k*0.4; }
+    else if(e.st==='bowl'){ const k=Math.sin(time*Math.PI/0.6); la=-1.4*k; ra=la; b.rotation.z=-e.dir*0.12*Math.abs(k); }
     else if(e.st==='pound'){ const k=Math.abs(Math.sin(time*Math.PI/0.32)); la=-2.6*k; ra=-2.6*k; }
     else if(e.st==='slide'){ la=e.dir>0?-1.6:1.6; ra=la; b.rotation.z=-e.dir*0.25; }
     else if(e.st==='sit'){ la=0.5+Math.sin(time*5)*0.15; ra=-la; bossStars(e,time); if(Math.random()<dt*4) puff(e.x+e.dir*0.8,e.y+1.6,'#ffffff',1,0.2,1.4); }
     else if(e.st==='crouch'){ la=-0.9; ra=0.9; b.rotation.z=Math.sin(time*40)*0.03; }
     else { la=Math.sin(time*3)*0.15; ra=-la; }
-    if(e.st!=='slide'&&e.st!=='crouch') b.rotation.z=0;
+    if(e.st!=='slide'&&e.st!=='crouch'&&e.st!=='bowl') b.rotation.z=0;
     u.al.rotation.z=-la; u.ar.rotation.z=ra; bossBlink(e,m,time); }});
 
 /* ---------- the theme ---------- */
@@ -342,13 +350,167 @@ function w37l1(){
   B.fill(222,2,225,15,GROUND).ground(226,249).fill(226,2,226,15,HARD).fill(249,2,249,15,HARD);
   B.warp(228,2,'in',true).coinBox(232,3,235,4);
   B.sign(237,'Kick off one wall to the other to climb!');
-  B.fill(239,2,239,11,ICE).fill(243,5,243,13,ICE).row(240,12,'===').drop(240,13).coins(244,3,3).row(245,5,'?L?').warp(246,2,'out');
+  B.fill(239,5,239,11,ICE).fill(243,2,243,13,ICE).row(240,12,'===').drop(240,13).coins(244,3,3).row(245,5,'?L?').warp(246,2,'out');
   return B.L;
 }
-function w37l2(){ return w37l1(); }
-function w37l3(){ return w37l1(); }
-function w37l4(){ return w37l1(); }
-function w37l5(){ return w37l1(); }
+/* 37-2: Whiteout Ridge. A blizzard along the ridge, under a white sky. Into the teeth of the gale first, where every
+   jump falls short and a Flurry rides the wind after you; then under a glacier's overhang where Thunks wait to drop;
+   then the gale swings round to your back over a long run of sinking floes, too fast to stop on. A snowdrift throws
+   you to a shelf for the second drop, and the third is in a hollow under the snow crust of the last ridge. */
+function w37l2(){
+  const B=LevelBuilder(240,'glacier');
+  B.set('blizzard',1);
+  B.ground(0,32).ground(37,60).ground(65,72,4).ground(77,112).ground(140,154).ground(155,170,4).ground(171,175).ground(176,194,7).ground(195,239);
+  B.coins(5,3,3).row(9,5,'?N?');
+  B.sign(13,'A blizzard! The wind pushes you, and hardest in the air.');
+  B.wind(16,2,72,15,-9,0);
+  B.row(20,5,'B?B').enemy('glacierFlopper',26).arc(31,4,7);
+  /* into the wind: a Flurry riding after you, and the first drop on a block of ice */
+  B.row(43,5,'?B?').enemy('glacierFlurry',50,8,{rx:5}).row(53,5,'HHH').drop(54,6).enemy('glacierBowler',58);
+  B.ice(65,72,3).coins(66,5,6);
+  /* the overhang, and the Thunks under it */
+  B.sign(78,'A Thunk drops when you pass under. Its top is safe.');
+  B.fill(83,9,101,15,ICE).enemy('glacierThunk',86,6).enemy('glacierThunk',93,6).enemy('glacierThunk',99.5,6).enemy('icicle',89,8).enemy('icicle',96,8).coins(85,2,15);
+  /* for Pogo: a shelf seven up, past the overhang */
+  B.row(105,8,'HH').coins(105,9,2);
+  B.checkpoint(104);
+  B.row(108,5,'?M?');
+  /* the gale at your back, and floes that sink */
+  B.sign(111,'Now the wind is behind you. Floes sink, so do not stop!');
+  B.wind(113,2,139,15,10,0);
+  B.fall(116,3,2).fall(122,4,2).fall(128,3,2).fall(134,4,2).coins(117,6,2).coins(123,7,2).coins(129,6,2).coins(135,7,2);
+  /* a snowdrift throws you up to a shelf: the second drop */
+  B.sign(142,'Land on the snowdrift holding {jump} for a big bounce.');
+  B.bounce(146,147,1).row(149,10,'====').drop(150,11).coins(151,11,2).enemy('glacierFlopper',152);
+  /* for Rocko: coins in a trench of icicles */
+  B.clear(160,2,163,3).spikes(160,163,2).coins(160,3,4).enemy('glacierFlopper',167,4);
+  B.enemy('swoop',178,11,{span:8});
+  /* the last ridge: pound through the crack in its crust into a hollow, and out up a shelf */
+  B.clear(179,2,190,5).cracked(184,6,185,6).row(184,3,'==').drop(188,2).coins(180,2,4).row(181,5,'I');
+  B.enemy('glacierBowler',190,7);
+  /* for Tumble: a tunnel too low to walk through */
+  B.fill(200,3,205,4,HARD).coins(200,2,6);
+  B.row(208,5,'?B?').enemy('glacierFlopper',212);
+  B.goal(218);
+  return B.L;
+}
+/* 37-3: The Crevasse. A low gold sun slanting down a split in the glacier, and the only way is up: five shelves, there
+   and back, joined by chimneys of clear ice to kick up between. Thunks and icicles hang under every shelf, Floppers
+   slide along them, a Flurry over the second shelf is a step to the second drop once frozen, a cracked floor drops
+   into a pocket in the ice with the third, and the flag waits on the rim. */
+function w37l3(){
+  const B=LevelBuilder(64,'glacier',62);
+  B.fill(0,0,1,61,HARD).fill(62,0,63,61,HARD);
+  B.ground(2,61);
+  /* the shelves and the chimneys between them */
+  B.fill(59,2,61,13,ICE).fill(55,6,55,13,ICE).fill(2,13,55,13,GROUND);
+  B.fill(6,18,6,25,ICE).fill(6,25,61,25,GROUND);
+  B.fill(57,30,57,37,ICE).fill(2,37,57,37,GROUND);
+  B.fill(6,42,6,49,ICE).fill(6,49,61,49,GROUND);
+  /* the floor of the crevasse, heading right */
+  B.coins(5,3,3).row(9,5,'?N?').enemy('glacierFlopper',18).ice(20,40).enemy('glacierFlopper',34).row(26,6,'B?B').enemy('glacierBowler',46);
+  B.enemy('icicle',30,12).enemy('icicle',38,12);
+  B.sign(50,'A chimney! Jump from wall to wall to climb it.');
+  B.coinCol(57,5,8);
+  /* the first shelf, heading left: Thunks under the shelf above, and the Flurry */
+  B.enemy('glacierThunk',48,19).enemy('glacierFlopper',36,14).enemy('glacierThunk',22,19).enemy('icicle',30,24).enemy('icicle',15,24);
+  B.enemy('glacierFlurry',30,17,{rx:0}).drop(30,22,'frost');
+  /* a pocket in the ice under the second shelf: pound in from above */
+  B.fill(40,22,48,25,ICE).clear(41,23,47,24).cracked(43,25,44,25).drop(46,23).coins(41,23,2);
+  B.checkpoint(12,14).row(15,17,'?M?');
+  B.sign(9,'Another chimney. Up you go!',14);
+  /* the second shelf, heading right: a hole in the floor, a gap to leap, the plain drop */
+  B.row(14,29,'?B?').enemy('glacierBowler',22,26).enemy('glacierFlopper',34,26).ice(26,40,25).arc(46,27,5).drop(52,29);
+  B.enemy('glacierThunk',27,31).enemy('icicle',44,36);
+  /* for Pogo: a shelf seven up */
+  B.row(38,32,'HH').coins(38,33,2);
+  /* the third shelf, heading left: ice, owls and a Flurry */
+  B.ice(10,52,37).enemy('glacierFlopper',48,38).enemy('glacierFlopper',30,38).enemy('swoop',22,45,{span:8});
+  B.row(40,41,'B?B').enemy('glacierFlurry',16,42,{rx:4});
+  /* for Tumble: a tunnel too low to walk through */
+  B.fill(24,39,28,40,HARD).coins(24,38,5);
+  /* the rim; for Blorp, a column of ice hung from nothing */
+  B.enemy('glacierBowler',22,50).coins(9,51,4).fill(14,53,14,59,ICE).coins(14,60,1);
+  B.goal(30,50);
+  return B.L;
+}
+/* 37-4: Floe Channel. Blue dusk over the open channels, and the lamps of the fishing huts coming on. Most of the way is
+   floes on water too cold to swim: big ones that drift to and fro, small ones that sink under you, a goose flock to
+   bounce across the widest channel, a hole in the ice to swim through, and a hot spring on a rock that throws you up
+   to the high berg (the second drop rides at its crest). A pipe on the far shore leads under the berg, where another
+   spring lifts you to the third. */
+function w37l4(){
+  const B=LevelBuilder(258,'glacier');
+  B.room(0,225).room(230,257,0,15,true);
+  B.ground(0,24).ground(45,62).ground(79,100,4).ground(125,160,5).ground(166,167).ground(172,190,6).ground(191,225);
+  B.coins(5,3,3).row(9,5,'?N?').enemy('glacierFlopper',18);
+  B.sign(21,'Big floes drift. Little ones sink. Neither will wait for you!');
+  /* the first channel: drifting floes and a sinking one between */
+  B.plat(26,2,3,'x',3,1.3).fall(34,3,2).plat(38,2,3,'x',3,1.3,1.6).coins(35,6,2);
+  B.ice(45,62).row(50,5,'?B?').enemy('glacierBowler',58);
+  /* the second channel: three small floes, the first drop over the middle one */
+  B.fall(66,3,2).fall(70,4,2).fall(74,3,2).drop(70,8).enemy('snapper',68,2,{rise:3});
+  /* the first berg */
+  B.ice(79,100,3).enemy('glacierFlopper',86,4).enemy('glacierFlopper',95,4).row(89,7,'B?B');
+  /* for Pogo: a shelf seven up */
+  B.row(97,10,'HH').coins(97,11,2);
+  /* the widest channel: geese fly over it, and one floe drifts in the middle */
+  B.sign(99,'Snow geese! Bounce from goose to goose.',4);
+  B.flock(101,124,6,1.5,-1,0.5).plat(110,2,3,'x',2,1).coins(104,9,3).coins(116,9,3);
+  /* for Pip: coins far out over the channel */
+  B.coins(105,12,14);
+  B.checkpoint(128,5);
+  B.row(131,8,'?M?');
+  /* the hole in the ice: swim under; for Splosh, coins at the bottom */
+  B.sign(137,'A hole in the ice. Swim through, and jump out!',5);
+  B.clear(140,1,151,4).water(140,1,151,4).coins(142,1,8).enemy('puffer',146,3,{rx:3}).row(154,8,'B?B').enemy('glacierFlopper',157,5);
+  /* the hot spring on a rock, up to the high berg; the second drop rides at its crest */
+  B.sign(163,'A hot spring! Ride it up, then jump off.',5);
+  B.geyser(166,2,8,4.2).drop(166,12).coinCol(167,6,4);
+  B.ice(172,190,5).enemy('glacierFlopper',180,6).enemy('glacierFlurry',184,10,{rx:4});
+  /* the far shore */
+  B.enemy('swoop',192,10,{span:8}).row(193,5,'?B?');
+  B.warp(196,2,'deep').warp(200,3,'up',true);
+  B.goal(205);
+  /* under the berg: a hot spring up to the third drop */
+  B.fill(226,2,229,15,GROUND).ground(230,257).fill(230,2,230,15,HARD).fill(257,2,257,15,HARD);
+  B.warp(232,2,'deep',true).coinBox(236,3,239,4).geyser(242,2,8,3.6).row(244,10,'====').drop(246,11).coins(244,11,2).row(250,5,'?L?').warp(254,2,'up');
+  return B.L;
+}
+/* 37-5: Brrr's Den, under the aurora. The last crossing at night: a rink that ends at the water, a Flurry over a gap
+   that is a step to the second drop once frozen, floes and drifting ice, the Thunks' hall under the glacier, and a
+   snow cave whose door is locked: its key hangs over a snowdrift, and the third drop is inside. Then a pipe down into
+   the yeti's den, with a floor of ice. */
+function w37l5(){
+  const B=LevelBuilder(187,'glacier');
+  B.room(0,148).room(153,186);
+  B.ground(0,32).ground(37,60).ground(66,80).ground(96,148);
+  B.coins(5,3,3).row(9,5,'?N?').enemy('glacierFlopper',17).row(21,7,'HHH').enemy('icicle',22,6);
+  /* the rink, and the first drop over the hole at its end */
+  B.ice(24,32).enemy('glacierFlopper',30).arc(32,4,6).ice(37,60).row(42,5,'B?B?B').enemy('glacierFlopper',50).enemy('glacierBowler',57).arc(59,5,8).drop(63,8);
+  /* a Flurry over the drifting floe: frozen, it is a step up to the second drop */
+  B.enemy('glacierFlurry',73,5,{rx:3}).row(68,5,'?N?');
+  B.plat(82,2,3,'x',4,1.3).fall(90,3,2).enemy('glacierFlurry',86,5,{rx:0}).drop(86,11,'frost');
+  /* for Pip: coins far out over the water */
+  B.coins(81,10,12);
+  B.checkpoint(99);
+  B.row(102,5,'?M?');
+  /* the Thunks' hall */
+  B.fill(108,9,124,15,ICE).enemy('glacierThunk',111,6).enemy('glacierThunk',117,6).enemy('glacierThunk',122.5,6).enemy('icicle',114,8).enemy('icicle',120,8).coins(110,2,14);
+  /* the snow cave, locked; the key hangs over a snowdrift */
+  B.fill(127,2,133,6,GROUND).clear(128,2,132,4).locks(127,2,127,4).drop(131,2).coins(129,2,2).row(130,4,'I');
+  B.bounce(136,137,1).key(136,11).coins(136,8,2);
+  /* for Blorp: a lone column of ice */
+  B.fill(141,6,141,13,ICE).coins(141,14,1);
+  B.sign(138,'Big Brrr! Jump him when he slides. When he sits down puffed, stomp him!');
+  B.row(143,5,'?N?');
+  B.warp(146,2,'w37den');
+  /* the den */
+  B.fill(149,2,152,15,GROUND).ground(153,186).fill(153,2,154,15,HARD).fill(185,2,186,15,HARD).ice(155,184);
+  B.warp(155,2,'w37den',true);
+  B.boss(178,158.3,183.7,15,'brrr');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the ice palace: towers of clear ice round a great hall, each topped with a crystal in one of the aurora's colours */

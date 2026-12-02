@@ -280,7 +280,7 @@ THEMES.snow={ music:'snow', air:'bells',
     if(D.wet||[3,4,5,6].some(k=>tileAt(D.x,D.ty+k)===GROUND)) return;
     const r=R(), y=D.ty*8, lit=!!TH.lit, inside=!!TH.inside;
     if(inside){
-      if(r<0.18) put(S.glow,w36dCrystal(pick(R,['#7fe0ff','#b8a0ff','#9ff0e0','#ff9ad0'])),D.jx(),y,D.zb(1.4,3.6));
+      if(r<0.18){ const x=D.jx(), z=D.zb(1.4,3.6), c=pick(R,['#7fe0ff','#b8a0ff','#9ff0e0','#ff9ad0']); put(S.glow,w36dCrystal(c),x,y,z); if(r<0.08) lamps.push({x:x/8,y:D.ty+0.8,z:z/8,col:new T.Color(c).getHex(),power:1,reach:5}); }
       else if(r<0.34) put(S.near,dRock(pick(R,['#5a7ac0','#4a68b0','#6a8ad0'])),D.jx(),y,D.zb(1.4,4));
       else if(r<0.42) put(S.near,w36dDrift(R),D.jx(),y,D.zb(1.6,4));
       const f=R(); if(f<0.12) put(S.glow,scaled(w36dCrystal(pick(R,['#7fe0ff','#b8a0ff'])),0.6),D.jx(),y,D.zf());
@@ -411,7 +411,53 @@ function w36l2(){
   B.warp(247,2,'in',true).coinBox(250,3,252,4).plat(254,4,3,'x',5,1).row(258,10,'===').drop(259,11).row(264,5,'?L?').warp(267,2,'out');
   return B.L;
 }
-function w36l3(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 36-3: The Ice Cave. Into the mountain, in the blue dark among glowing crystals: a frostberry at the door, then
+   pillars of slippery ice over the slush that the frost form walks as if they were dry, icicles hanging in rows from
+   the roof, a Batty to freeze into a step, an underground lake to swim, a stair of narrow ice ledges under a roof of
+   icicles, and out at the cave mouth. */
+function w36l3(){
+  const B=LevelBuilder(262,'snow');
+  B.room(0,228).room(233,261,0,15,true).set('dark',0.45).set('lightR',6.5);
+  B.fill(0,13,200,15,HARD);
+  B.ground(0,25).ground(52,81).ground(87,118).ground(152,158).ground(194,228);
+  B.sign(3,'The ice cave. Crystals light the way.');
+  B.coins(7,3,3).row(11,5,'?N?').enemy('blob',20);
+  B.sign(23,'The frost form walks on ice and never slides!');
+  /* pillars of ice over the slush, icicles over two of them */
+  for(const x of [28,34,40,46]) B.fill(x,0,x+2,3,ICE);
+  B.coins(29,6,2).coins(35,6,2).coins(41,6,2).coins(47,6,2);
+  B.enemy('icicle',35,12).enemy('icicle',47,12);
+  B.ice(56,72).enemy('snowTobog',70).enemy('icicle',60,12).enemy('icicle',64,12).enemy('icicle',68,12);
+  /* the first drop, on a shelf of ice over the slide */
+  B.row(62,6,'###').drop(63,7);
+  B.enemy('snowPelter',78);
+  /* a pit with a Batty over it; frozen, it is a step up to the drop above */
+  B.enemy('batty',84,6,{rx:1.2,ry:0.3}).drop(84,11,'frost');
+  /* for Tumble: an ice wall with a store behind it */
+  B.fill(92,2,96,4,HARD).clear(93,2,95,3).cracked(96,2,96,3).coinBox(93,2,95,3);
+  B.enemy('snowCub',101);
+  B.checkpoint(106);
+  B.row(110,5,'?M?');
+  /* the underground lake */
+  B.stairs(115,4,1).ground(119,150,6).clear(122,2,147,5).water(122,2,147,5).stairs(151,4,-1);
+  B.sign(118,'Under water, tap {jump} to swim up. At the top, {jump} leaps out.',6);
+  B.coins(124,3,6).coins(138,2,8).enemy('puffer',130,3,{rx:3}).enemy('jelly',142,4,{ry:1});
+  B.enemy('icicle',127,12).enemy('icicle',133,12).enemy('icicle',139,12);
+  /* the stair of ice ledges over the slush, icicles above */
+  B.row(161,4,'###').row(167,6,'###').row(173,4,'###').row(179,6,'###').row(185,4,'###');
+  for(const x of [162,168,174,180,186]) B.enemy('icicle',x,12);
+  B.coins(167,7,3).coins(179,7,3);
+  /* for Pip: coins far out over the slush */
+  B.coins(160,10,12);
+  B.enemy('snowTobog',196).row(199,5,'B?B');
+  B.warp(202,2,'in').warp(206,3,'out',true);
+  B.goal(209);
+  /* a grotto of ice: pound the cracked floor for the third drop */
+  w36Hut(B,233,261,16);
+  B.fill(233,13,261,15,HARD).warp(235,2,'in',true).fill(239,2,254,4,GROUND).clear(241,2,252,3).cracked(245,4,246,4).coins(241,5,3);
+  B.drop(243,2).coins(247,2,4).row(249,8,'I').row(250,11,'?').warp(257,2,'out');
+  return B.L;
+}
 function w36l4(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w36l5(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 

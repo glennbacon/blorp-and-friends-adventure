@@ -456,9 +456,9 @@ function w28l4(){
   /* for Rocko: coins over a pair of spikes */
   B.spikes(204,205).coins(204,3,2);
   B.goal(208);
-  /* the bumper chimney: walls to the top, bumpers up it by turns, and the third drop at the top */
+  /* the bumper chimney: walls to the top, bumpers and ledges up it by turns, and the third drop at the top */
   w28Vault(B,232,261,16);
-  B.warp(234,2,'in',true).fill(239,6,239,15,HARD).fill(247,6,247,15,HARD).bumper(242,3).bumper(245,6).bumper(242,9).bumper(245,12).drop(243,14).coins(240,13,1).coins(246,10,1);
+  B.warp(234,2,'in',true).fill(239,6,239,15,HARD).fill(247,6,247,15,HARD).bumper(241,3).row(244,6,'HH').bumper(241,7).row(244,10,'HH').drop(242,14).coins(244,7,2).coins(244,11,2);
   B.row(250,5,'?L?').coins(250,3,3).warp(256,2,'out');
   return B.L;
 }

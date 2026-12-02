@@ -244,8 +244,8 @@ THEMES.works={ music:'works', air:'hum',
           critters.push({tick(dt,time){ m.position.x+=1.4*dt; if(m.position.x>W+12) m.position.x=-12; m.position.y=y+Math.abs(Math.sin(time*5+i))*0.06; }}); } }
       /* the great clock's face, high on the wall, its hands going round */
       if(Lv.clockFace){ const cx=Lv.clockFace[0], cy=Lv.clockFace[1], r=Lv.clockFace[2]||7, z=wz+0.9;
-        for(let y=-r;y<r;y+=0.5){ const hw=Math.sqrt(Math.max(0,r*r-(y+0.25)*(y+0.25))); far.push([cx-hw-0.5,cy+y,z-0.3,2*hw+1,0.5,0.3,'#c99a3a']); gf.push([cx-hw*0.92,cy+y*0.92,z,2*hw*0.92,0.46,0.1,'#fff6dc']); }
-        for(let k=0;k<12;k++){ const a=k*Math.PI/6, rr=r*0.8; far.push([cx+Math.cos(a)*rr-0.3,cy+Math.sin(a)*rr-0.3,z+0.12,0.6,0.6,0.1,k%3?'#5a4a7a':'#2c2447']); }
+        for(let y=-r;y<r;y+=0.5){ const hw=Math.sqrt(Math.max(0,r*r-(y+0.25)*(y+0.25))); far.push([cx-hw-0.5,cy+y,z-0.3,2*hw+1,0.5,0.3,'#c99a3a'],[cx-hw*0.92,cy+y*0.92,z,2*hw*0.92,0.46,0.1,'#d8cdb0']); }
+        for(let k=0;k<12;k++){ const a=k*Math.PI/6, rr=r*0.8; (k%3?far:gf).push([cx+Math.cos(a)*rr-0.3,cy+Math.sin(a)*rr-0.3,z+0.12,0.6,0.6,0.1,k%3?'#5a4a7a':'#ffd27a']); }
         w31Turning([[-0.25,-0.6,0,0.5,r*0.85,0.12,'#2c2447']],cx,cy,z+0.2,-0.5); w31Turning([[-0.35,-0.6,0,0.7,r*0.55,0.12,'#2c2447']],cx,cy,z+0.3,-0.04);
         far.push([cx-0.5,cy-0.5,z+0.4,1,1,0.15,'#e0a84a']); lamps.push({x:cx,y:cy,z:-2,col:0xfff0c0,power:1.1,reach:14}); }
     }
@@ -256,8 +256,8 @@ THEMES.works={ music:'works', air:'hum',
         const m=w31Turning(cog,cx,cy,-1.7,0), o=q;
         critters.push({tick(){ for(const p of plats) if(p.ax==='c'&&p.ox===o.x&&p.oy===o.y){ m.rotation.z=p.t*p.sp+p.ph; break; } }}); }
       else if(q.axis==='y'){ const cx=q.x+q.w/2, f=w31Floor(Math.floor(cx),q.y), top=q.y-0.45;
-        if(top>f+0.2) far.push([cx-0.45,f-0.2,-0.6,0.9,top-f+0.2,0.9,'#5f7080'],[cx-0.6,top-0.4,-0.7,1.2,0.4,1.1,TH.trim||'#e0a84a']);
-        const rod=new T.Mesh(geo('w31Rod',()=>[[-0.2,0,-0.2,0.4,1,0.4,'#d5e0ea']],1),MAT.shiny), o=q; rod.position.set(cx,top,-0.4); world.add(rod);
+        if(top>f+0.2) far.push([cx-0.45,f-0.2,-1.6,0.9,top-f+0.2,0.9,'#5f7080'],[cx-0.6,top-0.4,-1.7,1.2,0.4,1.1,TH.trim||'#e0a84a']);
+        const rod=new T.Mesh(geo('w31Rod',()=>[[-0.2,0,-0.2,0.4,1,0.4,'#d5e0ea']],1),MAT.shiny), o=q; rod.position.set(cx,top,-1.15); world.add(rod);
         critters.push({tick(){ for(const p of plats) if(p.ax==='y'&&p.ox===o.x&&p.a0===o.y){ rod.scale.y=Math.max(0.01,p.y-0.4-top); break; } }}); }
       else if(q.axis==='s') far.push([q.x+q.w/2-0.7,q.y+q.range-0.2,-0.7,1.4,0.7,1.4,'#5f7080'],[q.x+q.w/2-0.3,q.y+q.range+0.5,-0.5,0.6,0.6,1,TH.trim||'#e0a84a']);
     }
@@ -463,8 +463,8 @@ function w31l4(){
    hatch, pistons under cannon fire, cog-saws, presses and jets by turns, a steam spout to a perch, and two cogs over
    the widest stretch of brass. A pipe at the end goes down into the boiler itself. */
 function w31l5(){
-  const B=LevelBuilder(280,'works');
-  B.room(0,255).room(258,279,0,15,true);
+  const B=LevelBuilder(284,'works');
+  B.room(0,255).room(258,283,0,15,true);
   B.ground(0,24).ground(30,62).ground(75,110).ground(123,170).ground(187,255).fill(0,14,255,15,GROUND);
   B.coins(6,3,3).row(9,5,'?M?').enemy('worksWindy',18).arc(24,4,7);
   /* flame jets on a belt that carries you into them */
@@ -491,8 +491,8 @@ function w31l5(){
   B.warp(216,2,'b').fill(221,2,222,4,HARD).enemy('worksCuckoo',220,2.2,{dir:-1}).cannon(226,2,3).fill(226,3,226,3,HARD).warp(229,2,'e',true).enemy('worksGnasher',233);
   B.goal(236);
   /* inside the boiler: steam to ride up to the third drop, and a heap of coins */
-  B.fill(256,2,257,15,GROUND).ground(256,279).fill(258,2,258,15,HARD).fill(279,2,279,15,HARD).fill(258,13,279,15,HARD);
-  B.warp(260,2,'b',true).geyser(266,2,7,3.6).row(268,9,'====').drop(270,10).coinBox(271,2,274,3).warp(276,2,'e');
+  B.fill(256,2,257,15,GROUND).ground(256,283).fill(258,2,258,15,HARD).fill(283,2,283,15,HARD).fill(258,13,283,15,HARD);
+  B.warp(260,2,'b',true).geyser(266,2,7,3.6).row(268,9,'====').drop(270,10).coinBox(272,2,275,3).warp(279,2,'e');
   return B.L;
 }
 
@@ -509,7 +509,7 @@ function w31dHand(len,w){ return [[-w/2,-1,0,w,len+1,0.4,'#2c2447']]; }
 defWorld({n:31,name:'Tick-Tock Works',theme:'works',levels:[w31l1,w31l2,w31l3,w31l4,w31l5],
   map:{
     /* brass deck plates and riveted steel by turns, over brick-red earth */
-    ground:(h,p)=>[h>=3?['#c9d3e6','#b8c4d8']:p>0.62?['#e6b85a','#d9a94a']:['#9fb0c0','#93a4b6'],['#a8563a','#94482e']],
+    ground:(h,p)=>[h>=3?['#c97a4a','#b86c40']:p>0.62?['#7d8ca2','#73829a']:['#d9a440','#cc983a'],['#8a4a30','#7a4028']],
     under:['#7d3a24','#5f7080','#3a4458'],
     scatter(M,c){ const r=c.r;
       if(r<0.06&&c.clear(1.4)){ M.put(M.land,w31dChimney(),c.x,c.y,c.z,0.6); M.smoke({x:c.x,y:c.y+0.95,z:c.z,col:'#d8d0d8',size:0.22}); }
