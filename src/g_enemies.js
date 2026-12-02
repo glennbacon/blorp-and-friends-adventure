@@ -201,7 +201,7 @@ defEnemy('fizzle',{h:0.85,stomp:true, init(e){ e.vx=-1.5; e.fuse=0; },
 /* Zappy: a grumpy little storm cloud that hangs over Blorp and drops bolts. It can be stomped, if he can get above it. */
 defEnemy('zappy',{h:0.75,stomp:true,fly:true, init(e,d){ e.oy=d.y; e.ox=d.x; e.rx=d.rx||6; e.zap=1.5+Math.random(); }, mesh:()=>G1s('zappy',mZappy),
   tick(e,dt){ const p=player, tx=clamp(p.x,e.ox-e.rx,e.ox+e.rx); e.x+=clamp(tx-e.x,-1,1)*1.7*dt; e.y=e.oy+Math.sin(e.t*2)*0.2;
-    e.zap-=dt; if(e.zap<=0){ e.zap=2.8; if(onScreen(e)){ throwAt(e.x,e.y-0.2,0,-3,mBolt,'bolt',{g:22,r:0.3,glow:true,col:'#ffe14d'}); sfx.zap(); flash(0.07); } } },
+    e.zap-=dt; if(e.zap<=0){ e.zap=2.8; if(onScreen(e)){ throwAt(e.x,e.y-0.2,0,-3,mBolt,'bolt',{g:22,r:0.3,glow:true,col:'#ffe14d'}); sfx.crackle(); flash(0.07); } } },
   anim(e,m,dt,time){ const k=e.zap<0.5?1+Math.sin(time*50)*0.08:1; m.scale.set(k,k,k); m.rotation.y=Math.sin(time*1.5+e.ox)*0.3; if(e.zap<0.5) glowAt(e.x,e.y,0.8,0xffe14d,1,5); }});
 /* Bonk: plods about until it sees Blorp ahead on its level, then paws the ground and charges. It smashes bricks, and
    knocks itself silly on anything harder. */
@@ -368,7 +368,7 @@ defEnemy('skitter',{w:0.8,h:0.8,fly:true,fireproof:false, init(e,d){ e.cx=e.hx=M
 defEnemy('volt',{h:0.85,stomp:true, init(e,d){ e.vx=-1.4; e.t=d.phase||0; e.live=false; },
   mesh(){ const g=G1s('volt',mVolt), u=g.userData; u.zap=vmesh('voltZap',mVoltZap,MAT.glow); u.zap.castShadow=false; u.zap.visible=false; g.add(u.zap); return g; },
   spiky:e=>e.live,
-  tick(e,dt){ const u=e.t%3, was=e.live; e.live=u>1.5; e.warn=u>1.1&&u<=1.5; if(e.live&&!was&&onScreen(e)){ soundAt(e.x); sfx.zap(); }
+  tick(e,dt){ const u=e.t%3, was=e.live; e.live=u>1.5; e.warn=u>1.1&&u<=1.5; if(e.live&&!was&&onScreen(e)){ soundAt(e.x); sfx.crackle(); }
     if(ledgeAhead(e)) e.vx=-e.vx; walk(e,dt); },
   anim(e,m,dt,time){ const u=m.userData; u.zap.visible=e.live||(e.warn&&((time*18|0)%2===0)); u.zap.rotation.y=time*9; u.zap.scale.setScalar(e.live?1+Math.sin(time*40)*0.12:0.7);
     m.rotation.y=(e.vx>0?1:-1)*0.8; m.rotation.z=Math.sin(time*10+e.x)*0.07; if(e.live) glowAt(e.x,e.y+0.5,0.6,0xffe14d,1.2,6); }});

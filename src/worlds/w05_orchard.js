@@ -195,6 +195,8 @@ THEMES.orchard={ music:'orchard', air:'birds',
     /* 5-3: golden hour, seen from inside the cider mill */
     {sky:['#6f8fcf','#f0c88a','#ffd070'],skyMid:0.55,fog:0xd9a066,fogNear:10,fogFar:90,sunCol:0xffd08a,hemiSky:0xfff0d6,hemiGround:0xb98a5a,hemiI:0.62,sunI:0.6,glowCol:0xffc060,sunDir:[-0.66,0.46,0.5],
       disc:['#ffc23a','#ffe08a','#c9720f'],cloudCol:'#ffe9c0',cloudShade:'#f0a868',rays:0.6,spokes:0,sunY:9.5,air:'hum',shaft:'#ffcf7a',
+      /* inside, the floor is boards on a stone footing, swept of grass */
+      top:'#c4955c', topS:['#b98a52','#cfa068','#b07f4a','#c99a60'], cap:'#c4955c', capL:'#e0b47c', capD:'#8a5f34', dirt:'#9a8a74', dirtS:['#8a7a66','#a8987f','#7f705e'], stone:true, fringe:null,
       liquid:{kind:'water',a:'#c9822a',b:'#ffe2a0',op:0.85,far:70,mirror:0.6,glint:'#ffe6a8'},pool:{kind:'water',a:'#d99a3a',b:'#ffe2a0',op:0.7},grade:{shadow:[1.0,0.93,1.0],high:[1.08,1.01,0.9]}},
     /* 5-4: sunset over the treetops */
     {sky:['#7a3f6a','#e8703a','#ffc04a'],skyMid:0.5,fog:0xf09a5a,sunCol:0xffa864,hemiSky:0xffd6b0,hemiGround:0xc98a6a,hemiI:0.56,sunI:0.7,glowCol:0xff8a3a,sunGlow:1.1,sunDir:[-0.72,0.36,0.5],disc:['#ff8a2a','#ffc46a','#b3480f'],
@@ -433,10 +435,10 @@ function w05l3(){
    hill to rest on, a rope to swing from it, and a pipe in the last field down to the apple store. A fall lands in the
    stream, and every bank has a step to climb out by. */
 function w05l4(){
-  const B=LevelBuilder(260,'orchard');
+  const B=LevelBuilder(272,'orchard');
   B.set('treetops',1);
-  B.room(0,233).room(238,259,0,15,true);
-  B.ground(0,29).ground(103,104,4).ground(105,130,6).ground(131,132,4).ground(190,191,4).ground(192,201,6).ground(202,233);
+  B.room(0,241).room(246,271,0,15,true);
+  B.ground(0,29).ground(103,104,4).ground(105,130,6).ground(131,132,4).ground(190,191,4).ground(192,201,6).ground(202,241);
   B.coins(6,3,3).row(10,5,'?M?').enemy('orchardWorm',17);
   /* the first wagon: up from the bank to the first perch */
   B.sign(22,'An apple wagon! Step aboard and it runs along its rails.');
@@ -452,20 +454,49 @@ function w05l4(){
   B.row(127,13,'==').coins(127,14,2);
   /* a rope from the end of the hill to the next perch */
   B.sign(124,'Jump to the rope and swing! Press {jump} to let go.',6);
-  B.vine(136,14,6).row(142,7,'===========').coins(143,8,3);
+  B.vine(136,14,6).row(142,7,'===========').coins(143,8,2).drop(148,9);
   /* the third wagon: high over the stream, and down to the last field; for Pip, coins far out */
   B.cart(153,8,3,[[5,0],[6,4],[9,0],[6,-6],[6,0]]).flock(153,192,14,2.2,-1,0.5).coins(160,15,12);
   B.row(195,9,'B?B').enemy('stack',198,6).ground(202,203,4);
-  B.warp(207,2,'store').enemy('orchardWorm',210).row(213,5,'?B?');
-  B.stairs(215,3).fill(218,2,218,4,HARD);
-  B.goal(222);
+  B.warp(206,2,'store').enemy('orchardWorm',209).warp(213,3,'back',true);
+  B.stairs(216,3).fill(219,2,219,4,HARD);
+  B.goal(223);
   /* the apple store: a hay cart and a loft, the third drop on top */
-  B.fill(234,2,237,15,GROUND).ground(238,259).fill(238,2,238,15,HARD).fill(259,2,259,15,HARD);
-  B.warp(240,2,'store',true).coinBox(244,3,247,4).enemy('orchardCart',247,2,{rx:4}).row(249,10,'=====').coins(249,11,3).drop(253,11).row(250,14,'L').warp(255,2,'back');
-  B.warp(226,3,'back',true);
+  B.fill(242,2,245,15,GROUND).ground(246,271).fill(246,2,246,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(248,2,'store',true).coinBox(252,3,255,4).enemy('orchardCart',256,2,{rx:4}).row(258,10,'=====').coins(258,11,3).drop(262,11).row(259,14,'L').warp(266,2,'back');
   return B.L;
 }
-const w05l5=stubLevel('orchard');
+/* 5-5: Granny's Lane. Dusk under a harvest moon, the lanterns lit in the apple trees: the road to Granny Smash's
+   cottage. A last hill of rolling apples, a bale in the road to pound for a drop, a hay cart on rails to ride over the
+   stream, her garden with a hatch in the cottage step, her woodshed with a cracked lid, and then her yard, walled to
+   the sky, with a gate at floor level. She rolls from wall to wall, and every wall she hits shakes apples out of the
+   trees. */
+function w05l5(){
+  const B=LevelBuilder(184,'orchard');
+  B.ground(0,79).ground(97,183);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('orchardWorm',16);
+  /* the last hill of apples */
+  B.row(24,2,'H');
+  B.ground(30,32,3).ground(33,35,4).ground(36,38,5).ground(39,45,6).ground(46,56,8).chute(46,6,3.4,-1).drop(37,8);
+  B.enemy('swoop',50,12,{span:8}).row(51,11,'?B?');
+  /* a bale in the road: pound it for the drop at the top of the sky */
+  B.row(64,2,'J').coinCol(64,6,5).drop(64,13).enemy('gloop',70);
+  /* a hay cart on rails over the stream: bounce along with it */
+  B.sign(74,'This hay cart runs on rails. Bounce along with it, all the way over!');
+  B.enemy('orchardCart',80,2,{rx:14,rail:1,sp:0.5}).coins(84,8,3).coins(91,8,3);
+  B.checkpoint(102);
+  B.row(106,5,'?M?').enemy('orchardWorm',111);
+  /* her garden: a hatch in the cottage step */
+  B.row(114,2,'H').ground(120,130,4).chute(120,2,3.2,-1).enemy('stack',126,4).row(124,8,'?B?');
+  /* her woodshed: pound through the cracked lid */
+  B.fill(135,2,139,4,HARD).clear(136,2,138,3).cracked(136,4,138,4).coins(136,2,2).drop(138,2);
+  B.row(142,5,'?I?');
+  B.sign(145,'Granny Smash! Jump her while she rolls. When she sees stars, stomp her!');
+  /* the yard: a gate in the wall at floor level, the far wall up to the sky */
+  B.fill(150,5,150,15,HARD).fill(179,2,183,15,HARD);
+  B.boss(170,152,177,9,'grannySmash');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* Granny's tree: an apple tree as big as a barn, hung with lanterns, with her cider press and a hay cart at its foot */

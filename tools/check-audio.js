@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /* Proves src/c_audio.js cannot throw at run time: loads it against a strict fake of the Web Audio API,
-   fires every sound effect, and plays every song through two full loops on a fake clock.  node tools/check-audio.js */
+   fires every sound effect, and plays every song through two full loops on a fake clock.  node tools/check-audio.js
+   ROMP_ONLY=w07[,w12] reads only those world files for their tunes and their calls, as tools/game.js does. */
 'use strict';
 const fs=require('fs'), path=require('path');
 /* The audio module, and after it every world's own tune: the part of each file in src/worlds/ between @song and @endsong. */
 const core=fs.readFileSync(path.join(__dirname,'..','src','c_audio.js'),'utf8');
-const WDIR=path.join(__dirname,'..','src','worlds'), wfiles=fs.readdirSync(WDIR).filter(f=>f.endsWith('.js')).sort().map(f=>fs.readFileSync(path.join(WDIR,f),'utf8'));
+const only=(process.env.ROMP_ONLY||'').split(',').map(s=>s.trim()).filter(Boolean);
+const WDIR=path.join(__dirname,'..','src','worlds'), wfiles=fs.readdirSync(WDIR).filter(f=>f.endsWith('.js')&&(!only.length||only.some(o=>f.startsWith(o)))).sort().map(f=>fs.readFileSync(path.join(WDIR,f),'utf8'));
+if(!wfiles.length) console.log('note: no world files'+(only.length?' match ROMP_ONLY='+only.join(','):'')+'; only the shared tunes are played');
 const tunes=wfiles.map(t=>{ const m=/\/\* @song \*\/([\s\S]*?)\/\* @endsong \*\//.exec(t); return m?m[1]:''; }).join('\n');
 const src=core+'\n'+tunes;
 let failed=0;
@@ -16,7 +19,10 @@ const FNS=['auInit','setMuted','musicStart','musicStop','musicPause','musicRate'
 /* every effect the game calls by name, found by reading the source for sfx.name( */
 const SRC=path.join(__dirname,'..','src'), game=fs.readdirSync(SRC).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(SRC,f),'utf8')).concat(wfiles).join('\n');
 const sfxAt=core.indexOf('const sfx={'), sfxBlock=core.slice(sfxAt,core.indexOf('\n};',sfxAt));
-const SFX=[...new Set([...game.matchAll(/\bsfx\.([A-Za-z_]\w*)\(/g)].map(m=>m[1]).concat([...sfxBlock.matchAll(/^  ([A-Za-z_]\w*)\([^)]*\)\{/gm)].map(m=>m[1])))].sort();
+const DEFINED=[...sfxBlock.matchAll(/^  ([A-Za-z_]\w*)\([^)]*\)\{/gm)].map(m=>m[1]);
+const SFX=[...new Set([...game.matchAll(/\bsfx\.([A-Za-z_]\w*)\(/g)].map(m=>m[1]).concat(DEFINED))].sort();
+/* the fifth game's own effects, which must be there whatever the source says */
+const NEW_SFX=['swap','toss','zap','grab','bumper','door'];
 /* every world's theme names its tune */
 const LEVELS=[...new Set(wfiles.flatMap(t=>[...t.matchAll(/\bmusic:'(\w+)'/g)].map(m=>m[1])))];
 const SONG_NAMES=['title','map','boss','magpie','bonus'].concat(LEVELS);
@@ -110,7 +116,7 @@ function load(env){
 function sfxCalls(){
   const calls=[]; for(const k of SFX) calls.push([k,[]]);
   for(let i=-2;i<=12;i++) calls.push(['coin',[i]]); for(let i=-1;i<=10;i++) calls.push(['stomp',[i]]);
-  for(let i=0;i<=4;i++) calls.push(['drop',[i]]); for(let i=-3;i<=40;i++) calls.push(['mapTile',[i]]);
+  for(let i=0;i<=4;i++) calls.push(['drop',[i]]); for(const k of NEW_SFX) calls.push([k,[]]); for(let i=-3;i<=40;i++) calls.push(['mapTile',[i]]);
   for(let n=-1;n<=3;n++) for(const k of ['','drum','hay','nope']) calls.push(['boing',[n,n*7,k]]); for(let i=-2;i<=12;i++) calls.push(['note',[i]],['tick',[i]]); calls.push(['beat',[true]],['beat',[false]]);
   calls.push(['jump',[true]],['jump',[false]],['coin',[NaN]],['stomp',[undefined]],['drop',['2']],['mapTile',[1e9]]);
   return calls;
@@ -162,7 +168,11 @@ if(A.AU&&A.AU.ac!==null) fail('AU.ac must be null before auInit');
 for(const k of FNS) if(typeof A[k]!=='function') fail(k+' must be a function');
 if(!A.sfx||typeof A.sfx!=='object') fail('sfx must be an object');
 for(const k of SFX){ const f=A.sfx&&A.sfx[k]; if(typeof f!=='function') fail('sfx.'+k+' is missing'); else if(f.length!==0) fail('sfx.'+k+' has an argument without a default'); }
-for(const k of Object.keys(A.sfx||{})) if(typeof A.sfx[k]!=='function') fail('sfx.'+k+' is not a function');
+for(const k of Object.keys(A.sfx||{})){ if(typeof A.sfx[k]!=='function') fail('sfx.'+k+' is not a function'); else if(!SFX.includes(k)){ SFX.push(k); SFX.sort(); } }
+for(const k of NEW_SFX) if(!A.sfx||typeof A.sfx[k]!=='function') fail('sfx.'+k+' is missing');
+/* a name given twice in the sfx block: the second silently takes the first one's place, and whoever called the first
+   hears the second */
+{ const seen=new Set(); for(const k of DEFINED){ if(seen.has(k)) fail('sfx.'+k+' is defined twice'); seen.add(k); } }
 for(const k of SONG_NAMES) if(!A.SONGS||!Object.prototype.hasOwnProperty.call(A.SONGS,k)) fail('SONGS.'+k+' is missing');
 if(failed){ console.error('audio check failed: '+failed+' problem(s)'); process.exit(1); }
 
@@ -201,6 +211,7 @@ for(const k of SFX){
 }
 { const by=SFX.slice().sort((a,b)=>loud[b]-loud[a]).slice(0,4).map(k=>k+' '+(loud[k]/coin).toFixed(2)).join(', ');
   const ln=SFX.filter(k=>!LONG_OK.includes(k)).sort((a,b)=>long[b]-long[a])[0];
+  if(SFX.some(k=>!(k in loud))) fail('effects never called: '+SFX.filter(k=>!(k in loud)).join(', '));
   console.log('sfx     '+SFX.length+' effects ok   loudest vs coin: '+by+'   longest short effect: '+ln+' '+long[ln].toFixed(2)+' s'); }
 
 /* ---------- 4. mute, muffle and duck do what they say ---------- */

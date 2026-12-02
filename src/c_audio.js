@@ -157,7 +157,8 @@ const sfx={
   fuse(){ hiss(0.25,0.07,0,5000); auWob('square',2200,1700,0.22,0.025,0,43,300); },
   explode(){ auWhoosh('lowpass',2600,90,0.8,0.34); tone('sine',120,30,0.5,0.26); tone('square',160,40,0.25,0.07); hiss(0.1,0.18,0,800); },
   rocket(){ auWhoosh('bandpass',400,3400,0.45,0.36,0,0.2); tone('sawtooth',160,520,0.4,0.06); tone('square',900,300,0.06,0.07); },
-  zap(){ auWob('sawtooth',1600,220,0.22,0.08,0,70,480); tone('square',2400,300,0.08,0.06); hiss(0.2,0.14,0,3500); },
+  /* a Zappy's bolt and a Volt coming live; the storm form's own bolt is zap, further down */
+  crackle(){ auWob('sawtooth',1600,220,0.22,0.08,0,70,480); tone('square',2400,300,0.08,0.06); hiss(0.2,0.14,0,3500); },
   /* --- friends and foes --- */
   stomp(combo=0){ const m=Math.pow(2,auPent[clamp(combo|0,0,8)]/12); tone('square',420*m,110*m,0.13,0.12); tone('triangle',660*m,0,0.1,0.18,0.04); hiss(0.07,0.15); },
   kick(){ tone('square',520,880,0.07,0.12); hiss(0.03,0.1,0,1800); },

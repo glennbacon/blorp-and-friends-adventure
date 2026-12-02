@@ -302,11 +302,131 @@ function w06Parasol(B,x,y,w){ w=w||2; B.bounce(x,x+w-1,y); const L=B.L; (L.poles
 function w06Blow(B,x,y,rise,speed,gap){ B.bubbles(x,y,rise,speed,gap); const L=B.L; (L.holes=L.holes||[]).push([x,y]); return B; }
 function w06Pier(B,x0,x1,y){ B.fill(x0,y,x1,y,SEMI); const L=B.L; (L.piers=L.piers||[]).push([x0,x1,y+1]); return B; }
 
-function w06l1(){ const B=LevelBuilder(64,'shores'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w06l2(){ return w06l1(); }
-function w06l3(){ return w06l1(); }
-function w06l4(){ return w06l1(); }
-function w06l5(){ return w06l1(); }
+/* 6-1: Sprinkle Sands. A hazy morning walk along the beach: the sea that only ever means a swim, a first Sandy, and a
+   row of beach huts whose doors are the way on (up onto a high ledge), a way up to a perch, and a way into a secret
+   cabana. Then a lagoon with a jellyfish, the checkpoint, a first parasol to bounce on, Gully on his post, Snappers
+   between the pier planks, and the flag. */
+function w06l1(){
+  const B=LevelBuilder(232,'shores');
+  B.room(0,201).room(206,231,0,15,true);
+  B.ground(0,32).ground(38,88).ground(89,112,5).ground(113,140).ground(147,157).ground(172,201);
+  B.coins(7,3,3).row(11,5,'?M?').enemy('snippy',17);
+  B.sign(22,'Splosh swims like a fish. Try him in the water!');
+  B.arc(32,4,7);
+  B.sign(41,'Not every sandcastle is a sandcastle...').enemy('shoresSandy',46);
+  B.row(49,5,'B?B?B').row(51,9,'I');
+  /* the huts: the first goes up onto the tower, the second to the cabana, the third to the perch */
+  B.sign(55,'A door! Stand in front and press {down}.');
+  B.door(58,2,'a').door(61,2,'b').door(64,2,'c');
+  B.fill(67,2,72,9,HARD).door(69,10,'a').coins(70,10,2);
+  /* for Tumble: a cracked niche in the foot of the tower */
+  B.clear(68,2,70,3).cracked(67,2,67,3).coinBox(68,2,70,3);
+  B.fill(80,12,82,12,HARD).door(81,13,'c').drop(82,13).enemy('snippy',78);
+  /* the lagoon: a jellyfish, a Puffer, the first drop on the bottom; for Splosh, a ledge high over the water */
+  B.stairs(86,3).clear(91,1,108,4).water(91,1,108,4);
+  B.coins(93,2,3).enemy('jelly',96,2.8,{ry:0.8}).drop(100,1).enemy('puffer',104,2.5,{rx:3});
+  B.row(98,11,'===').coins(98,12,3);
+  B.stairs(113,3,-1);
+  B.checkpoint(120);
+  B.row(123,5,'?M?').enemy('snippy',130);
+  /* for Blorp: a lone pillar */
+  B.fill(134,2,134,9,HARD).coinCol(134,10,3);
+  B.enemy('snapper',143.5,2,{rise:4});
+  /* the first parasol, and Gully on his post */
+  B.sign(148,'A parasol! Land on it to bounce. Hold {jump} to bounce high.');
+  w06Parasol(B,151,5,2).coins(151,12,2).coins(151,14,2);
+  B.fill(156,2,156,4,HARD).enemy('shoresGull',156,5);
+  /* pier planks over the sea, a Snapper leaping in the gap; for Pip, coins far out */
+  w06Pier(B,158,163,3); w06Pier(B,168,171,3);
+  B.enemy('snapper',165.5,2,{rise:4.5,phase:0.6}).coins(160,9,8);
+  B.row(174,5,'?B?').enemy('shoresSandy',178);
+  B.goal(183);
+  /* the secret cabana: a bounce up to the third drop */
+  B.fill(202,2,205,15,GROUND).ground(202,231).fill(206,2,206,15,HARD).fill(231,2,231,15,HARD);
+  B.door(209,2,'b').coinBox(212,3,215,4).row(218,2,'J').coinCol(218,5,3).row(221,9,'====').drop(223,10).coins(221,10,2).row(226,5,'?L?');
+  return B.L;
+}
+
+/* 6-2: Rock Pool Ramble. Noon on the rocks at the end of the beach: a shelf of rock pools full of jellyfish and
+   Puffers, blowholes whose bubbles carry you up, and the first frostberry, which turns a jellyfish into a block of
+   ice to stand on. Then down to the sea, a blowhole out of the waves, and a pipe down to a grotto. */
+function w06l2(){
+  const B=LevelBuilder(250,'shores');
+  B.room(0,219).room(224,249,0,15,true);
+  B.ground(0,21).ground(22,124,5).ground(125,140).ground(159,219);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('snippy',16);
+  B.stairs(19,3);
+  /* the first pool: the first drop on the bottom; for Splosh, coins high over it */
+  B.clear(26,1,37,4).water(26,1,37,4).coins(28,1,3).enemy('jelly',31,2.8,{ry:0.8}).drop(35,1).coins(30,12,3);
+  /* a blowhole up to a high shelf */
+  B.sign(40,'A blowhole! Ride a bubble up, and step off before it pops.',5);
+  w06Blow(B,42,5,9).row(45,12,'HHHH').coins(45,13,4).row(45,9,'?L?');
+  /* the frostberry, and a jellyfish to freeze under the ledge with the second drop */
+  B.sign(50,'A frostberry! {run} throws snowballs. A frozen jellyfish is ice you can stand on.',5);
+  B.row(52,9,'?N?');
+  B.clear(57,1,70,4).water(57,1,70,4).row(62,9,'===').drop(63,10,'frost');
+  B.enemy('jelly',63,4.3,{ry:1,sp:0.9}).enemy('jelly',59,2.4,{ry:0.6,sp:1.3}).enemy('puffer',67,2,{rx:2});
+  B.fill(77,5,77,7,HARD).enemy('shoresGull',77,8).enemy('shoresSandy',84,5).row(88,9,'B?B');
+  /* the big pool */
+  B.clear(94,1,110,4).water(94,1,110,4).coins(96,2,4).coins(103,1,4).enemy('puffer',100,2.5,{rx:4}).enemy('jelly',106,3,{ry:1});
+  /* for Rocko: coins on a bed of urchins */
+  B.spikes(113,115,5).coins(113,6,3);
+  B.checkpoint(119,5);
+  B.row(121,9,'?M?');
+  B.stairs(125,3,-1).enemy('snippy',132).row(134,5,'B?B');
+  /* the sea, and a blowhole out of it up to a rock with a life on it */
+  w06Blow(B,142,0,10).row(146,8,'HHHHH').coins(146,9,4).row(150,9,'L');
+  B.enemy('puffer',149,0.4,{rx:4}).enemy('snapper',154.5,2,{rise:4});
+  B.enemy('shoresSandy',166).row(170,5,'?B?').fill(176,2,176,4,HARD).enemy('shoresGull',176,5);
+  /* for Pogo: a plank too high to jump to */
+  B.row(180,8,'==').coins(180,9,2);
+  B.warp(184,2,'in').enemy('snippy',189).warp(192,3,'out',true);
+  B.goal(198);
+  /* the grotto: a pool with the third drop at the bottom */
+  B.fill(220,2,223,15,GROUND).ground(220,249).fill(224,2,224,15,HARD).fill(249,2,249,15,HARD);
+  B.warp(226,2,'in',true).stairs(229,3).ground(232,244,5).clear(234,1,242,4).water(234,1,242,4).coins(235,2,4).drop(240,1).enemy('jelly',237,3,{ry:0.7}).warp(246,2,'out');
+  return B.L;
+}
+
+/* 6-3: Pedalo Point. A breezy afternoon, the clouds coming in off the sea: pedalos that pedal themselves over the
+   waves while flying fish leap across their path, a rope swing off the end of the pier, Gully after the pedalo, a
+   second pedalo over the swell, parasols, and a boathouse behind a hut door. */
+function w06l3(){
+  const B=LevelBuilder(270,'shores');
+  B.room(0,239).room(244,269,0,15,true);
+  B.ground(0,34).ground(58,83).ground(108,135).ground(169,239);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('snippy',15);
+  /* a parasol under a plank with coins on it */
+  w06Parasol(B,22,5,2).row(20,11,'======').coins(20,12,6);
+  /* the first pedalo, a flying fish leaping across its path; the first drop over the water */
+  B.sign(29,'A pedalo! Step aboard, and it will carry you over the waves.');
+  B.cart(35,2,3,[[20,0]]).coins(38,5,3).drop(42,6).enemy('snapper',48.5,2,{rise:5,gap:2}).coins(51,5,3);
+  B.fill(64,2,64,4,HARD).enemy('shoresGull',64,5).row(68,5,'B?B').enemy('shoresSandy',74);
+  /* up onto the pier, and the rope swing off its end; the second drop hangs on the rope's way */
+  B.stairs(80,4); w06Pier(B,84,93,5);
+  B.sign(88,'Grab the rope! Press {jump} to let go.',6);
+  B.vine(98,13,6).drop(100,7).coins(104,8,3);
+  B.checkpoint(114);
+  B.row(117,5,'?F?').enemy('snippy',121);
+  /* for Tumble: a hut of driftwood with a cracked door */
+  B.fill(124,2,128,4,HARD).clear(125,2,127,3).cracked(124,2,124,3).coinBox(125,2,127,3);
+  /* the second pedalo over the swell, Gully on his post by the jetty */
+  B.fill(132,2,132,4,HARD).enemy('shoresGull',132,5);
+  B.cart(136,2,3,[[8,0],[4,3],[6,0],[4,-3],[8,0]]).arc(140,4,5).coins(150,8,4).enemy('snapper',156.5,2,{rise:5,gap:2.2}).arc(160,4,5);
+  /* for Pip: coins far out over the sea */
+  B.coins(170,10,1);
+  /* parasols up to a plank; for Pogo, coins higher still */
+  w06Parasol(B,175,5,2); w06Parasol(B,181,7,2); B.row(185,11,'===').coins(185,12,3).row(178,14,'==').coins(178,15,2);
+  B.door(192,2,'z').enemy('shoresSandy',198).row(201,5,'B?B');
+  B.goal(212);
+  /* the boathouse: a parasol up to the third drop */
+  B.fill(240,2,243,15,GROUND).ground(240,269).fill(244,2,244,15,HARD).fill(269,2,269,15,HARD);
+  B.door(247,2,'z').coinBox(250,3,252,4); w06Parasol(B,255,4,2); B.row(258,10,'===').drop(259,11).coins(258,11,1).row(263,5,'?L?');
+  return B.L;
+}
+
+function w06l4(){ const B=LevelBuilder(64,'shores'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+function w06l5(){ return w06l4(); }
 
 /* ---------- the island on the map ---------- */
 /* a giant sandcastle for the landmark, its flags separate so they can flutter */

@@ -138,14 +138,15 @@ node tools/check-levels.js --world 14   # load world 14's file alone and check i
 node tools/check-levels.js --world 14 --quick 14-2   # the way to the flag only, not the drops
 node tools/check-levels.js --world 14 --map 14-2     # print a level as text
 node tools/check-levels.js --hero 2 14-2 # as one friend (0 Blorp, 1 Pip, 2 Pogo, 3 Tumble, 4 Splosh, 5 Nutmeg, 6 Rocko, 7 Zig), special move and all
-node tools/check-map.js                 # the nine realm maps: their routes, gates, walking, opening levels, controls
-node tools/check-map.js --map           # print the islands as text
-node tools/check-save.js                # saved progress, drops, friends and Continue
-node tools/check-heroes.js              # the eight friends' own moves and the forms, in numbers
+node tools/check-map.js                 # the nine realm maps: their routes, gates, the bridge, the atlas, walking, opening levels, controls
+node tools/check-map.js --map           # print every realm's islands as text
+node tools/check-map.js --map 3         # realm 3's alone
+node tools/check-save.js                # saved progress, drops, friends, rescues and Continue
+node tools/check-heroes.js              # the eight friends' own moves, the buddy swap, the forms and the new fixtures, in numbers
 node tools/check-audio.js               # every sound effect and every tune
 ```
 
-These need Node.js and nothing else. The level check loads the game code from `src/` with the 3D and page layers stubbed out, then has a search bot play each level with the real rules until it reaches the flag or beats the boss. The bot plays as nobody in particular: it has the moves the eight friends share and none of their special ones, so a level it can finish, any of them can. Each level is played small and big (big, the bot must not get hurt), and the bot jumps 5% lower than a player can. It then goes after each of the three drops. It also reports common slips, such as a monster placed in mid-air, a pipe or door that leads nowhere, a key with no lock, a rope that swings through a wall, a roof low enough to hit when jumping for the flag, or a tree standing in front of the checkpoint flag. Run it after editing a level. `--world` reads only the named world's file, so a world can be checked while other files are unfinished; levels keep their labels.
+These need Node.js and nothing else. `ROMP_ONLY=w07` in front of any of them reads only world 7's file, with plain stand-ins for the rest, as the build does. The level check loads the game code from `src/` with the 3D and page layers stubbed out, then has a search bot play each level with the real rules until it reaches the flag or beats the boss. The bot plays as nobody in particular: it has the moves the eight friends share and none of their special ones, so a level it can finish, any of them can. Each level is played small and big (big, the bot must not get hurt), and the bot jumps 5% lower than a player can. It then goes after each of the three drops. It also reports common slips, such as a monster placed in mid-air, a pipe or door that leads nowhere, a key with no lock, a rope that swings through a wall, a roof low enough to hit when jumping for the flag, or a tree standing in front of the checkpoint flag. Run it after editing a level. `--world` reads only the named world's file, so a world can be checked while other files are unfinished; levels keep their labels.
 
 To look at a level without playing to it, there is a camera. It needs [Playwright](https://playwright.dev/) (`npm i playwright`), which nothing else here does:
 

@@ -22,7 +22,7 @@ const friendHas=h=>((G.friends>>h)&1)===1;
 const input={left:false,right:false,jump:false,run:false,down:false,jumpBuf:0,runEdge:false,downEdge:false};
 const player={x:3.5,y:2,vx:0,vy:0,w:0.7,h:0.9,form:0,prevForm:0,face:1,onGround:true,jumping:false,coyote:0,inv:0,star:0,dead:false,deadT:0,goal:null,
   walkPh:0,idleT:0,combo:0,riding:null,gHold:28.125,gFall:98.4,airMax:WALK_MAX,springHold:false,growT:0,fireCool:0,skid:false,squash:0,
-  swim:false,stroke:0,leap:0,wall:0,wallSide:0,wallT:0,wallLock:0,pound:0,poundT:0,airJumps:0,glide:false,warp:null,pod:null,launchT:0,dustT:0,flapT:0,
+  swim:false,stroke:0,leap:0,wall:0,wallSide:0,wallT:0,wallLock:0,pound:0,poundT:0,airJumps:0,airUsed:0,glide:false,warp:null,pod:null,launchT:0,dustT:0,flapT:0,
   dash:0,dashDir:1,dashCool:0,dashUsed:false,sticky:false,geyser:false,
   flut:0,flutUsed:false,roll:0,rollDir:1,rollCool:0,boostT:0,cartOn:null,plain:false,vine:null,vineCool:0,swapCool:0,swapT:0};
 /* is the hero playing this one? `plain` is for the level check, which plays with nobody's special move */
@@ -46,8 +46,10 @@ function gainLife(x,y){ G.lives++; popup(x,y+0.6,'1UP','#7dffb0'); sfx.oneup(); 
 function addCoin(){ G.coins++; if(G.coins>=100){ G.coins-=100; gainLife(player.x,player.y+player.h); } }
 function comboScore(x,y){ const p=player; if(p.combo>=COMBO.length) gainLife(x,y); else addScore(COMBO[p.combo],x,y); p.combo++; }
 /* what touching the ground, a wall, a spring or a monster's head gives back: the jumps and tricks that are once an airtime */
+/* airUsed counts the second jumps made since the hero last touched down, so that swapping heroes in mid-air, however
+   often, gives none back */
 const airCap=()=>(heroIs(HERO_POGO)?1:0)+(player.form===3?1:0);
-function airReset(){ const p=player; p.airJumps=airCap(); p.dashUsed=false; p.flutUsed=false; p.flut=0; }
+function airReset(){ const p=player; p.airJumps=airCap(); p.airUsed=0; p.dashUsed=false; p.flutUsed=false; p.flut=0; }
 /* the heroes who have cleared a level, one bit each */
 function doneBy(level,hero){ return ((G.done[level]|0)>>hero)&1; }
 /* the drops already banked, one bit each, per level */
@@ -59,7 +61,7 @@ function dropTotal(){ let n=0; for(let i=0;i<LEVELS.length;i++) n+=dropCount(i);
 function swapBuddy(){
   const p=player; if(G.buddy<0||G.buddy===G.hero||G.state!=='play'||p.plain||p.dead||p.goal||p.warp||p.pod||p.pound||p.dash>0||p.swapCool>0) return false;
   if(p.roll){ if(!canStand()) return false; endRoll(); }
-  const used=airCap()-p.airJumps, was=G.hero; G.hero=G.buddy; G.buddy=was; p.airJumps=Math.max(0,airCap()-used); p.flut=0; p.swapCool=0.35; p.swapT=0.3;
+  const was=G.hero; G.hero=G.buddy; G.buddy=was; p.airJumps=Math.max(0,airCap()-p.airUsed); p.flut=0; p.swapCool=0.35; p.swapT=0.3;
   setHero(G.hero); sfx.swap(); ring(p.x,p.y+p.h*0.5,HEROES[G.hero].col,1.8,0.3,true); sparkle(p.x,p.y+p.h*0.5,HEROES[G.hero].col,10,3.5); puff(p.x,p.y+p.h*0.5,'#ffffff',5,0.2,0.45);
   return true;
 }
@@ -197,7 +199,7 @@ function wallKick(){
 }
 /* a second jump in mid-air: Pogo's own, and anybody's in the fluff form */
 function airJump(){
-  const p=player; p.airJumps--; p.vy=14.2; p.gHold=28.125; p.gFall=98.4; p.jumping=true; p.springHold=false; p.flapT=0.4; input.jumpBuf=0; if(p.airMax<WALK_MAX+1) p.airMax=WALK_MAX+1;
+  const p=player; p.airJumps--; p.airUsed++; p.vy=14.2; p.gHold=28.125; p.gFall=98.4; p.jumping=true; p.springHold=false; p.flapT=0.4; input.jumpBuf=0; if(p.airMax<WALK_MAX+1) p.airMax=WALK_MAX+1;
   sfx.jump2(); for(let i=0;i<6;i++) spawnPart(p.x+(Math.random()-0.5)*0.7,p.y+0.1,(Math.random()-0.5)*0.5,'#ffffff',(Math.random()-0.5)*2.5,-1-Math.random()*2,(Math.random()-0.5),0.45,0.16,3);
 }
 function playerUp(p,dy){
@@ -409,7 +411,9 @@ function updatePlayer(dt){
     if(p.dash<=0){ p.dash=0; p.vx=p.dashDir*RUN_MAX; p.airMax=RUN_MAX; } }
   else if(p.swim){
     const fish=heroIs(HERO_SPLOSH), mx=fish?(run?8.6:7):(run?5.4:4.3);
-    if(dir){ p.vx+=dir*(fish?26:15)*dt; if(Math.abs(p.vx)>mx) p.vx=sgn(p.vx)*Math.max(mx,Math.abs(p.vx)-24*dt); p.face=dir; }
+    /* up to his top speed he speeds up; above it (as when he dives in on the run) he eases back down to it. Splosh's
+       stroke is stronger than the water's drag, so it must not be added on top of a speed already over the top. */
+    if(dir){ const v=p.vx*dir, a=(fish?26:15)*dt; p.vx=dir*(v>mx?Math.max(mx,v-Math.max(24*dt-a,9*dt)):Math.min(mx,v+a)); p.face=dir; }
     else { const s=Math.abs(p.vx)-7*dt; p.vx=s>0?sgn(p.vx)*s:0; }
     p.skid=false;
   }
