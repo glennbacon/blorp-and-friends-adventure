@@ -418,7 +418,7 @@ function w38l4(){
   B.fill(100,2,112,27,HARD);
   B.row(78,5,'====').row(84,8,'====').row(90,11,'=====').enemy('cloudFleecy',92,12);
   B.sign(93,'A rising wind up the face of the cloud!',12);
-  B.wind(96,6,97,22,0,110).coinCol(96,9,8).row(91,22,'=====');
+  B.wind(96,6,97,24,0,110).coinCol(96,9,8).row(91,22,'=====');
   B.row(84,25,'====').row(77,28,'===').drop(78,31).coins(84,26,4);
   B.row(90,28,'========').enemy('cloudThunder',93,32,{period:3.4}).coins(90,29,3);
   /* the top of the cloud, and across the void */

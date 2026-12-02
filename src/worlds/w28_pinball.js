@@ -478,8 +478,8 @@ function w28l5(){
   B.fill(76,2,82,5,HARD).clear(77,2,81,4).cracked(76,2,76,4).drop(80,2,'storm').coinBox(77,3,79,4);
   B.enemy('pinTarget',88).enemy('blob',92);
   B.checkpoint(96).row(99,5,'?M?');
-  /* a flipper at the edge of the drain kicks you over it */
-  B.sign(101,'Land on the flipper!').enemy('pinFlipper',103,2,{dir:1}).coins(110,9,5);
+  /* a flipper at the edge of the drain kicks you over it in one; two little posts out in the drain are the long way */
+  B.sign(101,'Land on the flipper!').enemy('pinFlipper',103,2,{dir:1}).coins(110,9,5).row(109,4,'HH').row(114,5,'HH');
   /* for Nutmeg: a Spikit pacing a shelf of coins */
   B.row(119,6,'HHH').coins(119,7,2).enemy('spikit',121,7);
   /* a field of bumpers over the drain, a Tilt-bob swinging over it; for Pip, coins far out */

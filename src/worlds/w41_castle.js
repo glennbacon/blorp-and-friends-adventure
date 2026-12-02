@@ -455,13 +455,13 @@ function w41l3(){
   /* a nook in the wall with a cracked floor, and the third drop under it */
   B.clear(34,27,37,29).cracked(35,26,37,26).clear(35,24,37,25).drop(36,24).coins(35,25,1).coins(37,25,1);
   /* the second climb: crumbling blocks, an ember chain, and the last ledge by the roof */
-  B.row(4,29,'====').row(10,32,'====').row(16,35,'KKKK').firebar(20,40,5,1.5).row(22,38,'====').row(28,41,'===').row(22,44,'====').row(29,46,'====');
+  B.row(4,29,'====').row(10,32,'====').row(16,35,'KKKK').drop(18,38).firebar(20,40,5,1.5).row(22,38,'====').row(28,41,'===').row(22,44,'====').row(29,46,'====');
   B.enemy('castleBat',10,40,{rx:3,ry:1.2});
   /* for Pip: coins across the top of the shaft */
   B.coins(6,49,22);
   /* the roof: for Pogo, a ledge out of reach; a hidden life */
-  B.row(46,56,'==').coins(46,57,2).row(38,53,'I').enemy('castleArmour',44,SY);
-  B.goal(42,SY);
+  B.row(58,56,'==').coins(58,57,2).row(36,53,'I').enemy('castleArmour',48,SY);
+  B.goal(39,SY);
   return B.L;
 }
 const w41l4=stubLevel('castle'), w41l5=stubLevel('castle');
