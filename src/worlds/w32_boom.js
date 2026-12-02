@@ -188,7 +188,7 @@ THEMES.boom={ music:'boom', air:'crowd',
   bounce:{kind:'drum',cols:['#ff8f3c','#ffe14d','#8a3a1a']}, bounceCol:'#ffe9c0', laser:'#ff4f7b',
   disc:['#eef0ff',null,'#4a3f8a'], discX:0.7, bloom:1, hi:0.12, rays:0.4, sat:1.1, con:1.04, vig:0.48,
   grade:{shadow:[0.94,0.9,1.12],high:[1.08,1.0,0.98]},
-  skins:{saw:w32mRecord,drone:w32mMic}, geyser:['#ff7ad0','#fff0fa'], stackCols:['#7a5cf0','#ff4fa8','#ffd23e'],
+  skins:{saw:w32mRecord,drone:w32mMic}, geyser:['#ff7ad0','#fff0fa'], bumper:['#ffd23e','#fff3a0','#ff4fa8'], rope:['#2c2466','#1c1233','#ff4fa8'], door:['#3a2f80','#ff4fa8','#ffe14d'], stackCols:['#7a5cf0','#ff4fa8','#ffd23e'],
   eq:0.45, /* how bright the equaliser and the windows are: it grows level by level */
   looks:[null,
     /* early night */
@@ -370,10 +370,185 @@ function w32l1(){
   B.warp(255,2,'out');
   return B.L;
 }
-function w32l2(){ return stubLevel('boom')(); }
-function w32l3(){ return stubLevel('boom')(); }
-function w32l4(){ return stubLevel('boom')(); }
-function w32l5(){ return stubLevel('boom')(); }
+/* 32-2: The Drum Line, as night falls. The band has left its drums all down the street, and they are the floor now:
+   a long line of them over the bass, a drum with a red lid over it that stops a high bounce until the lid goes, a
+   microphone cable to swing on between two drums, and a blue ledge in mid-air that only a drum reaches, there for a
+   bar and gone. Backstage, through the stage door, a drum kit.
+   Drops: over the first drum line; on top of the blue ledge; on the high shelf backstage. */
+function w32l2(){
+  const B=LevelBuilder(266,'boom');
+  B.room(0,236).room(241,265,0,15,true).beat(2);
+  B.ground(0,34).ground(65,115).ground(144,159).ground(177,236);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('boomnote',17,2,{hop:2}).enemy('boomtick',25);
+  /* the drum line: five pairs of drums and nothing else over thirty tiles of bass */
+  B.sign(29,'A whole drum line over the bass. Keep bouncing!');
+  for(const x of [37,43,49,55,61]) B.fill(x,0,x+1,0,HARD).row(x,1,'JJ');
+  B.arc(39,4,4).arc(45,4,4).arc(51,4,4).arc(57,4,4).drop(47,7);
+  /* for Pogo: a slab of keyboard over the far end */
+  B.row(68,8,'==').coins(68,9,2);
+  B.row(71,5,'B?B').enemy('rammy',79).enemy('boomtick',86);
+  /* a drum under a red lid, and a wall only a high bounce clears */
+  B.sign(89,'A red lid stops a high bounce. Bounce while it is gone.');
+  B.row(92,1,'JJ').row(92,7,'RR').fill(96,2,97,7,HARD).coins(96,8,2);
+  B.checkpoint(104).row(108,5,'?M?').enemy('boomnote',112,2,{hop:2});
+  /* two drums with a microphone cable to swing on between them */
+  B.fill(118,0,119,0,HARD).row(118,1,'JJ').vine(126,13,6).coins(123,9,1).coins(129,9,1);
+  B.fill(133,0,134,0,HARD).row(133,1,'JJ').fill(139,0,140,0,HARD).row(139,1,'JJ');
+  B.sign(113,'Bounce up to the cable, swing, and let go toward the next drum.');
+  B.enemy('stack',150).enemy('boomtick',155);
+  /* a drum, and a blue ledge in mid-air that only a high bounce reaches; it is there for one bar in two */
+  B.sign(157,'Land on the blue as it comes, and be off it before it goes.');
+  B.fill(161,0,162,0,HARD).row(161,1,'JJ').row(166,6,'UUUU').drop(167,10).coins(166,8,4);
+  B.row(181,5,'B?B').row(182,9,'I').enemy('boomtick',188).enemy('saw',192,2.5,{rx:6,sp:1.2}).conveyor(191,199,1,1);
+  /* for Rocko: coins on a bed of spikes; for Nutmeg: a Spikit pacing a shelf of coins */
+  B.spikes(203,207).coins(203,3,5);
+  B.row(211,6,'======').coins(211,7,6).enemy('spikit',214,7);
+  B.door(198,2,'bk');
+  B.goal(218);
+  /* backstage: a drum kit, and the drop on the shelf over the bass drum */
+  w32Hut(B,241,265,15);
+  B.door(244,2,'bk').coinBox(247,3,249,4).row(252,1,'J').row(255,1,'J').row(258,1,'JJ');
+  B.row(256,9,'=====').drop(258,10).coins(256,10,2).coins(260,10,1);
+  return B.L;
+}
+/* 32-3: The Thump Stacks, at night. Speaker stacks as tall as houses with the bass between them, and the speakers
+   in the floor are the only way up: wait on a post for yours to thump, ride it to the roofs, and cross a bridge of
+   colours strung between the stacks in mid-air. Speakers blow along the street; microphones hover and shoot.
+   Drops: in the first thump's column; on a shelf at the very top, over the high roof; in the speaker shop. */
+function w32l3(){
+  const B=LevelBuilder(266,'boom',20);
+  B.room(0,236).room(241,265,0,19,true).beat(2);
+  B.ground(0,32).fill(34,0,44,9,GROUND).fill(51,0,53,5,HARD).fill(58,0,70,11,GROUND).ground(71,113).fill(117,0,119,2,HARD).fill(137,0,150,9,GROUND).ground(151,236);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('boomtick',17);
+  B.sign(22,'Speakers in the floor thump on every other bar. Wait for yours, and ride it up.');
+  w32Thump(B,30,2,8,'blue'); B.coinCol(30,5,4);
+  /* the first stack, an amp on its roof, then a post in the bass with a speaker of its own */
+  B.enemy('boomamp',40,14).coins(36,11,3);
+  w32Thump(B,52,6,8,'red'); B.drop(52,12);
+  B.enemy('boomnote',64,12,{hop:2}).coins(60,13,3);
+  /* for Pogo: a slab of keyboard over the second stack */
+  B.row(67,18,'==').coins(67,19,2);
+  B.row(75,5,'B?B').enemy('boomtick',80);
+  B.sign(83,'Speakers blow too. Keep running into the wind.');
+  w32Blow(B,94,2,-1,8); B.coins(87,3,5).enemy('drone',99,6,{ry:2});
+  B.checkpoint(104).row(108,5,'?M?');
+  /* a bridge of colours in mid-air, between a speaker on a post and the next stack */
+  B.sign(112,'Up with the blue, then across on the beat.');
+  w32Thump(B,118,3,7,'blue'); B.row(122,9,'UUU').row(127,9,'RRR').row(132,9,'UUU');
+  B.coins(122,11,3).coins(127,11,3).coins(132,11,3);
+  /* on the high roof, a speaker that throws you to the very top */
+  w32Thump(B,145,10,7,'red'); B.row(146,17,'===').drop(148,18).coins(146,18,2).enemy('boomtick',141,10);
+  B.enemy('drone',160,6,{ry:2}).enemy('boomtick',166).enemy('boomamp',172,7).enemy('boomamp',177,8);
+  /* a wall only a thump gets you over */
+  w32Thump(B,183,2,9,'blue'); B.fill(186,2,187,10,HARD).coins(186,11,2);
+  /* for Blorp: a lone pillar; for Tumble: a cracked cabinet */
+  B.fill(194,2,194,13,HARD).coins(194,14,1);
+  B.fill(198,2,201,4,HARD).clear(199,2,201,3).cracked(198,2,198,3).coinBox(199,2,200,3).row(197,8,'I');
+  B.warp(205,2,'in').warp(212,3,'out',true);
+  B.goal(218);
+  /* the speaker shop: two speakers in the floor, one up to a shelf, the shelf up to the drop */
+  w32Hut(B,241,265,19);
+  B.warp(243,2,'in',true).coinBox(247,3,249,4);
+  w32Thump(B,252,2,6,'blue'); B.row(253,7,'====').coins(253,8,2);
+  w32Thump(B,256,8,6,'red'); B.row(257,13,'===').drop(258,14);
+  B.warp(261,2,'out');
+  return B.L;
+}
+/* 32-4: The Tempo Run, in the small hours. A street that speeds up: the beat is a change every two seconds at the
+   start, quicker past the first bridge and quicker still near the end, and the metronomes, the notes and the stage
+   lights all speed up with it. Bridges of colour with no posts at every tempo, a rise and fall of colours over the
+   bass, tape that runs against you, and a beam along the floor to be run past.
+   Drops: over the rise and fall; at the top of the stairs on the beat; in the rehearsal room. */
+function w32l4(){
+  const B=LevelBuilder(270,'boom');
+  B.room(0,238).room(243,269,0,15,true);
+  w32Tempo(B,[[0,2],[96,1.7],[170,1.4]]);
+  B.ground(0,34).ground(47,80).ground(96,124).ground(141,174).ground(190,238);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('boomtick',16);
+  B.sign(20,'This street speeds up as you go. Listen to the ticks!');
+  /* for Blorp: a lone pillar */
+  B.fill(27,2,27,12,HARD).coins(27,13,1);
+  B.row(35,2,'RRRUUURRRUUU').coins(35,4,3).coins(38,4,3).coins(41,4,3).coins(44,4,3);
+  B.row(51,5,'B?B').enemy('boomnote',56,2,{hop:2});
+  /* two stage lights to step between */
+  w32Lz(B,61,8,'d',6,'red'); w32Lz(B,65,8,'d',6,'blue'); B.coins(62,3,2).coins(66,3,2);
+  B.conveyor(70,78,1,-1).enemy('saw',71,2.5,{rx:6,sp:1.4}).coins(72,5,4);
+  /* a rise and fall of colours over the bass */
+  B.row(81,2,'UUU').row(84,3,'RRR').row(87,4,'UUU').row(90,3,'RRR').row(93,2,'UUU').drop(88,8);
+  B.checkpoint(100).row(104,5,'?M?').enemy('boomtick',110).enemy('boomnote',116,2,{hop:2});
+  B.sign(120,'Quicker now.');
+  B.row(125,2,'RRRRUUUURRRRUUUU').coins(125,4,4).coins(133,4,4);
+  /* the beam along the floor */
+  B.sign(142,'When the beam on the floor goes out, run.');
+  B.laser(145,2,'r',6,2,0,{sw:'red',col:'#ff4f7b'}).fill(152,2,152,2,HARD).coins(147,3,4);
+  /* stairs on the beat to a slab with a drop */
+  B.row(155,4,'RR').row(158,6,'UU').row(161,8,'RR').row(164,10,'===').drop(165,11).coins(155,6,2).coins(158,8,2);
+  B.enemy('boomtick',168);
+  B.sign(171,'Quicker still!');
+  B.row(175,2,'RRRUUURRRUUURRR').coins(175,4,3).coins(181,4,3).coins(187,4,3);
+  B.row(194,5,'B?B').row(195,9,'I').enemy('boomtick',199).enemy('boomnote',204,2,{hop:2});
+  B.warp(207,2,'in').warp(212,3,'out',true);
+  /* for Nutmeg: a Spikit on a shelf of coins */
+  B.row(215,6,'=====').coins(215,7,5).enemy('spikit',217,7);
+  B.goal(220);
+  /* the rehearsal room: stairs on the beat to the drop */
+  w32Hut(B,243,269,15);
+  B.warp(245,2,'in',true).coinBox(248,3,249,4);
+  B.row(251,4,'RRR').row(254,6,'UUU').row(257,8,'RRR').row(260,10,'===').drop(261,11).coins(251,6,3).coins(254,8,3);
+  B.warp(265,2,'out');
+  return B.L;
+}
+/* 32-5: The Rooftop Gig, the encore, with every light in the street on. Across the roofs to the stage: stage lights
+   that shine down in time with the blocks, a speaker that thumps the hero onto a high roof, a bridge of colours in
+   mid-air, a microphone cable to swing on over the bass, a row of four lights, the beam along the floor, drums and
+   both colours over the widest pit, and a last thump up onto the stage itself.
+   Drops: over the drums and colours; on the lighting rig over the stage; in the encore room. */
+function w32l5(){
+  const B=LevelBuilder(282,'boom',18);
+  B.room(0,242).room(247,281,0,17,true).beat(2);
+  B.ground(0,30).ground(42,68).fill(69,0,70,9,HARD).fill(83,0,90,9,GROUND).ground(105,147).ground(170,242);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('boomtick',17);
+  B.sign(14,'The rooftop gig! The stage lights keep the beat: red light while red is solid.');
+  w32Lz(B,22,10,'d',8,'red'); w32Lz(B,26,10,'d',8,'blue'); B.coins(23,3,2).coins(27,3,2);
+  B.row(31,2,'RRR').fill(34,0,34,2,HARD).row(35,2,'UUU').fill(38,0,38,2,HARD).row(39,2,'RRR');
+  B.coins(31,4,3).coins(35,4,3).coins(39,4,3);
+  B.row(46,5,'B?B').enemy('boomnote',51,2,{hop:2}).enemy('drone',57,6,{ry:2});
+  /* a thump up onto the high roof, and a bridge of colours in mid-air off the end of it */
+  w32Thump(B,65,2,8,'red'); B.coinCol(65,5,4);
+  B.row(71,9,'UUUURRRRUUUU').coins(71,11,4).coins(75,11,4).coins(79,11,4);
+  /* for Pogo: a slab of keyboard over the roof */
+  B.row(85,16,'==').coins(85,17,2);
+  /* a microphone cable over the bass, and the street below */
+  B.sign(87,'Swing on the cable, and let go over the street.',10);
+  B.vine(97,15,6).coins(95,8,5);
+  B.checkpoint(108).row(112,5,'?M?').enemy('boomtick',117);
+  /* four lights in a row */
+  B.sign(120,'Four lights. Step through with the beat.');
+  w32Lz(B,123,9,'d',7,'red'); w32Lz(B,127,9,'d',7,'blue'); w32Lz(B,131,9,'d',7,'red'); w32Lz(B,135,9,'d',7,'blue');
+  B.coins(124,3,2).coins(128,3,2).coins(132,3,2);
+  /* the beam along the floor */
+  B.laser(138,2,'r',6,2,0,{sw:'blue',col:'#4d96ff'}).fill(145,2,145,2,HARD).coins(140,3,4);
+  /* drums and colours over the widest pit */
+  B.fill(150,0,151,0,HARD).row(150,1,'JJ').row(155,4,'RRRUUU').fill(161,0,161,4,HARD).fill(165,0,166,0,HARD).row(165,1,'JJ');
+  B.coins(155,6,3).coins(158,6,3).drop(158,9);
+  /* the stage: a thump up on to it, and another up to the lighting rig */
+  B.enemy('boomnote',172,2,{hop:2});
+  w32Thump(B,177,2,9,'blue'); B.fill(180,2,194,10,GROUND).coinCol(177,5,4);
+  w32Thump(B,186,11,5,'red'); B.row(188,15,'===').drop(189,16).coins(188,16,1).coins(190,16,1);
+  B.enemy('boomtick',191,11);
+  /* for Blorp: a lone pillar; for Rocko: coins on spikes */
+  B.fill(199,2,199,13,HARD).coins(199,14,1);
+  B.spikes(202,204).coins(202,3,3).row(203,9,'L');
+  B.warp(208,2,'in').enemy('fizzle',212).warp(216,3,'out',true);
+  B.goal(224);
+  /* the encore room: a drum, a light and a thump, and the drop on the high ledge */
+  w32Hut(B,247,281,17);
+  B.warp(249,2,'in',true).coinBox(252,3,254,4).row(257,1,'JJ');
+  w32Lz(B,262,10,'d',8,'red');
+  w32Thump(B,267,2,8,'blue'); B.row(268,10,'====').drop(270,11).coins(268,11,2);
+  B.warp(277,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the giant boombox: its two cones are its eyes, its tape door its mouth */

@@ -380,11 +380,11 @@ function w30l2(){
   /* the gallery: tin ducks on their rails, and a drop above the middle one */
   B.sign(88,'Tin ducks! Stomp one to bounce off it to the next.');
   B.stairs(92,4).fill(96,2,98,5,HARD);
-  B.enemy('parkDuck',101,7,{rx:2,sp:1}).enemy('parkDuck',106,8,{rx:2,sp:1,phase:1.5}).enemy('parkDuck',111,8,{rx:2,sp:1,phase:3}).drop(108,12);
+  B.enemy('parkDuck',101,7,{rx:1.5,sp:0.8}).enemy('parkDuck',105,8,{rx:1.5,sp:0.8,phase:1.5}).enemy('parkDuck',109,8,{rx:1.5,sp:0.8,phase:3}).enemy('parkDuck',113,8,{rx:1.5,sp:0.8,phase:4.5}).drop(107,12);
   /* for Pip: coins far out under the ducks' line */
   B.coins(100,4,14);
-  B.ground(117,129,10).row(121,14,'?B?');
-  B.ground(130,131,8).ground(132,133,6).ground(134,135,4).ground(136,166);
+  B.ground(117,129,9).row(121,13,'?B?');
+  B.ground(130,131,7).ground(132,133,6).ground(134,135,4).ground(136,166);
   B.checkpoint(140);
   B.row(144,5,'?M?').enemy('parkToy',150);
   /* the shy's own cannon lobs coconuts; for Rocko, coins on a bed of spikes beside it */
@@ -454,7 +454,42 @@ function w30l3(){
   B.coinBox(232,3,235,4).row(238,2,'J').row(239,10,'====').drop(241,11).row(234,12,'?L?');
   return B.L;
 }
-function w30l4(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 30-4: The Roller Coaster. Fireworks over the bay, and the fair's two great rides. The coaster: a car from the
+   station over the water, up a hill and down a dip, gulls swooping and a cannon on the far deck lobbing rockets at
+   whoever rides. The helter-skelter: up its steps, down its slide on boost pads, and a leap off the bottom across the
+   water. Then the coaster's long second track, faster, with two hills. */
+function w30l4(){
+  const B=LevelBuilder(236,'park');
+  B.ground(0,29);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('parkToy',16);
+  /* for Rocko: coins over a bed of spikes beside the station steps */
+  B.spikes(17,20).coins(17,3,4);
+  /* the station, and the first car */
+  B.stairs(22,4).fill(26,2,29,5,HARD);
+  B.sign(27,'All aboard the coaster! Hop over anything in its way.',6);
+  B.cart(30,6,3,[[8,0],[5,5],[6,0],[5,-5],[4,-2],[6,0],[4,4]],5.5).drop(46,13);
+  B.enemy('swoop',58,13,{span:10});
+  B.ground(72,84,8).row(76,12,'?B?').cannon(84,8,3.6);
+  /* the helter-skelter: up its steps, and down the slide */
+  B.ground(85,86,10).ground(87,88,12).ground(89,91,13);
+  B.sign(88,'Down the helter-skelter, and jump at the bottom!',12);
+  for(let i=0;i<7;i++) B.ground(92+i*2,93+i*2,12-i).boost(92+i*2,93+i*2,1,11-i);
+  /* the leap: a drop high in it, coins far out for Pip, and a ladder out of the water back to the last pad */
+  B.drop(111,10).coins(117,9,6).row(106,4,'=');
+  B.ground(116,123,6).ground(124,125,4).ground(126,160);
+  B.checkpoint(130).row(135,5,'?M?').enemy('parkToy',141);
+  /* for Blorp: a lone signal post with coins on top */
+  B.fill(144,2,144,9,HARD).coinCol(144,10,3);
+  /* the second track: longer, quicker, two hills */
+  B.stairs(146,4).fill(150,2,152,5,HARD);
+  B.cart(153,6,3,[[6,0],[5,5],[3,0],[5,-5],[3,-2],[6,0],[6,6],[4,0],[6,-4]],6.5);
+  B.enemy('swoop',170,14,{span:9}).enemy('swoop',190,15,{span:9});
+  /* high over the second hill, a shelf with the third drop; for Pogo, coins higher still */
+  B.row(186,13,'===').drop(187,14).coins(181,15,3);
+  B.ground(201,235,6).cannon(209,6,3.4).row(212,10,'?L?');
+  B.goal(216,6);
+  return B.L;
+}
 function w30l5(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */

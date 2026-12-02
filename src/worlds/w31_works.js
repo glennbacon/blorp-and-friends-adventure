@@ -337,10 +337,165 @@ function w31l1(){
   B.warp(212,2,'s',true).warp(231,2,'t').conveyor(215,226,4,1).conveyor(217,224,7,-1).coins(215,5,12).coins(217,8,8).row(219,10,'====').drop(221,11).row(228,6,'?L?').conveyor(219,224,1,-1);
   return B.L;
 }
-function w31l2(){ const L=stubLevel('works')(); L.look=null; return L; }
-function w31l3(){ return stubLevel('works')(); }
-function w31l4(){ return stubLevel('works')(); }
-function w31l5(){ return stubLevel('works')(); }
+/* 31-2: Rooftop Cannonade. Out across the factory roofs at sunset, where a fall is a fall: cannons on the ridges and
+   in the chimney stacks, pendulums hung from crane arms to ride across the gaps, a crane's cable to swing on, Cuckoos
+   in the chimneys, and a clockwork drone. A roof hatch drops into the attic, where the third drop is kept. */
+function w31l2(){
+  const B=LevelBuilder(256,'works');
+  B.room(0,225).room(230,255,0,15,true);
+  B.ground(0,28).ground(39,70).ground(81,112).ground(117,148).ground(166,194).ground(200,225);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('worksWindy',17);
+  B.cannon(24,2,3.4).cannon(24,3,3.4,1.7).coins(24,4,1);
+  /* the first pendulum, hung from a crane arm */
+  B.sign(26,'Ride the pendulum across.');
+  B.plat(32,3,3,'s',5,1.5).coins(32,9,3);
+  /* a chimney stack with a Cuckoo in it, and a cannon on its top */
+  B.fill(47,2,48,5,HARD).enemy('worksCuckoo',47,2.2,{dir:-1}).coins(47,6,2);
+  B.row(53,5,'B?B').enemy('worksWindy',58).cannon(66,2,3.2).fill(66,3,66,3,HARD);
+  /* the crane's cable over the next gap; the first drop hangs where the swing carries you */
+  B.sign(68,'Jump to the ring, then jump to let go.');
+  B.vine(75,12,8).drop(75,4).coins(78,6,3);
+  /* a ridge of cannons, and a drone over it */
+  B.row(85,5,'?B?').cannon(91,2,3).cannon(91,3,3,1.5).enemy('drone',98,6,{ry:2}).enemy('worksWindy',103);
+  /* for Rocko: a life on a bed of spikes behind the ridge */
+  B.spikes(105,109,2).coins(105,3,4).row(107,6,'I');
+  B.arc(112,4,6);
+  B.checkpoint(122);
+  B.row(126,5,'?M?').enemy('worksGnasher',134);
+  /* two chimneys, a cannon between them */
+  B.fill(138,2,139,6,HARD).enemy('worksCuckoo',138,2.2,{dir:-1}).cannon(143,2,3.1).fill(145,2,146,4,HARD).coins(138,7,2).drop(142,7);
+  /* two pendulums over a long gap, swinging by turns; for Zig, coins across the narrow end */
+  B.plat(151,3,3,'s',5,1.4,0).plat(159,3,3,'s',5,1.4,Math.PI).coins(155,12,4);
+  /* the second drop on a girder that only the far pendulum, at the top of its swing, comes near */
+  B.row(166,8,'===').drop(167,9);
+  B.enemy('drone',172,7,{ry:2}).row(171,5,'B?B').enemy('worksWindy',178);
+  /* the hatch in a roof to the attic */
+  B.fill(183,2,186,4,HARD).door(184,5,'h').coins(183,5,1).coins(186,5,1);
+  B.cannon(192,2,2.8).fill(192,3,192,3,HARD);
+  /* for Pogo: coins seven up over the last gap */
+  B.coins(196,10,3).door(202,2,'x',true);
+  B.goal(206);
+  /* the attic: rafters, crates of toys and a spring up to the third drop */
+  B.fill(226,2,229,15,GROUND).ground(226,255).fill(230,2,230,15,HARD).fill(255,2,255,15,HARD).fill(230,13,255,15,HARD);
+  B.door(233,2,'h').coinBox(236,2,238,3).spring(241).row(240,10,'===').drop(241,11).row(246,5,'?L?').row(249,8,'===').coins(249,9,3);
+  B.door(252,2,'x');
+  return B.L;
+}
+/* 31-3: The Stamping Line. Down the teal packing floor, where everything keeps time: presses that stamp in rows,
+   pistons that rise out of the brass and sink again, red and blue blocks that tick over on the beat of the tune (eight
+   beats to a turn), and cogs that carry ledges round on their rims. A cracked floor drops into the parts store. */
+function w31l3(){
+  const B=LevelBuilder(248,'works');
+  B.room(0,247).beat(60/138*8);
+  B.ground(0,45).ground(58,63).ground(80,139).ground(160,247).fill(0,14,247,15,GROUND);
+  B.coins(6,3,3).row(9,5,'?M?').enemy('worksWindy',19);
+  /* three presses to time, over plain floor */
+  B.enemy('clonk',28,8).enemy('clonk',32,8).enemy('clonk',36,8).coins(26,3,13).enemy('blob',42);
+  /* pistons out of the brass, by turns; the first drop over the second */
+  B.sign(44,'Pistons rise and fall. Ride them over.');
+  B.plat(48,2,2,'y',5,1.3,0).plat(53,2,2,'y',5,1.3,Math.PI).drop(53,10);
+  /* the beat: red and blue girders over the brass, changing places as the tune ticks */
+  B.sign(61,'Red and blue tick over in time. Count the ticks!');
+  B.row(65,3,'RRRRRR').row(69,6,'UUUUUU').row(75,3,'RRRRR').coins(70,7,4);
+  /* for Tumble: a low tunnel with coins; for Blorp, a pillar */
+  B.fill(86,3,92,5,HARD).coins(86,2,7).enemy('worksGnasher',97);
+  B.row(100,5,'B?B?B').enemy('worksWindy',106).fill(110,2,110,11,HARD).coins(110,12,2);
+  /* a Cuckoo, a red gate that only lets you by on the blue beat, and the checkpoint behind it */
+  B.fill(114,2,115,4,HARD).enemy('worksCuckoo',114,2.2,{dir:-1}).coins(114,5,2);
+  B.row(121,2,'R').row(121,3,'R').row(121,4,'R').fill(121,5,121,13,HARD);
+  B.checkpoint(126);
+  B.row(129,5,'?M?').enemy('worksGnasher',135);
+  /* two cogs, turning, with ledges on their rims; the second drop where the top of the far one comes round */
+  B.sign(137,'The cogs carry ledges round.');
+  B.plat(144,5,2,'c',3,1.0,0).plat(153,5,2,'c',3,1.0,Math.PI).drop(154,10);
+  /* for Zig: coins across the gap at running height */
+  B.coins(141,4,1).coins(158,4,1);
+  /* a stamping row over a belt that runs against you */
+  B.sign(163,'This belt runs the wrong way.');
+  B.conveyor(166,188,1,-1).enemy('clonk',170,8).enemy('clonk',174,8).enemy('clonk',178,8).enemy('clonk',182,8).coins(168,3,18);
+  B.row(189,5,'?B?');
+  /* for Nutmeg: a Gnasher pacing a girder of coins */
+  B.row(194,6,'HHHHHHHH').row(194,7,'H').row(201,7,'H').coins(195,7,6).enemy('worksGnasher',198,7);
+  /* the parts store, under a cracked floor: the third drop, and a door out */
+  B.fill(204,2,219,5,HARD).clear(206,2,217,4).cracked(210,5,211,5).coins(210,6,2);
+  B.sign(202,'Cracked! Pound it with {down} in the air.');
+  B.coins(207,2,3).drop(213,2).door(216,2,'p').door(222,2,'p',true);
+  B.enemy('worksWindy',226);
+  B.goal(229);
+  return B.L;
+}
+/* 31-4: The Great Clock. Up the inside of the great clock at night, behind its face: buttons that are timers, each
+   setting a stair of blue girders ticking for a few seconds; a cog that carries a ledge up its rim; a pendulum across
+   the shaft; the chain of a weight to swing from; a piston; and the flag on the gallery at the top, under the stars.
+   A door on the gallery leads down to the clockmaker's cupboard. */
+function w31l4(){
+  const B=LevelBuilder(64,'works',60);
+  B.room(0,47,0,59).room(50,63,0,15,true).set('wallTop',53).set('clockFace',[24,28,8]).start(4);
+  B.ground(0,47).fill(0,2,1,59,HARD).fill(46,2,47,59,HARD);
+  B.coins(4,3,3).row(7,5,'?M?').enemy('worksWindy',16);
+  /* the first timer, and a stair of blue girders up to the first floor */
+  B.sign(9,'A timer! Step on it, then hurry up the blue steps.');
+  B.button(11,2,7).row(14,4,'UU').row(17,6,'UU').row(20,8,'UU').fill(22,10,31,10,HARD).coins(23,11,3).enemy('worksWindy',29,11);
+  /* for Pogo: coins seven up over the first floor */
+  B.coins(23,18,2);
+  /* a cog with a ledge on its rim, up to the second floor; the first drop there, with a Cuckoo in the wall */
+  B.plat(35,14,2,'c',3,0.9).fill(40,16,45,16,HARD).drop(43,17).enemy('worksCuckoo',46,17.2,{dir:-1});
+  /* the pendulum back across the shaft to the third floor, and the checkpoint */
+  B.plat(30,18,3,'s',5,1.3).fill(2,22,22,22,HARD);
+  B.checkpoint(6,23).row(12,27,'?M?').enemy('worksGnasher',19,23);
+  /* the second timer: a longer stair over to the fourth floor */
+  B.button(3,23,9).row(24,24,'UU').row(27,26,'UU').row(30,28,'UU').fill(33,30,45,30,HARD).coins(36,31,4).enemy('clonk',41,36);
+  /* the chain of the weight to swing from, across to the fifth floor; the second drop on a girder past it */
+  B.vine(27,40,6).row(34,39,'====').drop(35,40).fill(6,34,18,34,HARD).row(10,39,'?L?');
+  /* a piston up to the sixth floor, and the last timer up to the gallery */
+  B.plat(19,35,2,'y',6,1.1).fill(8,43,15,43,HARD).button(11,44,6).row(17,45,'UU').row(21,47,'UU').enemy('worksWindy',13,44);
+  B.fill(25,49,45,49,HARD).goal(26,50);
+  /* the door down to the clockmaker's cupboard, and back */
+  B.door(9,44,'c').door(14,44,'d',true);
+  B.fill(48,0,49,59,GROUND).ground(50,63).fill(50,2,50,15,HARD).fill(63,2,63,15,HARD).fill(50,14,63,15,HARD);
+  B.door(52,2,'c',true).coinBox(54,2,56,3).spring(58).row(57,10,'===').drop(58,11).row(54,7,'=').coins(54,8,1).door(61,2,'d');
+  return B.L;
+}
+
+/* 31-5: The Boiler Works. The finale, down in the red heat of the boiler rooms, where every machine in the factory is
+   running at once and a little closer together than is comfortable: flame jets on a belt, barrels rolled down from a
+   hatch, pistons under cannon fire, cog-saws, presses and jets by turns, a steam spout to a perch, and two cogs over
+   the widest stretch of brass. A pipe at the end goes down into the boiler itself. */
+function w31l5(){
+  const B=LevelBuilder(280,'works');
+  B.room(0,255).room(258,279,0,15,true);
+  B.ground(0,24).ground(30,62).ground(75,110).ground(123,170).ground(187,255).fill(0,14,255,15,GROUND);
+  B.coins(6,3,3).row(9,5,'?M?').enemy('worksWindy',18).arc(24,4,7);
+  /* flame jets on a belt that carries you into them */
+  B.jet(34,2,3,3).conveyor(36,48,1,1).jet(41,2,3,3,1).jet(46,2,3,3,2).coins(37,5,10);
+  /* a hatch on a wall that rolls barrels down at you; for Tumble, a cracked locker in its foot */
+  B.fill(52,2,55,4,HARD).chute(55,5,3.6,-1).coins(52,5,3).cracked(52,2,52,3).clear(53,2,54,3).coins(53,2,2);
+  /* pistons out of the brass, and a cannon on the far side; the first drop over the second piston */
+  B.plat(65,2,2,'y',5,1.4,0).plat(70,2,2,'y',5,1.4,Math.PI).drop(70,10).fill(80,2,80,2,HARD).cannon(80,3,3.4);
+  B.enemy('worksGnasher',86).fill(91,2,92,4,HARD).enemy('worksCuckoo',91,2.2,{dir:-1}).coins(91,5,2);
+  /* a cog-saw rising and falling, to slip under */
+  B.row(95,5,'B?B').enemy('saw',100,2.6,{ry:6,sp:1.2}).enemy('clonk',104,8);
+  /* for Blorp: a lone pillar */
+  B.fill(108,2,108,10,HARD).coins(108,11,2);
+  /* belts for a bridge, a drone over them; for Pip, coins far out */
+  B.conveyor(113,116,3,-1).conveyor(119,121,5,1).enemy('drone',117,9,{ry:2}).coins(112,11,10);
+  B.checkpoint(128);
+  B.row(132,5,'?M?').row(136,8,'==').coins(136,9,2);
+  /* presses and jets by turns */
+  B.enemy('clonk',141,8).jet(144,2,2,2.6).enemy('clonk',147,8).jet(150,2,2,2.6,1.3).enemy('clonk',153,8);
+  /* a steam spout up a wall; the second drop on a girder back the way you came */
+  B.geyser(157,2,9,4.2).fill(159,2,162,9,HARD).row(151,10,'===').drop(152,11).coins(159,10,4).enemy('worksWindy',166);
+  /* two cogs over the brass, turning by turns */
+  B.plat(174,5,2,'c',3,1.0,0).plat(182,5,2,'c',3,1.0,Math.PI).coins(175,11,2).coins(183,11,2);
+  /* the last press line over a belt that hurries you, then a cannon and a Cuckoo, and the pipe into the boiler */
+  B.row(190,5,'?L?').conveyor(194,212,1,1).enemy('clonk',198,8).enemy('clonk',202,8).enemy('clonk',206,8).enemy('clonk',210,8).coins(195,3,16);
+  B.warp(216,2,'b').fill(221,2,222,4,HARD).enemy('worksCuckoo',221,2.2,{dir:-1}).cannon(226,2,3).fill(226,3,226,3,HARD).warp(229,2,'e',true).enemy('worksGnasher',233);
+  B.goal(236);
+  /* inside the boiler: steam to ride up to the third drop, and a heap of coins */
+  B.fill(256,2,257,15,GROUND).ground(256,279).fill(258,2,258,15,HARD).fill(279,2,279,15,HARD).fill(258,13,279,15,HARD);
+  B.warp(260,2,'b',true).geyser(266,2,7,3.6).row(268,9,'====').drop(270,10).coinBox(271,2,274,3).warp(276,2,'e');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the clock tower for the landmark: a brick shaft, a gallery, the face on all four sides; its hands are separate so
