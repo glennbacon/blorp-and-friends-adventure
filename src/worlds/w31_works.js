@@ -430,8 +430,8 @@ function w31l3(){
    the shaft; the chain of a weight to swing from; a piston; and the flag on the gallery at the top, under the stars.
    A door on the gallery leads down to the clockmaker's cupboard. */
 function w31l4(){
-  const B=LevelBuilder(64,'works',60);
-  B.room(0,47,0,59).room(50,63,0,15,true).set('wallTop',53).set('clockFace',[24,28,8]).start(4);
+  const B=LevelBuilder(80,'works',60);
+  B.room(0,47,0,59).room(52,79,0,15,true).set('wallTop',53).set('clockFace',[24,28,8]).start(4);
   B.ground(0,47).fill(0,2,1,59,HARD).fill(46,2,47,59,HARD);
   B.coins(4,3,3).row(7,5,'?M?').enemy('worksWindy',16);
   /* the first timer, and a stair of blue girders up to the first floor */
@@ -447,14 +447,14 @@ function w31l4(){
   /* the second timer: a longer stair over to the fourth floor */
   B.button(3,23,9).row(24,24,'UU').row(27,26,'UU').row(30,28,'UU').fill(33,30,45,30,HARD).coins(36,31,4).enemy('clonk',41,36);
   /* the chain of the weight to swing from, across to the fifth floor; the second drop on a girder past it */
-  B.vine(27,40,6).row(34,39,'====').drop(35,40).fill(6,34,18,34,HARD).row(10,39,'?L?');
+  B.vine(27,40,6).row(34,39,'====').drop(35,40).fill(6,34,18,34,HARD).row(10,39,'?B?');
   /* a piston up to the sixth floor, and the last timer up to the gallery */
   B.plat(19,35,2,'y',6,1.1).fill(8,43,15,43,HARD).button(11,44,6).row(17,45,'UU').row(21,47,'UU').enemy('worksWindy',13,44);
   B.fill(25,49,45,49,HARD).goal(26,50);
   /* the door down to the clockmaker's cupboard, and back */
   B.door(9,44,'c').door(14,44,'d',true);
-  B.fill(48,0,49,59,GROUND).ground(50,63).fill(50,2,50,15,HARD).fill(63,2,63,15,HARD).fill(50,14,63,15,HARD);
-  B.door(52,2,'c',true).coinBox(54,2,56,3).spring(58).row(57,10,'===').drop(58,11).row(54,7,'=').coins(54,8,1).door(61,2,'d');
+  B.fill(48,0,51,59,GROUND).ground(52,79).fill(52,2,52,15,HARD).fill(79,2,79,15,HARD).fill(52,14,79,15,HARD);
+  B.door(55,2,'c',true).coinBox(58,2,61,3).spring(65).row(64,10,'===').drop(65,11).row(70,7,'===').coins(70,8,3).row(72,5,'?L?').door(76,2,'d');
   return B.L;
 }
 
