@@ -451,7 +451,7 @@ function w33l4(){
   B.fill(9,8,10,18,HARD).coins(9,19,2);
   /* the tall car: a Torchbot on its roof, and a cracked patch in the roof over a hollow with the third drop */
   B.fill(35,2,41,13,HARD).clear(36,3,40,12).cracked(37,13,39,13).drop(37,4).coinBox(36,6,40,7).door(39,3,'c').door(33,2,'c',true);
-  B.enemy('scrapWelder',40,14);
+  B.enemy('scrapRat',40,14);
   /* for Rocko: coins on a bed of spikes under the girders */
   B.spikes(43,49).coins(43,3,7);
   B.row(44,16,'====').row(50,17,'====');

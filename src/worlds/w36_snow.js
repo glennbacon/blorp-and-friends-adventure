@@ -101,7 +101,7 @@ function w36Peak(S,x,y,z,w,h,R,glow){ const far=S.far, n=10, rock=pick(R,['#9aa8
   far.push([x-w*0.05,y+h,z-w*0.05,w*0.1,h*0.06,w*0.1,'#ffffff']);
   const ns=2+((R()*2)|0); for(let s=0;s<ns;s++) cols.push(pick(R,w36Syrups));
   cols.forEach((c,s)=>{ const u=(s-(ns-1)/2)*0.16+(R()-0.5)*0.06, len=n*(0.35+R()*0.25);
-    for(let i=n-1;i>=n-len;i--){ const k=1-i/n, ww=w*k, y0=y+i*h/n; far.push([x+u*ww*1.4-w*0.025,y0-0.02,z+ww/2-0.05,w*0.05+(i===n-1?w*0.04:0),h/n+0.04,0.12,c]); }
+    for(let i=n-1;i>=n-len;i--){ const k=1-i/n, ww=w*k, y0=y+i*h/n; far.push([x+u*ww*1.4-w*0.04,y0-0.02,z+ww/2-0.05,w*0.08+(i===n-1?w*0.05:0),h/n+0.04,0.12,c]); }
     const ib=Math.max(0,Math.ceil(n-len)), kb=1-ib/n; far.push([x+u*w*kb*1.4-w*0.03,y+ib*h/n-h*0.04,z+w*kb/2-0.05,w*0.06,h*0.05,0.16,shade(c,0.85)]); });
   if(glow) for(let i=0;i<3;i++){ const yy=y+h*(0.15+R()*0.25), kk=1-(yy-y)/h; S.glowFar.push([x+(R()-0.5)*w*kk*0.6,yy,z+w*kk/2+0.02,0.4,0.3,0.05,'#ffd27a']); } }
 
@@ -197,7 +197,7 @@ BOUNCE_LOOKS.snowMallow=function(g,part,c){ PX(g,c[0],0,0,16,16); PX(g,c[1],1,1,
 
 /* ---------- the theme ---------- */
 THEMES.snow={ music:'snow', air:'bells',
-  sky:['#5aa0ee','#bfe0ff','#ffe8f2'], skyMid:0.55, glowCol:0xfff4e0, sunGlow:0.85, cloud:0.4, cloudCol:'#ffffff', cloudShade:'#d8e0f6', cloudY:0.7, spokes:0.3,
+  sky:['#5aa0ee','#bfe0ff','#ffe8f2'], skyMid:0.55, glowCol:0xfff4e0, sunGlow:0.6, cloud:0.4, cloudCol:'#ffffff', cloudShade:'#d8e0f6', cloudY:0.7, spokes:0.3,
   fog:0xf2eefa, fogNear:20, fogFar:150,
   hemiSky:0xffffff, hemiGround:0xc8d4f0, hemiI:0.66, sunI:0.62, sunCol:0xfff2e6, sunDir:[-0.45,0.76,0.5],
   top:'#f8fbff', topS:['#ffffff','#eef5ff','#f4f8ff','#e6effc'], dirt:'#86a6e0', dirtS:['#7898d6','#94b2ea','#7090cc','#a2bcef'], cap:'#ffffff', capL:'#ffffff', capD:'#c2d4f2',
@@ -208,7 +208,7 @@ THEMES.snow={ music:'snow', air:'bells',
   rope:['#e8e8f0','#a8a8c0','#ff4f7b'], bumper:['#ff4f7b','#ffffff','#ffd23e'], door:['#94542e','#c87a48','#ffd23e'],
   cart:['#ff4f7b','#ffffff','#3a3a5a'], rail:['#6a7490','#3a3a5a'], scale:['#c87a48','#7a4428'],
   geyser:['#dff4ff','#ffffff'], heapCol:'#ffffff', rollerCol:'#ffffff', kiteCols:['#ff4f7b','#3fa8ff','#ffd23e','#b06cff','#5fd07a'],
-  disc:['#fff6c8','#ffffff','#e8c05a'], discX:0.5, bloom:0.95, hi:0.2, rays:0.35, sat:1.05, grade:{shadow:[0.96,0.97,1.06],high:[1.05,1.02,0.98]},
+  disc:['#fff6c8','#ffffff','#e8c05a'], discX:0.6, bloom:0.8, hi:0.1, rays:0.3, sat:1.1, con:1.06, grade:{shadow:[0.96,0.97,1.06],high:[1.05,1.02,0.98]},
   skins:{blob:w36mCone, roller:w36mBigSnowball, icicle:w36mIcicle},
   looks:[null,
     /* 36-2: noon on the ridge, a hard blue sky and the wind blowing the snow sideways */
@@ -243,7 +243,7 @@ THEMES.snow={ music:'snow', air:'bells',
       return; }
     const windy=!!TH.windy, night=!!TH.stars;
     /* snow from the lane back to the lake, the lake, and the far shore */
-    for(let x=-80;x<W+80;x+=16) far.push([x,-8,-14,16.05,9.8,7.6,x%32?'#f4f8ff':'#eef4fe'],[x,-8,-22,16.05,9.7,8,'#bcd8f4'],[x,-8,-70,16.05,9.8,48.2,x%32?'#f2f6ff':'#eaf1fd']);
+    for(let x=-80;x<W+80;x+=16) far.push([x,-8,-14,16.05,9.8,7.6,x%32?'#eef4fe':'#e8f0fc'],[x,-8,-22,16.05,9.7,8,'#a8d0f4'],[x,-8,-70,16.05,9.8,48.2,x%32?'#e4ecfa':'#dee8f8']);
     for(let x=-70;x<W+70;x+=3+R()*5) S.soft.push([x,1.72,-21.6+R()*7,1.5+R()*3,0.02,0.12,'#ffffff']);
     /* the ski village on the far shore: cabins among pines, with lit windows */
     for(let x=-60+R()*20;x<W+60;x+=9+R()*14){ const z=-24-R()*10;
@@ -261,8 +261,8 @@ THEMES.snow={ music:'snow', air:'bells',
       far.push([x-w/2,1.6+h-0.2,z,w,0.6,2.2,'#ffffff']);
       const fx=x-w/4+R()*w/2; far.push([fx-0.9,1.6,z+2,1.8,h,0.3,'#d8f0ff'],[fx-0.5,1.6,z+2.3,0.5,h,0.2,'#ffffff'],[fx+0.4,1.6,z+2.3,0.3,h*0.8,0.2,'#aee0ff'],[fx-1.6,1.6,z+2,3.2,0.8,1.2,'#e8f6ff']); }
     /* snowcone peaks, the near ones big and bright, the far ones pale */
-    for(let x=-60+R()*20;x<W+60;x+=34+R()*30) w36Peak(S,x,1.4,-70-R()*14,24+R()*14,(24+R()*14)*(0.8+R()*0.3),R,lit);
-    for(let x=-90;x<W+90;x+=40+R()*30) w36Peak(S,x,0.6,-110-R()*20,40+R()*20,30+R()*20,R,false);
+    for(let x=-60+R()*20;x<W+60;x+=36+R()*30){ const w=26+R()*14; w36Peak(S,x,1.4,-84-R()*14,w,w*(0.6+R()*0.25),R,lit); }
+    for(let x=-90;x<W+90;x+=44+R()*30){ const w=48+R()*20; w36Peak(S,x,0.6,-132-R()*20,w,w*(0.5+R()*0.2),R,false); }
     if(!windy) for(let x=-50;x<W+50;x+=16+R()*16) S.addCloud(x,14+R()*6,-46-R()*40,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.4),0.4+R()*0.3);
     skyDisc(TH.disc,null,15);
     if(windy){ S.addWeather('snow',{n:500,vel:[-9,-1.2,0],sway:[0.6,0.4,1.2],op:0.9});
