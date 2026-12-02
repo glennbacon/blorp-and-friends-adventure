@@ -384,8 +384,8 @@ function w33l2(){
    the top of the blue stair; behind a grid in the room through the second door. For Tumble, a cracked door; for Pogo, a
    girder seven up; for Pip, coins far out over the last pit. */
 function w33l3(){
-  const B=LevelBuilder(270,'scrap');
-  B.room(0,244).room(247,269,0,15,true);
+  const B=LevelBuilder(271,'scrap');
+  B.room(0,244).room(247,270,0,15,true);
   B.ground(0,44).ground(57,139).ground(152,244);
   B.coins(5,3,3).row(9,5,'?M?').enemy('scrapRat',14);
   /* the first button: through a grid of red beams, and over a blue bridge */
@@ -415,7 +415,7 @@ function w33l3(){
   B.enemy('scrapRat',215);
   B.goal(222);
   /* the room through the second door: a button, a grid, and the third drop behind it */
-  B.fill(245,2,246,15,GROUND).fill(247,2,247,15,HARD).fill(269,2,269,15,HARD).ground(247,269);
+  B.fill(245,2,246,15,GROUND).fill(247,2,247,15,HARD).fill(270,2,270,15,HARD).ground(247,270);
   B.door(250,2,'b').button(253,2,4).fill(256,9,265,9,HARD).laser(257,9,'d',7,0,0,{sw:'red'}).laser(260,9,'d',7,0,0,{sw:'red'}).laser(263,9,'d',7,0,0,{sw:'red'}).drop(266,3).coinBox(258,2,259,3).row(252,6,'?L?');
   return B.L;
 }
