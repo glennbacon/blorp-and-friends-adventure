@@ -341,8 +341,8 @@ function w35l2(){
   B.liquid(0.7);
   B.ground(0,40).ground(46,76).ground(77,112,21).ground(138,160,6).fill(165,0,166,2,HARD).ground(171,190,10).ground(197,249);
   B.coins(6,3,3).row(10,5,'?M?').enemy('neonBun',18);
-  /* for Blorp: a lone aerial mast with coins on top */
-  B.fill(26,2,26,10,HARD).coinCol(26,11,3);
+  /* for Blorp: a lone aerial mast on a bracket, clear of the roof, with coins on top */
+  B.fill(26,5,26,12,HARD).coinCol(26,13,3);
   B.enemy('drone',35,5,{ry:2}).arc(40,4,6);
   B.row(50,5,'B?B').enemy('fizzle',55);
   /* the shaft: in at the foot, up by a lift to the landing, by the vent past the beam, and by the second lift to the roof */
@@ -397,7 +397,7 @@ function w35l3(){
   B.coins(73,2,2).coins(76,2,2).coins(79,2,2);
   /* for Tumble: a cracked door in a shed */
   B.fill(87,2,91,4,HARD).clear(88,2,90,3).cracked(87,2,87,3).coinBox(88,2,90,3);
-  B.enemy('neonBun',93,5);
+  B.enemy('neonBun',93);
   /* the second crossing, a pigeon in the way */
   B.row(98,3,'UU').row(102,5,'RR').row(106,3,'UU').enemy('neonPigeon',103,9,{rx:2});
   B.checkpoint(114);
@@ -466,7 +466,7 @@ function w35l5(){
   B.sign(19,'The burners flare in turn. Wait for each flame to drop.');
   B.jet(23,2,3,3).jet(27,2,3,3,1).jet(31,2,3,3,2).coins(24,3,3).coins(28,3,3);
   /* the noodle line: a belt the wrong way, buns riding it, burners in it, a drop over the middle */
-  B.conveyor(41,64,1,-1).enemy('neonBun',50).enemy('neonBun',60).jet(46,2,3,3.2).jet(55,2,3,3.2,1.6).row(50,6,'B?B').drop(51,9);
+  B.conveyor(41,64,1,-1).enemy('neonBun',50).enemy('neonBun',60).jet(46,2,3,3.2).jet(55,2,3,3.2,1.6).row(50,5,'B?B').drop(51,8);
   /* for Pogo: a shelf high over the line */
   B.row(58,10,'==').coins(58,11,2);
   /* the serving hatch over the canal */

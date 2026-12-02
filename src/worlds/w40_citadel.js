@@ -387,7 +387,52 @@ function w40l1(){
   B.warp(246,2,'v',true).coinBox(250,3,252,4).enemy('citadelJelly',256,5,{ry:0.5}).row(259,12,'===').drop(260,14).coins(259,13,1).coins(261,13,1).row(263,5,'?L?').warp(266,2,'w');
   return B.L;
 }
-const w40l2=stubLevel('citadel'), w40l3=stubLevel('citadel'), w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
+/* 40-2: Meteor Alley. Dawn on the comet, a white star rising and the tail lit up overhead: a run along the crust
+   while meteors come down where their shadows grow, a stretch where they fall in a wave to be followed, the first
+   tractor beam up to a high road over the void (the low road is rocks), lasers that hang from the gantries, Zapbots
+   and Glorps, and a pipe into a vault with a beam of its own. */
+function w40l2(){
+  const B=LevelBuilder(280,'citadel',18);
+  B.room(0,247).room(252,279,0,17,true);
+  B.ground(0,40).ground(51,96).ground(116,150).ground(161,204).ground(214,247);
+  B.sign(4,'Meteors! Where a shadow grows, a rock is coming down.');
+  B.coins(8,3,3).row(12,5,'?M?');
+  B.enemy('citadelMeteor',21,2,{period:3}).enemy('blob',26).enemy('citadelMeteor',31,2,{period:3,phase:1.5}).enemy('citadelMeteor',36,2,{period:3,phase:0.7});
+  B.arc(42,9,8);
+  /* the alley: a wave of meteors marching left to right, and the first drop in among them */
+  B.enemy('citadelMeteor',57,2,{period:2.6}).enemy('citadelMeteor',62,2,{period:2.6,phase:0.65}).enemy('citadelMeteor',67,2,{period:2.6,phase:1.3}).enemy('citadelMeteor',72,2,{period:2.6,phase:1.95});
+  B.drop(64,3).coins(58,3,3).coins(69,3,3);
+  B.enemy('citadelSaucer',79,8,{rx:3});
+  /* for Tumble: a store with a cracked door */
+  B.fill(83,2,87,4,HARD).clear(84,2,86,3).cracked(87,2,87,3).coinBox(84,2,86,3);
+  /* the first tractor beam, up to the high road; the low road is rocks in the void */
+  B.sign(89,'A tractor beam! Step in and float up.');
+  B.wind(93,2,94,13,0,70).coinCol(93,5,6);
+  w40Rock(B,96,105,14); B.coins(97,14,6).drop(104,15).enemy('drone',101,10,{ry:1});
+  w40Rock(B,100,102,4); w40Rock(B,107,109,6); B.coins(100,4,3).coins(107,6,3);
+  B.checkpoint(121);
+  B.row(125,5,'?M?');
+  /* lasers from the gantries, on and off by turns */
+  B.sign(129,'Lasers hang from the gantries. Wait for the gap.');
+  B.fill(131,10,140,10,HARD).laser(133,9,'d',7,2.6,0).laser(138,9,'d',7,2.6,1.3).coins(135,3,2);
+  B.enemy('citadelMeteor',144,2,{period:2.8}).enemy('drone',147,6).enemy('citadelMeteor',148,2,{period:2.8,phase:1.4});
+  w40Rock(B,154,157,6); B.coins(154,6,4);
+  B.enemy('citadelSaucer',167,8,{rx:3});
+  /* for Pogo: a ledge far overhead */
+  B.row(171,15,'==').coins(171,16,2).enemy('blob',174);
+  B.enemy('citadelMeteor',178,2,{period:2.4}).enemy('citadelMeteor',182,2,{period:2.4,phase:0.8}).enemy('citadelMeteor',186,2,{period:2.4,phase:1.6});
+  /* for Blorp: a lone pillar */
+  B.fill(192,2,192,14,HARD).coinCol(192,15,2).row(196,5,'B?B');
+  /* for Pip: coins far out over the last gap */
+  B.coins(205,12,8).enemy('puff',210,8,{rx:2});
+  B.warp(218,2,'v').warp(223,3,'w',true).enemy('blob',226);
+  B.goal(229);
+  /* the vault: a beam up to a shelf */
+  w40Vault(B,252,279);
+  B.warp(254,2,'v',true).coinBox(258,3,260,4).wind(263,2,264,11,0,70).fill(266,11,270,11,HARD).drop(268,12).coins(266,12,2).row(272,5,'?L?').warp(275,2,'w');
+  return B.L;
+}
+const w40l3=stubLevel('citadel'), w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
 
 /* ---------- the island on the map ---------- */
 /* the citadel's crystal spire: a stone foot, a stack of glowing prisms, and a ring of masts */

@@ -429,7 +429,7 @@ function w36l3(){
   B.enemy('icicle',35,12).enemy('icicle',47,12);
   B.ice(56,72).enemy('snowTobog',70).enemy('icicle',60,12).enemy('icicle',64,12).enemy('icicle',68,12);
   /* the first drop, on a shelf of ice over the slide */
-  B.row(62,6,'###').drop(63,7);
+  B.row(62,5,'###').drop(63,6);
   B.enemy('snowPelter',78);
   /* a pit with a Batty over it; frozen, it is a step up to the drop above */
   B.enemy('batty',84,6,{rx:1.2,ry:0.3}).drop(84,11,'frost');

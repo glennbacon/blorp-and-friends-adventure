@@ -440,7 +440,7 @@ function w28l4(){
   B.row(48,4,'HH').bumper(50,5).row(55,5,'HH').bumper(57,6).row(62,4,'HH').bumper(64,5).row(68,5,'HH').bumper(70,6).coins(52,9,2).coins(59,10,2).coins(66,9,2);
   B.checkpoint(78).row(82,5,'?M?').enemy('pinSteelie',92);
   /* the pool: swim across; the second drop on the bottom, under a Puffer; for Splosh, coins in the deep corner */
-  B.fill(99,2,99,6,HARD).fill(119,2,119,6,HARD).water(100,2,118,6).enemy('puffer',109,4,{rx:5}).drop(110,2).coins(101,2,2).coins(116,2,2);
+  B.fill(97,2,97,3,HARD).fill(99,2,99,6,HARD).fill(119,2,119,6,HARD).water(100,2,118,6).enemy('puffer',109,4,{rx:5}).drop(110,2).coins(101,2,2).coins(116,2,2);
   /* for Tumble: a bank of targets with coins behind it */
   B.fill(125,2,129,4,HARD).clear(126,2,128,3).cracked(125,2,125,3).coinBox(126,2,128,3);
   /* a rope over the drain to a post, then off the post onto a bumper that throws you up to the next rope; for Pip,

@@ -315,7 +315,7 @@ function w39Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0
 function w39l1(){
   const B=LevelBuilder(266,'fiesta');
   B.room(0,232).room(238,265,0,15,true);
-  B.ground(0,30).ground(36,52).ground(64,80,6).ground(84,100).ground(112,128).ground(132,133).fill(137,7,141,8,HARD).ground(146,147).ground(151,166,8).ground(170,182,4).ground(195,206,7).ground(207,232);
+  B.ground(0,30).ground(36,52).ground(64,80,8).ground(84,100).ground(112,128).ground(132,133).fill(137,7,141,8,HARD).ground(146,147).ground(151,166,8).ground(170,182,4).ground(195,206,9).ground(207,232);
   B.coins(5,3,3).row(9,5,'?M?').enemy('blob',15);
   /* the first burner: ride the flame up to the ledge and the first drop */
   B.sign(18,'A burner! When it roars, stand in the flame and ride it up.');
@@ -326,9 +326,9 @@ function w39l1(){
   B.row(43,9,'==').coins(43,10,2);
   /* the first pair of baskets: sink in one, and jump to the other as it rises */
   B.sign(49,'Two baskets on one rope: the one you stand in sinks and the other rises.');
-  B.scales(54,2,60,2,3,3).drop(58,8);
-  B.sign(66,'Look up! Sandbags drop on whoever passes under.',6).enemy('fiestaSandbag',72,11).coins(69,7,5);
-  B.row(76,10,'?B?');
+  B.scales(54,4,60,4,3,3).drop(58,10);
+  B.sign(66,'Look up! Sandbags drop on whoever passes under.',8).enemy('fiestaSandbag',72,13).coins(69,9,5);
+  B.row(76,12,'?B?');
   B.row(87,5,'B?B').enemy('blob',91);
   /* for Blorp: a lone post */
   B.row(95,5,'?H?').fill(96,6,96,13,HARD).coinCol(96,14,2);
@@ -341,8 +341,8 @@ function w39l1(){
   B.row(155,12,'B?B').enemy('fiestaGull',158,13,{rx:2.5}).enemy('fiestaSandbag',163,13);
   B.warp(176,2,'h',false,4).enemy('blob',180,4);
   /* the second pair of baskets, up to the last deck */
-  B.scales(185,3,191,3,3,4).coins(188,9,2);
-  B.warp(199,2,'k',true,7);
+  B.scales(185,5,191,5,3,4).coins(188,11,2);
+  B.warp(199,2,'k',true,9);
   B.goal(212);
   /* the crew's tent: a burner up to the third drop */
   w39Hut(B,238,265,16);
