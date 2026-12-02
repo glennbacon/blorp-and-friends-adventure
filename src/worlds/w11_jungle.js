@@ -345,11 +345,11 @@ function w11l1(){
   /* for Pogo: a branch too high to jump to */
   B.row(105,9,'==').coins(105,10,2);
   B.checkpoint(127);
-  B.row(130,5,'?M?').enemy('snippy',137);
+  B.row(130,5,'?M?').row(134,8,'I').enemy('snippy',137);
   /* three ropes, short and quick, then long and slow, with an islet halfway */
   B.vine(144,11,5,0.9,2.1).enemy('jungleToucan',150,9,{rx:2});
   B.vine(157,13,7,0.9,1.4).vine(163,12,6,0.9,1.8,0.8).enemy('snapper',160,2,{rise:4.5,phase:0.6});
-  B.enemy('ribbit',174).row(172,5,'?B?B').row(173,9,'I');
+  B.enemy('ribbit',174).row(172,5,'?B?B');
   /* for Tumble: a temple shed with a cracked door; for Blorp, a lone column */
   B.fill(176,2,180,4,HARD).clear(177,2,179,3).cracked(180,2,180,3).coinBox(177,2,179,3);
   B.fill(182,2,182,9,HARD).coinCol(182,10,2);
@@ -362,7 +362,48 @@ function w11l1(){
    .row(228,5,'===').drop(229,7).row(212,6,'?L?').warp(231,2,'out');
   return B.L;
 }
-function w11l2(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 11-2: Flower Cannon Falls. A white noon where the river comes down in steps from the falls. The far bank of each
+   reach is a cliff too high to leap to out of the water, so the way on is by flower cannons, fired from one into the
+   next in mid-air; a cannon down at the water's edge throws a swimmer back to try again. Between the reaches a
+   Swingabout swings over the path, and butterflies are good for a bounce across the last reach. */
+function w11l2(){
+  const B=LevelBuilder(250,'jungle');
+  B.room(0,214).room(219,249,0,15,true);
+  B.ground(0,28).ground(45,62,7).ground(63,80).ground(105,140).ground(141,148,4).ground(165,180,6).ground(181,214);
+  B.sign(3,'Cannons all down the river! One fires you into the next.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('boing',18).enemy('snippy',24);
+  /* the first reach: a cannon off the bank into one in mid-air, up onto the cliff; one at the water's edge for a swimmer */
+  B.pod(30,3,30,22).pod(37,9,35,20).pod(33,1,-35,19).enemy('snapper',40,2,{rise:4});
+  B.coins(41,14,3).drop(52,9).enemy('jungleToucan',55,11,{rx:4});
+  /* for Pogo: a branch too high to jump to from the cliff */
+  B.row(58,14,'==').coins(58,15,2);
+  /* down off the cliff, and a Swingabout over the path */
+  B.sign(64,'A Swingabout! Wait for him to swing away, then run under.');
+  B.enemy('jungleSwinger',73,9,{len:5,sp:1.7}).coins(70,3,7);
+  B.row(76,5,'B?B').enemy('copycat',79);
+  /* the second reach, wide: three cannons in a chain, and one in the water to try again */
+  B.pod(81,3,40,22).pod(89,9,45,20).pod(97,10,50,18).pod(86,1,-40,20).enemy('snapper',93,2,{rise:4.5,phase:0.7});
+  B.coins(90,13,10);
+  B.enemy('swoop',112,8,{span:10}).row(110,5,'?B?');
+  /* a cannon straight up, then one across: a branch in the canopy with the second drop */
+  B.pod(118,2,0,22).pod(118,11,60,14).row(122,12,'======').drop(126,13).coins(122,13,3);
+  B.checkpoint(130);
+  B.row(133,5,'?M?').enemy('ribbit',138);
+  /* the last reach: butterflies across to an islet, then a cannon up the cliff */
+  B.sign(142,'Butterflies! Each is good for one bounce.',4);
+  B.flock(149,166,5,2,-1,0.5).enemy('snapper',152,2,{rise:4});
+  B.ground(155,157).pod(156,2,25,22).pod(152,1,-30,18).coins(158,12,4);
+  B.enemy('jungleToucan',172,11,{rx:4}).row(174,10,'I');
+  /* for Nutmeg: a Prickle on a pedestal over the cliff path; for Tumble, a shed with a cracked door */
+  B.fill(184,2,186,4,HARD).enemy('prickle',185,5).enemy('boing',190);
+  B.fill(193,2,197,4,HARD).clear(194,2,196,3).cracked(193,2,193,3).coinBox(194,2,196,3);
+  B.sign(181,'A pipe down to the cannon garden...').warp(199,2,'in').warp(202,3,'out',true);
+  B.goal(205);
+  /* the cannon garden: a cannon up to the treetop with the third drop */
+  w11Hut(B,219,249,16);
+  B.warp(221,2,'in',true).coinBox(225,3,228,4).pod(231,2,0,22).row(229,11,'=====').drop(231,13).coins(229,12,2).row(238,5,'?L?').warp(245,2,'out');
+  return B.L;
+}
 function w11l3(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w11l4(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w11l5(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }

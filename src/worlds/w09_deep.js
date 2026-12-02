@@ -360,7 +360,6 @@ function w09Lid(B,x0,x1,y,h){ B.wind(x0,y,x1,y+(h||9),0,-60); return B; }
 /* a secret room past the hut: walled in to the top, a pipe in at the left and a pipe out at the right */
 function w09Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0,2,x0,H-1,HARD).fill(x1,2,x1,H-1,HARD); return B; }
 
-function w09stub(){ const B=LevelBuilder(64,'deep'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 /* 9-1: Sunlit Shallows. Off a sunny beach into a shallow reef: learning to swim and to leap out of the water onto
    rocks, a first current to ride, a sandbar with a Snapclam to bounce from up to a ledge, the drop-off into deeper
    water with a clam on the bed and Jellies and a Puffer, an islet with a pipe on it, a current that pushes the wrong
@@ -551,7 +550,7 @@ function w09l5(){
   /* for Splosh: a ledge high over open water */
   B.row(72,18,'===').coins(72,19,3);
   /* a Snapclam up onto a high rock, a rope from it across to a higher one, and the second drop */
-  B.ground(80,83,13).enemy('deepClam',81,13).ground(84,87,16).vine(91,20,5).ground(98,101,16).drop(100,17).coins(98,17,2);
+  B.ground(80,83,13).enemy('deepClam',81,13).ground(84,87,16).vine(92,20,5).ground(99,102,16).drop(101,17).coins(99,17,2);
   B.ground(104,114,12).checkpoint(107,12).row(110,15,'?M?').enemy('snippy',113,12);
   /* stepping stones, with Snappers leaping between, a Puffer and an Inky below; for Pip, coins far out */
   B.ground(120,121,12).ground(128,129,12).ground(136,137,12).ground(144,145,12);

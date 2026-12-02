@@ -247,8 +247,91 @@ function w17l1(){
   w17Lamp(B,42,9); w17Lamp(B,65,8); w17Lamp(B,140,10); w17Lamp(B,169,12); w17Lamp(B,226,8);
   return B.L;
 }
-function w17l2(){ return w17stub(); }
-function w17l3(){ return w17stub(); }
+/* 17-2: The Prism Gallery. Blue crystal, and the beams it throws are red and blue by turns: a switch puts out the
+   beams of one colour and lights the other, and turns the red and blue crystal blocks over with them. Two galleries
+   where every stretch has its own switch, a stair of blue crystal up a cliff, and the first thunderplum, whose
+   lightning shatters cracked crystal from a distance; a closet of it holds the third drop. */
+function w17l2(){
+  const B=LevelBuilder(240,'candy');
+  B.ground(0,83).ground(90,99).ground(100,125,8).ground(126,239);
+  B.coins(5,3,3).sign(8,'A thunderplum! Press {run} to throw lightning. It shatters cracked crystal from afar.').row(12,5,'?T?');
+  B.enemy('candyglim',18);
+  /* for Tumble, or for lightning: a cracked cache */
+  B.fill(22,2,26,4,HARD).clear(23,2,25,3).cracked(22,2,22,3).coinBox(23,2,25,3);
+  /* the first gallery: a switch before each beam */
+  B.sign(30,'A switch turns the crystal over: red beams go out, and blue ones shine.');
+  B.fill(34,10,66,15,GROUND);
+  B.row(37,5,'X').laser(39,9,'r',2,0,0,{sw:'red'}).laser(42,9,'d',7,0,0,{sw:'red'}).drop(45,3).coins(44,2,3);
+  B.row(48,5,'X').laser(49,9,'r',3,0,0,{sw:'blue'}).laser(53,9,'d',7,0,0,{sw:'blue'}).coins(55,2,3);
+  B.row(59,5,'X').laser(64,9,'d',7,0,0,{sw:'red'}).enemy('candyglim',61);
+  /* a Gobstopper beyond the gallery; for Rocko, coins along the shards */
+  B.enemy('candyGob',75).spikes(70,72).coins(70,3,3).row(78,5,'?M?');
+  /* the lake: a swim, if the jump falls short */
+  B.arc(83,4,8);
+  B.enemy('wisp',86,7,{rx:2});
+  /* the cliff: blue crystal steps, a nook above them for the second drop, and a switch at the top */
+  B.sign(92,'No way up? Turn the crystal blue.').row(95,5,'X').row(97,3,'UU').row(99,5,'U').row(97,7,'UU').row(94,10,'===').coins(94,11,2).drop(96,11);
+  B.fill(103,13,125,15,GROUND).row(106,10,'X').laser(110,12,'d',5,0,0,{sw:'blue'}).coins(112,8,6).enemy('candyglim',118,8);
+  B.checkpoint(130);
+  B.row(134,5,'?T?').enemy('candyglim',138);
+  /* the closet of cracked crystal */
+  B.sign(141,'Cracked crystal. Lightning breaks it: once low, once with a hop.');
+  B.fill(146,2,150,4,HARD).clear(147,2,149,3).cracked(146,2,146,3).drop(148,2,'storm').coins(147,2,1).coins(149,2,1);
+  B.row(153,2,'?').enemy('mimic',155);
+  /* the second gallery: red and blue by turns, a switch to every stretch */
+  B.fill(158,10,190,15,GROUND);
+  B.row(160,5,'X').laser(161,9,'r',2,0,0,{sw:'red'}).laser(164,9,'d',7,0,0,{sw:'red'});
+  B.row(167,5,'X').laser(168,9,'r',2,0,0,{sw:'blue'}).laser(171,9,'d',7,0,0,{sw:'blue'}).enemy('candyglim',169);
+  B.row(174,5,'X').laser(175,9,'r',2,0,0,{sw:'red'}).laser(178,9,'d',7,0,0,{sw:'red'});
+  B.row(181,5,'X').laser(182,9,'r',2,0,0,{sw:'blue'}).laser(185,9,'d',7,0,0,{sw:'blue'}).coins(187,2,2);
+  B.row(194,5,'B?B').enemy('candyGob',203).row(196,8,'I');
+  /* for Blorp: a lone pillar with coins on top */
+  B.fill(200,6,200,13,HARD).row(199,5,'?H?').coinCol(200,14,2);
+  B.stairs(206,4).fill(210,2,210,5,HARD);
+  B.goal(214);
+  w17Lamp(B,45,7); w17Lamp(B,85,9); w17Lamp(B,96,13); w17Lamp(B,148,7); w17Lamp(B,170,7); w17Lamp(B,200,4.6);
+  return B.L;
+}
+/* 17-3: The Old Sugar Mine. Violet crystal and the deepest dark yet, where the miners' carts still run on their rails
+   over the lake. A sunbloom to shine by; a first cart to learn on; a long ride under a roof whose crystals shine down
+   across the rails by turns, timed so that a cart boarded as the first goes dark slips under every one; a ride that
+   climbs past a ledge to jump up to; and a pipe down to the miners' stash, where a little cart runs up to the last drop. */
+function w17l3(){
+  const B=LevelBuilder(272,'candy');
+  B.room(0,239).room(244,271,0,15,true).set('dark',0.7).set('lightR',5);
+  B.ground(0,33).ground(64,79,5).ground(80,104).ground(138,159).ground(195,239);
+  B.coins(5,3,3).sign(8,'Deep and dark. A sunbloom makes you shine: look in the blocks.').row(11,5,'?O?');
+  B.enemy('candyglim',17).row(21,5,'B?B').enemy('candyGob',29);
+  /* the first cart: along, up, and onto the shelf; the first drop over the rails */
+  B.sign(25,'A mine cart! Step aboard and it runs along its rails.');
+  B.cart(34,2,3,[[16,0],[5,3],[6,0]]).coins(38,5,3).drop(45,6).enemy('batty',52,7,{rx:2,ry:0.6});
+  B.row(68,9,'?M?').enemy('candyglim',72,5).row(76,5,'H');
+  B.row(84,2,'?').enemy('mimic',86).row(88,2,'?').enemy('candyGob',96);
+  /* the beam run: crystals shine down across the rails, each one later than the last by the time the cart takes to reach it */
+  B.sign(99,'Beams across the rails! Board the cart just as the first one goes dark, and ride it through.');
+  B.cart(105,2,3,[[30,0]],4.5).fill(108,10,136,15,GROUND);
+  B.laser(112,9,'d',9,3,0).laser(118,9,'d',9,3,1.667).laser(124,9,'d',9,3,0.333).laser(130,9,'d',9,3,2);
+  B.coins(114,4,3).coins(120,4,3).coins(126,4,3);
+  /* for Splosh: coins along the bed of the lake */
+  B.coins(107,0,4).coins(133,0,3);
+  B.checkpoint(142);
+  B.row(146,5,'?M?').enemy('candyglim',151).row(154,9,'I');
+  /* the climbing cart: from the top of its rise, a ledge to jump up to, the second drop on it, and ledges down the far side */
+  B.sign(156,'Jump from the cart at the top of the rise. The ledge above is worth it.');
+  B.cart(160,2,3,[[6,0],[6,5],[8,0],[6,-5],[6,0]]).arc(163,4,5);
+  B.row(174,10,'=====').coins(174,11,3).drop(178,11).row(184,9,'===').coins(184,10,3).row(190,6,'===');
+  B.enemy('wisp',168,12,{rx:1,ry:0.5});
+  B.row(199,5,'?B?').enemy('candyGob',208).row(204,2,'H');
+  /* for Blorp: a lone pillar with coins on top */
+  B.fill(212,5,212,13,HARD).coinCol(212,14,2);
+  B.warp(215,2,'in').warp(218,3,'out',true).stairs(221,4).fill(225,2,225,5,HARD);
+  B.goal(229);
+  /* the miners' stash: a little cart up a ramp to the third drop */
+  B.fill(240,2,243,15,GROUND).ground(244,271).fill(244,2,244,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(246,2,'in',true).coinBox(249,4,250,5).clear(252,0,263,1).cart(252,2,3,[[2,0],[6,5],[2,0]]).row(265,6,'===').drop(266,7).coins(265,9,3).warp(268,2,'out');
+  w17Lamp(B,45,9); w17Lamp(B,74,10); w17Lamp(B,114,8); w17Lamp(B,166,12); w17Lamp(B,212,4.6); w17Lamp(B,258,10);
+  return B.L;
+}
 function w17l4(){ return w17stub(); }
 function w17l5(){ return w17stub(); }
 

@@ -248,6 +248,8 @@ THEMES.museum={ music:'museum', air:'hum',
   bounce:{kind:'jelly',cols:['#b0203a','#e8607a','#6a1022']}, bounceCol:'#e8607a',
   dark:0.5, darkAmb:0x2e2e56, bloom:0.95, hi:0.12, rays:0.25, vig:0.5, sat:1.05, ao:0.85, grade:{shadow:[0.94,0.95,1.1],high:[1.06,1.01,0.94]},
   skins:{volt:w20mVoltLamp}, wispCol:0xa8e0ff,
+  /* chandelier chains, brass gongs for bumpers, and doors of polished walnut */
+  rope:['#9a7224','#6a4c18','#f6d98a'], bumper:['#d4a640','#8a1830','#fff3c8'], door:['#4a2e1a','#7a4c2e','#f6d98a'],
   /* what the scenery reads: the walls, the floor, what fills each bay, and whether there are chandeliers */
   wall:['#34565a','#2d4c50'], dado:'#4e3626', drape:'#7a1830', floorC:['#ece6d8','#8c8496'], bays:['win','paint','win','niche'], kit:'hall', chand:1, moon:'#9fb4ff',
   looks:[null,
@@ -413,10 +415,10 @@ function w20l1(){
   B.ground(0,31).ground(36,75).ground(83,221);
   B.coins(5,3,3).row(10,5,'?M?').enemy('bones',19).enemy('museumUrn',27);
   B.arc(31,3,6);
-  B.enemy('museumKnight',44).row(47,5,'B?B').coins(47,8,3);
+  B.sign(37,'Sir Clank creeps while your back is turned. Face him: he freezes, visor up. Then stomp!').enemy('museumKnight',44).row(47,5,'B?B').coins(47,8,3);
   /* the first wing wall, and the doorway through it */
   B.sign(50,'Doors join the wings. Stand at one and press {down}.').door(53,2,'a').fill(56,2,57,15,HARD).door(60,2,'a');
-  B.enemy('museumPortrait',68,6.4).row(64,5,'?B?');
+  B.sign(62,'The portraits are awake, and the grumpy ones spit paint.').enemy('museumPortrait',68,6.4).row(64,5,'?B?');
   /* rotten boards over the cellar; the first drop over the middle of them */
   B.row(76,1,'KKKKKKK').coins(77,3,2).drop(79,5).coins(81,3,2);
   /* for Pogo: a shelf seven up, with nothing to climb to it */
@@ -489,9 +491,126 @@ function w20l2(){
   w20Lamp(B,31,11); w20Lamp(B,57,9); w20Lamp(B,85,10); w20Lamp(B,119,9); w20Lamp(B,146,13); w20Lamp(B,166,11); w20Lamp(B,236,10); w20Lamp(B,255,10);
   return B.L;
 }
-function w20l3(){ return stubLevel('museum')(); }
-function w20l4(){ return stubLevel('museum')(); }
-function w20l5(){ return stubLevel('museum')(); }
+/* 20-3: The Armour Hall and the Vault. Slate walls, banners, and suits of armour standing to attention, some of them
+   less still than others. Switches flip the alarm from red to blue and back, and it stays as it is left: red curtains
+   and blue curtains, a red wall to the roof, then a stretch that can be met either way round, where the blue blocks
+   climb to the second drop. Chandeliers hang over the cellars on chains. At the end, the vault: a key for its gate, a
+   strongbox inside it, and the strongbox's key on a high shelf to be bounced up to off a velvet ottoman. */
+function w20l3(){
+  const B=LevelBuilder(256,'museum');
+  B.look(3).set('dark',0.52).set('lightR',5.2);
+  B.ground(0,49).ground(60,137).ground(148,236);
+  B.coins(5,3,3).row(10,5,'?M?').enemy('museumKnight',21);
+  /* two switches and two curtains: red, then blue. The first drop waits between them. */
+  B.sign(25,'A switch flips the alarm from red to blue, and back. Bump it from below.').row(29,5,'X').laser(35,15,'d',14,0,0,{sw:'red'});
+  B.row(39,5,'X').drop(39,2).laser(44,15,'d',14,0,0,{sw:'blue'});
+  /* a chandelier on a chain over the first cellar */
+  B.vine(54,10,6).arc(51,8,8);
+  B.enemy('museumKnight',68).row(71,5,'B?B').enemy('bones',76);
+  /* a red wall to the roof, and a switch to put it out */
+  B.row(84,5,'X').fill(89,2,89,15,RED).coins(86,2,2).enemy('museumUrn',94);
+  B.checkpoint(99);
+  B.row(102,5,'?M?');
+  /* either way round: a switch before the blue curtain, a switch before the red one, and blue steps up to the second
+     drop that are only there once the alarm is blue */
+  B.sign(105,'The alarm stays as you leave it. Flip it as you need it.').row(108,5,'X').laser(112,15,'d',14,0,0,{sw:'blue'});
+  B.row(117,5,'X').laser(122,15,'d',14,0,0,{sw:'red'}).row(125,5,'UU').row(128,8,'UU').row(131,11,'UU').drop(132,14).coins(128,10,2);
+  /* a second cellar, and another chandelier */
+  B.vine(141,10,6).arc(138,8,8);
+  /* for Pogo: a shelf seven up */
+  B.row(151,8,'===').coins(151,9,3).enemy('museumKnight',156);
+  /* for Tumble: a cracked case with coins and a life in it */
+  B.cracked(160,2,160,3).fill(160,4,164,4,HARD).fill(164,2,164,3,HARD).coins(161,2,3).row(162,3,'L');
+  /* the vault: its key on a shelf, and its gate */
+  B.sign(166,'The vault! Find its key.').row(168,5,'===').key(169,6).enemy('volt',172);
+  B.locks(176,2,176,5).fill(176,6,177,15,HARD);
+  /* inside: the strongbox, with the third drop in it; its key is up on a shelf, bounced to off the ottoman */
+  B.fill(181,2,186,6,HARD).clear(182,2,185,5).locks(181,2,181,5).drop(184,2).coins(182,2,2).coins(181,7,6);
+  B.row(191,2,'J').row(193,9,'===').key(194,10).coins(193,11,3);
+  /* out by a door in the far wall */
+  B.door(198,2,'v').fill(201,2,202,15,HARD).door(205,2,'v');
+  B.enemy('museumKnight',210).stairs(213,3).fill(216,2,216,4,HARD);
+  B.goal(218);
+  w20Lamp(B,34,11); w20Lamp(B,58,13); w20Lamp(B,86,10); w20Lamp(B,112,11); w20Lamp(B,131,15); w20Lamp(B,145,13); w20Lamp(B,170,11); w20Lamp(B,189,12);
+  return B.L;
+}
+/* 20-4: The Planetarium. The dome is dark, its stars stolen, and a few of them loose and burning (Wisps) about the
+   place. Across the first pit on the orrery, four ledges turning slowly round a brass sun; then up the inside of the
+   dome, ledge by ledge, to the gallery that runs round it twenty tiles up. A ledge turning under the roof reaches the
+   second drop; a cracked plug in the gallery floor drops into the projector room beneath and the third; and along the
+   rest of the gallery Smudge, the hero's own shadow, follows close behind. */
+function w20l4(){
+  const B=LevelBuilder(214,'museum',36);
+  B.look(2).set('dark',0.6).set('lightR',5.2);
+  B.ground(0,37).ground(55,94).fill(95,2,95,17,HARD).fill(95,18,150,19,HARD).ground(95,213);
+  B.coins(5,3,3).row(10,5,'?M?').enemy('volt',19).row(24,5,'B?B').enemy('bones',30);
+  /* the orrery: four ledges round a brass sun, and the first drop over it */
+  B.sign(33,'The orrery still turns. Ride a planet across.');
+  B.fill(45,5,46,6,HARD); for(let i=0;i<4;i++) B.plat(44.5,5.5,3,'c',3.5,0.5,i*Math.PI/2);
+  B.drop(45.5,12).coins(39,8,2).coins(51,8,2);
+  /* for Pogo: a shelf seven up */
+  B.row(58,8,'==').coins(58,9,2).enemy('museumKnight',63);
+  /* up the inside of the dome */
+  B.row(68,5,'====').plat(74.5,9,3,'c',2.5,0.8).row(79,12,'====').enemy('wisp',83,15.5,{rx:1.6,ry:1}).row(86,15,'===').plat(89,17,3,'x',3,1.1).coins(69,6,3).coins(80,13,3);
+  B.checkpoint(99,20);
+  B.row(102,24,'?M?');
+  /* a ledge turning under the roof, and from the top of its turn the second drop */
+  B.plat(111.5,25,3,'c',2.5,0.8).row(118,29,'===').drop(119,31).coins(118,30,1);
+  /* the cracked plug in the gallery floor: pound through it to the projector room */
+  B.clear(108,18,109,18).cracked(108,19,109,19).coins(107,21,4);
+  B.sign(121,'Smudge! Your own shadow, close behind you. Do not stop!',20).enemy('shade',124,20,{until:151});
+  B.enemy('wisp',131,23,{rx:2,ry:1}).row(134,24,'B?B').enemy('wisp',142,23.5,{rx:1.5,ry:1.5});
+  /* for Pip: coins far out from the end of the gallery */
+  B.coins(153,21,8);
+  /* the projector room under the gallery: the third drop on the projector, a life, and a door up to the gallery */
+  B.stairs(100,3).fill(104,2,107,5,HARD).drop(105,6).coinBox(112,2,118,3).row(122,6,'?L?').enemy('volt',128).door(146,2,'p').door(147,20,'p',true);
+  /* down on the floor again */
+  B.enemy('museumKnight',164).row(168,5,'?B?').enemy('volt',174).enemy('bones',180);
+  B.stairs(184,3).fill(187,2,187,4,HARD);
+  B.goal(190);
+  w20Lamp(B,45.5,15); w20Lamp(B,74.5,17); w20Lamp(B,99,27); w20Lamp(B,111.5,31); w20Lamp(B,105,12); w20Lamp(B,140,10); w20Lamp(B,170,13);
+  return B.L;
+}
+/* 20-5: The Dinosaur Hall. The great hall under the brightest moon, and the bones of the old giants on their plinths.
+   Over the brontosaurus first: up its tail, along a spine of crumbling vertebrae over the cellar (the first drop above
+   it), and down its neck. Then alarm beams in step, a brass gong to bounce from up to the pterosaur hung from the roof
+   and the second drop, and a painting with the fossil store behind it, where the third lies in a cracked slab of rock.
+   Then in under the arch to the hall's empty plinth, where Rex Rattle has climbed down and is waiting. */
+function w20l5(){
+  const B=LevelBuilder(240,'museum');
+  B.room(0,208).room(212,239,0,15,true).set('dark',0.48).set('lightR',5.2);
+  B.ground(0,27).ground(33,46).ground(60,208);
+  B.coins(5,3,3).row(10,5,'?M?').enemy('bones',18).enemy('museumPortrait',23,6.6);
+  B.arc(27,3,7);
+  /* the brontosaurus: up its tail, along its spine (the vertebrae crumble), and down its neck */
+  B.sign(34,'Old bones crumble underfoot. Keep moving!');
+  B.row(38,3,'H').row(40,5,'H').row(42,7,'H').fill(44,2,46,9,HARD).row(47,9,'KKKKKKKKKKKKK').fill(60,2,62,9,HARD);
+  B.row(64,7,'H').row(66,5,'H').row(68,3,'H').drop(53,12).coins(48,11,3).coins(56,11,3);
+  B.enemy('bones',74).row(78,5,'B?B').enemy('museumUrn',84);
+  /* for Pogo: a shelf seven up */
+  B.row(88,8,'===').coins(88,9,3).enemy('ghost',94,5);
+  B.checkpoint(99);
+  B.row(103,5,'?M?');
+  /* beams in step */
+  B.laser(109,15,'d',14,2.4,0,{duty:0.45}).laser(113,15,'d',14,2.4,0.8,{duty:0.45}).laser(117,15,'d',14,2.4,1.6,{duty:0.45}).coins(110,2,2).coins(114,2,2);
+  /* a brass gong to bounce from, up to the pterosaur hung from the roof and the second drop */
+  B.enemy('museumKnight',121).bumper(126,2,22).row(129,10,'====').fill(129,11,129,15,HARD).drop(131,11).coins(130,11,1).coins(132,11,1);
+  /* for Tumble: a cracked case with a life in it */
+  B.cracked(136,2,136,3).fill(136,4,140,4,HARD).fill(140,2,140,3,HARD).coins(137,2,2).row(139,2,'L');
+  /* for Blorp: a column from the roof */
+  B.fill(145,5,145,12,HARD).coinCol(145,13,2);
+  B.warp(149,2,'in').enemy('museumUrn',154).warp(157,3,'out',true);
+  B.sign(161,'Rex Rattle! Jump his charge. When he hits the wall he falls to bits: stomp his skull!').row(164,5,'?M?');
+  /* the dinosaur hall: in under the arch, a wall at the far end, and nothing overhead */
+  B.fill(170,6,171,15,HARD).fill(203,2,208,15,HARD);
+  B.boss(196,173.8,201.2,12,'rex');
+  /* the fossil store behind the painting: shelves of bones, and the third drop in a cracked slab of rock to pound */
+  B.fill(209,2,211,15,GROUND).ground(212,239).fill(212,2,212,15,HARD).fill(239,2,239,15,HARD);
+  B.warp(214,2,'in',true).coinBox(218,3,219,4).fill(221,2,227,4,HARD).clear(223,2,225,3).cracked(223,4,225,4).drop(224,2).coins(223,2,1).coins(225,2,1);
+  B.row(229,5,'===').row(231,8,'?L?').warp(235,2,'out');
+  w20Lamp(B,30,9); w20Lamp(B,53,15); w20Lamp(B,80,10); w20Lamp(B,113,8); w20Lamp(B,131,9); w20Lamp(B,166,10); w20Lamp(B,217,10); w20Lamp(B,233,11);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the museum on its great stone step: a portico of columns, a pediment, a green copper dome, and every window lit */

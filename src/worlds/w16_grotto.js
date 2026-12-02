@@ -229,12 +229,12 @@ THEMES.grotto={ music:'grotto', air:'drips',
     for(let x=0;x<W;x++) for(let y=1;y<H-1;y++){ if(t[y*W+x]!==BOUNCE) continue; let b=y-1; while(b>=0&&t[b*W+x]===AIR) b--;
       if(b>=0) continue; put(S.near,[[-1.6,0,-1.6,3.2,(y-0.5)*8,3.2,w16Stalk],[-2,(y-0.5)*8-1.2,-2,4,1.2,4,'#ddd4fa']],x*8+4,-4,-6); }
     /* out under the sky: hills of moss and rock with giant mushrooms on them, and the moon or the sun */
-    if(open!==undefined){ const xr=Math.min(W+60,sec);
-      for(let k=0;k<5;k++){ const zb=-7-(k+1)*5; far.push([open-1+k,-8,zb,xr-open+1-k,9.7+k*0.9,5,k%2?'#2a8a74':'#35a888']); }
-      for(let x=open-6;x<xr+20;x+=14+R()*14) hill(far,x,6+R()*6,-42-R()*20,18+R()*14,pick(R,['#3a2c78','#4a3f8f','#2c2260']),R,false,'#35c9a8');
-      for(let x=open;x<xr;x+=6+R()*8){ const h=2+R()*4, r=1+R()*1.4, z=-14-R()*16, c=pick(R,cols); put(far,w16fStalk(h),x,1.7+(-z-12)*0.18,z); put(gf,w16fCap(c,r),x,1.7+(-z-12)*0.18+h,z); }
-      if(TH.cloud) for(let x=open-20;x<xr+40;x+=12+R()*12) S.addCloud(x,10+R()*6,-50-R()*20,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.5),0.3);
-      skyDisc(TH.disc,null,13.5);
+    if(open!==undefined){ const xr=Math.min(W+60,sec), gy=L.goal?L.goal.y:2;
+      for(let k=0;k<5;k++){ const zb=-7-(k+1)*5; far.push([open-1+k,gy-40,zb,xr-open+1-k,39.7+k*0.9,5,k%2?'#2a8a74':'#35a888']); }
+      for(let x=open-6;x<xr+20;x+=14+R()*14) hill(far,x,gy+4+R()*6,-42-R()*20,18+R()*14,pick(R,['#3a2c78','#4a3f8f','#2c2260']),R,false,'#35c9a8');
+      for(let x=open;x<xr;x+=6+R()*8){ const h=2+R()*4, r=1+R()*1.4, z=-14-R()*16, c=pick(R,cols), y=gy-0.3+(-z-12)*0.18; put(far,w16fStalk(h),x,y,z); put(gf,w16fCap(c,r),x,y+h,z); }
+      if(TH.cloud) for(let x=open-20;x<xr+40;x+=12+R()*12) S.addCloud(x,gy+8+R()*6,-50-R()*20,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.5),0.3);
+      skyDisc(TH.disc,null,gy+11.5);
       const d0=L.dark===undefined?(TH.dark||0):L.dark;
       critters.push({tick(){ const v=camX<sec-12?clamp((camX-(open-10))/10,0,1):0; L.dark=d0*(1-v); }}); }
     /* spores glittering in the air, near and far, and drips falling from the roof */
@@ -343,8 +343,81 @@ function w16l2(){
   B.fill(243,2,245,6,HARD).door(244,7,'d').water(246,2,268,6).coins(248,3,4).coins(254,4,4).drop(256,2).row(251,10,'L').coins(260,2,3).coins(264,5,3);
   return B.L;
 }
-function w16l3(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w16l4(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 16-3: Lights Out Hollow. The deep magenta hollow at midnight, the darkest of the grotto: glowshrooms and Wisps are
+   all there is to see by. Falling ledges over goo, three doors of which only one goes on (one goes home, one goes
+   somewhere better), a crawl under a low roof with spikes in the floor, caps in the dark, Wisps to slip between, a
+   cracked lid to pound through into a cell with a door out, and a ferry over the last goo. Northern lights at the
+   mouth. */
+function w16l3(){
+  const B=LevelBuilder(270,'grotto');
+  B.room(0,241); w16Hut(B,246,269);
+  B.ground(0,27).ground(41,100).ground(119,174).ground(196,241);
+  w16Roof(B,0,209).set('grottoOpen',210).set('dark',0.72).set('lightR',4.6);
+  B.sign(4,'Dark in here! Pound beside a glowshroom to make it flare.');
+  B.coins(7,3,3).row(11,5,'?M?').enemy('grottoToddle',18);
+  B.enemy('wisp',23,6.5,{rx:1.6}).door(8,2,'c',true);
+  /* falling ledges over the goo, a Wisp lighting them */
+  B.fall(30,2,3).fall(35,3,3).enemy('wisp',34,9.6,{rx:1.1,sp:1}).coins(30,4,3).coins(35,5,3);
+  /* three doors and a wall: one goes on, one goes back to the start, one goes to a secret grotto */
+  B.sign(45,'Three doors. Only one of them goes on...');
+  B.door(49,2,'c').door(53,2,'a').door(57,2,'b').fill(60,2,61,11,GROUND).door(64,2,'a');
+  w16Lamp(B,47); w16Lamp(B,55);
+  /* a crawl under a low roof, spikes in the floor; for Tumble, a crawlway above it full of coins */
+  w16Roof(B,70,96,5); B.row(66,5,'HHH').clear(70,6,96,6).coins(72,6,22);
+  B.spikes(76,76).spikes(81,82).spikes(88,88).enemy('grottoToddle',85);
+  /* caps across the goo in the dark; the first drop over the middle one */
+  B.row(104,2,'J').row(109,3,'J').row(114,2,'J').drop(109,8).coins(104,5,1).coins(114,5,1).enemy('batty',110,7.5,{rx:3,ry:0.4,sp:1});
+  B.checkpoint(124);
+  B.row(128,5,'?M?').enemy('grottoSporeling',134);
+  /* Wisps to slip between */
+  B.row(139,4,'===').row(146,6,'===').row(153,4,'===').enemy('wisp',143,5,{rx:1.4,sp:1.1}).enemy('wisp',150,5,{rx:1.4,sp:1.1,phase:3}).coins(146,7,3).enemy('grottoWorm',157,11);
+  /* a cracked lid: pound through into a cell, where the second drop is, and a door out */
+  B.ground(160,168,5).clear(162,2,167,3).cracked(164,4,165,4).drop(163,2).door(166,2,'e').door(171,2,'e').coins(162,3,2);
+  /* for Pip, coins far over the last goo; a ferry and a falling ledge across it */
+  B.plat(177,2,3,'x',6,1.0).fall(189,3,2).coins(176,10,18).enemy('wisp',186,8.5,{rx:1.3,sp:0.9});
+  /* for Nutmeg: a Spikit on a shelf of coins */
+  B.row(200,6,'H====H').coins(201,7,4).enemy('spikit',202,7).enemy('grottoToddle',206);
+  B.stairs(213,4).fill(217,2,217,5,HARD);
+  B.goal(224);
+  /* the secret grotto behind the third door: a cap up to the third drop, and a life */
+  B.door(248,2,'b').coinBox(251,3,253,4).row(256,2,'J').coinCol(256,5,3).row(258,8,'====').drop(260,9).coins(258,9,2).row(264,5,'?L?');
+  return B.L;
+}
+/* 16-4: Drip Chimney. A climb up the blue chimney toward the first grey of dawn: a cap over the goo at the bottom
+   and a big bounce for the second drop, a shelf, a lift, ledges that fall away going back the other way, the
+   checkpoint on a slab of rock, a chimney to kick up between the wall and a pillar, then a run along the top gallery
+   past spikes and a cracked cell, and a pipe down to a hidden cave, out into the dawn. */
+function w16l4(){
+  const B=LevelBuilder(150,'grotto',52);
+  B.room(0,117).room(122,149,0,15,true);
+  B.start(6).fill(0,2,3,51,GROUND).ground(0,23).ground(32,44).fill(45,0,117,39,GROUND);
+  w16Roof(B,0,85,48).set('grottoOpen',86).set('dark',0.5).set('lightR',5);
+  B.row(9,5,'?M?').coins(13,3,3).enemy('grottoToddle',20);
+  /* up from the floor: a shelf, a cap over the goo, a shelf, a lift; the second drop is high over the cap */
+  B.row(17,5,'=====').row(25,5,'J').drop(25,14).coins(25,8,1).row(29,9,'=====').coins(29,10,3).enemy('batty',33,15,{rx:2,ry:0.5});
+  /* for Pip: coins out over the goo */
+  B.coins(23,3,9);
+  B.plat(36,10,3,'y',8,1.0).row(40,20,'HHHHH').drop(43,21).coins(40,21,2);
+  /* ledges that fall away, back to the left */
+  B.fall(35,23,3).fall(30,24,3).enemy('grottoWorm',33,34);
+  /* the slab of rock, the checkpoint; for Pogo, a shelf too high to jump to */
+  B.fill(4,24,26,26,GROUND).checkpoint(18,27).row(21,30,'?M?').row(11,33,'==').coins(11,34,2);
+  /* a chimney between the wall and a pillar */
+  B.sign(6,'Kick from wall to wall to climb the chimney.',27);
+  B.fill(9,27,9,36,HARD).row(4,32,'==').coinCol(6,30,6).row(11,38,'=====').coins(11,39,3).enemy('grottoSporeling',14,39,{rx:1.5,lift:2});
+  /* the top gallery */
+  B.fill(20,36,44,39,GROUND).enemy('grottoToddle',26,40);
+  B.sign(29,'Rocko walks on spikes. Everyone else, jump!',40).spikes(32,35,40).coins(32,41,4).enemy('grottoSporeling',40,40);
+  B.enemy('grottoWorm',47,47).row(51,44,'B?B').enemy('grottoToddle',55,40);
+  B.warp(60,2,'s',false,40).enemy('grottoSporeling',65,40).warp(70,3,'t',true,40).enemy('icicle',75,47);
+  /* for Tumble: a cell with a cracked door */
+  B.fill(79,40,83,42,HARD).clear(80,40,82,41).cracked(79,40,79,41).coinBox(80,40,82,41);
+  B.goal(100,40);
+  /* the hidden cave: a cap up to the shelf and the third drop, and a life */
+  B.fill(118,0,149,51,GROUND).clear(123,2,148,11).ground(122,149);
+  B.warp(125,2,'s',true).coinBox(129,3,131,4).row(134,2,'J').coinCol(134,5,3).row(136,8,'====').drop(138,9).coins(136,9,2).row(141,5,'?L?').warp(144,2,'t');
+  return B.L;
+}
 function w16l5(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */

@@ -241,6 +241,20 @@ THEMES.suds={ music:'suds', air:'bubbles',
       m.renderOrder=4; m.scale.setScalar(s); world.add(m);
       critters.push({tick(dt,time){ const y=((time*sp+ph)%(top+6))-6; m.position.set(x0+Math.sin(time*0.4+ph)*2,y,z); m.rotation.y=time*0.2+ph; }}); }
     S.addWeather('bubble'); S.addWeather('bubble',{n:14,z:6,size:[0.22,0.22],box:[46,18,4],op:0.45});
+    if(S.L.indoor){
+      /* the drying-room: courses of aqua tile, a pink skirting and a chrome rail at every floor, towels hung along the
+         rails, and tall windows full of the noon sky */
+      const z=-7.4, x0=-14, x1=W+14;
+      for(let y=-2;y<H+6;y+=2) far.push([x0,y,z,x1-x0,2,1,((y/2)|0)%2?'#a8e4e8':'#b8ecee'],[x0,y,z+1,x1-x0,0.12,0.06,'#6cbcc4']);
+      for(let x=x0;x<x1;x+=2) far.push([x,-2,z+1,0.12,H+8,0.06,'#6cbcc4']);
+      const floors=[2]; for(let y=3;y<H;y++) if(L.tiles[y*W+30]!==GROUND&&L.tiles[(y-1)*W+30]===GROUND) floors.push(y);
+      for(const f of floors){ far.push([x0,f,z+0.9,x1-x0,1.3,0.5,'#ff9cc4'],[x0,f+1.3,z+0.9,x1-x0,0.25,0.6,'#ffd0e4'],[x0,f+5.6,z+1.1,x1-x0,0.45,0.45,'#c9d2e2']);
+        for(let x=x0+R()*4;x<x1;x+=5+R()*5) if(R()<0.6){ const c=pick(R,w08TowelCols), w=2+R()*1.5; far.push([x,f+3.4,z+1.6,w,2.4,0.3,c],[x,f+3.8,z+1.92,w,0.3,0.05,WHITE]); }
+        for(let x=6+R()*6;x<W-4;x+=14+R()*6){ const wy=f+6.6;
+          far.push([x-2.2,wy,z+1,4.4,0.4,0.4,WHITE],[x-2.2,wy,z+1,0.4,4.2,0.4,WHITE],[x+1.8,wy,z+1,0.4,4.2,0.4,WHITE],[x-1.8,wy+4.2,z+1,3.6,0.4,0.4,WHITE],[x-0.2,wy,z+1.05,0.4,4.2,0.3,WHITE]);
+          S.glowFar.push([x-1.8,wy+0.4,z+0.95,3.6,3.8,0.1,'#bfeaff']); } }
+      for(let x=10;x<W;x+=12+R()*8) S.addShaft(x,H-2,-3-R()*2,1.6,H-3,'#fff6e0',-0.3);
+      return; }
     if(TH.pipes){
       /* under the bath-house: a wall of dark teal tile, copper mains along it at three heights with joints and red
          valve wheels, chrome downpipes, pressure gauges that glow, and caged lamps that light the way */
@@ -367,6 +381,7 @@ function w08l1(){
    where the third drop is kept. */
 function w08l2(){
   const B=LevelBuilder(100,'suds',60);
+  B.set('indoor',1);
   B.room(0,71,0,59).room(76,99,0,15,true);
   B.ground(0,99).fill(0,2,1,59,GROUND).fill(70,2,75,59,GROUND).fill(76,16,99,59,GROUND).fill(76,2,76,15,HARD).fill(99,2,99,15,HARD);
   /* the floors: 2, 14, 26, 38 and 50 */

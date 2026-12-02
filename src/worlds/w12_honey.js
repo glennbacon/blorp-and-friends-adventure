@@ -384,7 +384,7 @@ function w12l3(){
   /* a tunnel one tile high, full of coins, for whoever can roll or is small */
   B.fill(192,3,198,5,HARD).coins(192,2,7);
   B.warp(202,2,'cel').warp(207,3,'back',true);
-  B.stairs(210,4).fill(214,2,214,5,HARD);
+  B.stairs(208,4).fill(212,2,212,5,HARD);
   B.goal(215);
   /* a cell of comb: a pair of honey walls up to the third drop, and a life */
   w12Hut(B,240,263,18);

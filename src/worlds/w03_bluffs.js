@@ -238,7 +238,6 @@ function w03l1(){
   return B.L;
 }
 
-function w03stub(){ const B=LevelBuilder(64,'bluffs'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 /* 3-2: The Hedge Maze. Noon in the walled garden, where the hedges grow to the sky and pipes run under them. The first
    sunbloom and its dash, with a hedge cell behind a cracked door to try it on; two pipes side by side, one straight on
    and one up into a garden room on top of the hedge; a hanging basket over a pond; and the last hedge to the flag. */
@@ -281,9 +280,126 @@ function w03l2(){
   B.goal(198);
   return B.L;
 }
-function w03l3(){ const L=w03stub(); return L; }
-function w03l4(){ return w03stub(); }
-function w03l5(){ return w03stub(); }
+/* 3-3: The Fountain Court. A gold afternoon among the fountains: the first one carries the hero up onto a terrace,
+   a column of petals on an updraft floats him to a high ledge, a fountain stair climbs two terraces, and fountains on
+   posts in the river, out of step with one another, are the way over it. A pipe leads to the well house. */
+function w03l3(){
+  const B=LevelBuilder(248,'bluffs');
+  B.room(0,214).room(219,247,0,15,true);
+  B.ground(0,50).ground(53,54).ground(57,135).ground(139,140).ground(144,145).ground(150,214);
+  B.sign(4,'The fountain court. Mind the koi!');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('blob',17);
+  /* the first fountain, up onto a terrace with the first drop */
+  B.sign(20,'A fountain will not hurt you. Ride it up and jump off the top.');
+  B.geyser(25,2,7,4.5).coinCol(25,4,4).ground(27,35,8).drop(31,9).coins(29,9,2).coins(33,9,2);
+  B.enemy('bluffsSnail',43);
+  /* a fountain on a post in the river */
+  B.geyser(53,2,5,4,1).coinCol(53,5,3).enemy('snapper',55.5,2,{rise:3.5});
+  /* a petal updraft to a ledge high over the lawn: the second drop */
+  B.sign(60,'Petals on the updraft! Jump in and float up.');
+  B.wind(64,2,65,12,0,125).row(67,11,'====').drop(69,12).coins(67,12,2);
+  B.row(76,5,'B?B').enemy('buzz',80,7).enemy('gloop',85);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(90,9,'==').coins(90,10,2);
+  B.enemy('blob',94).checkpoint(99);
+  B.row(103,5,'?M?');
+  /* the fountain stair: a fountain to the first terrace, another from it to the second */
+  B.geyser(109,2,6,4.5).ground(111,119,6).enemy('bluffsSnail',115,6).geyser(118,6,6,4.5,1.6).ground(120,130,10).row(123,13,'?L?').enemy('ribbit',128,10);
+  B.coinCol(109,4,4).coinCol(118,8,4);
+  /* fountains on posts in the river; for Pip, coins far out over it */
+  B.geyser(139,2,6,4,0).geyser(144,2,6,4,2).row(141,10,'===').coins(141,11,3).enemy('snapper',142,2,{rise:3.5,phase:0.6}).coins(136,13,13);
+  B.row(154,5,'B?B').enemy('buzz',157,7);
+  /* for Blorp: a lone post on a block; for Tumble: a shed with a cracked door */
+  B.row(160,5,'?H?').fill(161,6,161,12,HARD).coinCol(161,13,2);
+  B.fill(165,2,169,4,HARD).clear(166,2,168,3).cracked(165,2,165,3).coinBox(166,2,168,3);
+  B.warp(172,2,'in').enemy('gloop',176).warp(180,3,'out',true);
+  B.stairs(186,6).fill(192,2,192,7,HARD);
+  B.goal(195);
+  /* the well house: a tall fountain up to the third drop */
+  w03Hut(B,219,247,16);
+  B.warp(221,2,'in',true).coinBox(224,3,225,4).geyser(228,2,10,4.5).coinCol(228,4,6).row(230,12,'===').drop(231,13).row(236,5,'?m?').warp(243,2,'out');
+  return B.L;
+}
+/* 3-4: The Glasshouse. Late in the day under glass, among palms and benches of potted flowers: creepers to swing on
+   over the lily ponds, a sprinkler on a post that throws the hero up to a high shelf, a potting cupboard with a cracked
+   door that only a dash will open, hanging baskets that sway, and sprinklers in the floor up to the high bench. */
+function w03l4(){
+  const B=LevelBuilder(228,'bluffs');
+  B.ground(0,40).ground(51,71).ground(80,81).ground(93,140).ground(153,227);
+  B.sign(4,'Into the glasshouse. Warm in here!');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('gloop',17);
+  /* a potting bench with the first drop on it */
+  B.row(22,5,'=====').coins(22,6,2).drop(25,6).enemy('ribbit',31);
+  /* a creeper over the first lily pond */
+  B.sign(36,'Grab the creeper and swing. Press {jump} to let go.');
+  B.vine(45,9,6).coins(44,3,3);
+  /* the sunbloom, and the potting cupboard: dash through its cracked door for the third drop */
+  B.row(55,5,'?O?').enemy('bluffsSnail',60);
+  B.row(61,4,'==').fill(64,2,69,5,HARD).clear(65,2,68,4).cracked(64,2,64,4).drop(67,2,'sun').coins(65,2,2);
+  /* the big pond: a creeper, a post with a sprinkler up to the second drop, and another creeper */
+  B.vine(76,9,6).geyser(80,2,8,4.5).row(82,11,'===').drop(83,12).vine(87,9,6,0.9,1.7,1.2).coins(76,3,2).coins(87,3,2);
+  /* for Pip, coins far out over the pond */
+  B.coins(72,13,8);
+  B.row(97,5,'B?B').enemy('buzz',101,7).enemy('gloop',105);
+  /* for Pogo: a shelf too high to jump to */
+  B.row(109,9,'==').coins(109,10,2);
+  B.checkpoint(114);
+  B.row(118,5,'?M?').enemy('bluffsSnail',124).row(128,5,'B?B?B').row(130,9,'I');
+  /* hanging baskets over the last pond */
+  B.sign(136,'Hanging baskets sway too. Ride one over.');
+  B.plat(144,3,3,'s',6,1.2).coins(145,6,2);
+  /* sprinklers in the floor up to the high bench */
+  B.geyser(158,2,6,4.5).geyser(166,2,6,4.5,2.2).row(160,9,'=====').coins(160,10,5).enemy('buzz',163,6);
+  /* for Blorp: a lone post on a block; for Tumble: a cracked crate of coins */
+  B.row(171,5,'?H?').fill(172,6,172,12,HARD).coinCol(172,13,2);
+  B.fill(176,2,180,4,HARD).clear(177,2,179,3).cracked(176,2,176,3).coinBox(177,2,179,3);
+  B.enemy('ribbit',184).enemy('gloop',188);
+  B.stairs(192,6).fill(198,2,198,7,HARD);
+  B.goal(206);
+  return B.L;
+}
+/* 3-5: The Blossom Storm. Dusk, the lanterns lit, and the wind tearing the blossom off every tree: a last walk along
+   the bluffs with all the garden's moving parts one after another. A swing over the river, Petalpuffs up to a ledge,
+   fountains on posts, an updraft to the high garden, a creeper, a summerhouse with a cracked wall for the sun form's
+   dash, a fountain stair to the lookout, and a pipe down to the lantern room. */
+function w03l5(){
+  const B=LevelBuilder(270,'bluffs');
+  B.room(0,240).room(245,269,0,15,true);
+  B.ground(0,36).ground(51,90).ground(95,96).ground(100,101).ground(105,140).ground(152,240);
+  B.sign(4,'Dusk, and the wind is full of blossom!');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('blob',17).enemy('bluffsSnail',27);
+  /* the swing over the river; for Pip, coins far out */
+  B.plat(42,3,3,'s',6,1.2).coins(39,11,11);
+  /* a knoll with the first drop on top, and Petalpuffs up to a ledge of coins */
+  B.ground(57,63,4).arc(57,6,7).drop(60,7).enemy('buzz',67,7);
+  B.enemy('puff',72,5,{rx:0.5}).enemy('puff',75,8.5,{rx:0.5}).row(76,12,'====').coins(76,13,4).row(80,5,'B?B').enemy('gloop',85);
+  /* fountains on posts in the river, out of step */
+  B.geyser(95,2,5,4,0).geyser(100,2,5,4,1.8).coinCol(95,5,3).coinCol(100,5,3).enemy('snapper',98,2,{rise:3.5});
+  B.row(108,5,'?B?').enemy('blob',110).checkpoint(114);
+  B.row(117,5,'?M?');
+  /* the updraft to the high garden: the second drop */
+  B.wind(123,2,124,13,0,125).row(125,12,'=====').drop(128,13).coins(125,13,2);
+  B.enemy('bluffsSnail',133);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(136,9,'==').coins(136,10,2);
+  /* a creeper over the river */
+  B.vine(146,9,6).coins(145,3,3);
+  /* the sunbloom and the summerhouse: a cracked wall, coins and a life inside */
+  B.row(157,5,'?O?').enemy('buzz',162,7);
+  B.fill(166,2,172,6,HARD).clear(167,2,171,4).cracked(166,2,166,4).coinBox(167,2,170,3).row(169,5,'H').row(171,2,'L');
+  B.enemy('gloop',176);
+  /* the fountain stair to the lookout */
+  B.geyser(180,2,7,4.5).coinCol(180,4,4).ground(182,194,8).enemy('bluffsSnail',187,8).row(189,11,'?B?');
+  /* for Blorp: a lone post on a block */
+  B.row(199,5,'?H?').fill(200,6,200,12,HARD).coinCol(200,13,2);
+  B.warp(203,2,'in').enemy('blob',206).warp(209,3,'out',true);
+  B.stairs(212,5).fill(217,2,217,6,HARD);
+  B.goal(222);
+  /* the lantern room: a bumper up to the third drop */
+  w03Hut(B,245,269,16);
+  B.warp(247,2,'in',true).coinBox(250,3,251,4).bumper(254,3).row(256,9,'====').drop(258,10).coins(256,10,2).row(262,5,'?L?').warp(265,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 function w03mpPagoda(){ const w='#f4e9dc',r='#c93d3d',d='#8a2630',k='#5f372b', b=[[-9,0,-9,18,1.2,18,'#c4bfd0']];

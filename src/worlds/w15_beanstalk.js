@@ -470,8 +470,8 @@ function w15l2(){
    pea-pod that fires you up through the leaves above, and leaves to the top. A fall lands on a branch below. A drop on
    the way, one over a cap on the third branch, and one in a hollow in the stalk, down the pot on the second. */
 function w15l3(){
-  const B=LevelBuilder(122,'beanstalk',64);
-  B.room(0,95).room(100,121,0,15,true);
+  const B=LevelBuilder(128,'beanstalk',64);
+  B.room(0,95).room(100,127,0,15,true);
   B.ground(0,95).fill(96,0,99,63,GROUND);
   B.coins(5,3,3).row(9,5,'?M?').enemy('beanstalkSnail',14);
   /* up the leaves to the first branch */
@@ -510,8 +510,8 @@ function w15l3(){
   B.fill(60,54,95,55,GROUND);
   B.goal(66,56);
   /* the hollow in the stalk: a cap, a shelf, the third drop */
-  B.fill(100,2,100,15,HARD).fill(121,2,121,15,HARD).fill(100,16,121,63,HARD).ground(100,121);
-  B.warp(102,2,'hollow',true).coinBox(106,3,108,5).row(111,2,'J').coinCol(111,5,3).row(113,9,'====').coins(113,10,2).drop(115,10).warp(118,2,'back');
+  B.fill(100,2,100,15,HARD).fill(127,2,127,15,HARD).fill(100,16,127,63,HARD).ground(100,127);
+  B.warp(102,2,'hollow',true).coinBox(106,3,108,5).row(111,2,'J').coinCol(111,5,3).row(113,9,'====').coins(113,10,2).drop(115,10).warp(123,2,'back');
   return B.L;
 }
 /* 15-4: Over the Clouds. Sunset at the top of the stalk, and a run along banks of cloud with nothing under them but

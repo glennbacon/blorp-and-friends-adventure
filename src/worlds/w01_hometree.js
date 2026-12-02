@@ -418,13 +418,13 @@ function w01l3(){
 }
 
 /* 1-4: Canopy Crossing. Golden hour up in the boughs, where a fall is a real fall: a first rope on its own, then two
-   in a row, then three; Nutjack the acorn bandit on his branches, puffs and a balloon to bounce on, the candyfloss,
+   in a row, then two more and, after a stump to rest on, a last one; Nutjack the acorn bandit on his branches, puffs and a balloon to bounce on, the candyfloss,
    and a hollow branch to slip down for the third drop. */
 function w01l4(){
   const B=LevelBuilder(246,'hometree');
   B.room(0,213).room(218,245,0,15,true);
   B.set('high',1).liquid(0);
-  B.ground(0,30).ground(34,50).ground(63,80).ground(101,128).ground(157,217);
+  B.ground(0,30).ground(34,50).ground(63,80).ground(101,128).ground(149,153).ground(166,217);
   B.coins(7,3,3).row(11,5,'?M?').enemy('hometreePecker',20);
   B.sign(24,'High in the boughs now. Mind the gaps!');
   /* a little gap, with the first drop over it */
@@ -439,11 +439,11 @@ function w01l4(){
   B.vine(85,10,6).vine(94,10,6,0.9,1.7,1.2).coins(84,4,2).coins(93,4,2).drop(90,11);
   B.checkpoint(108);
   B.row(112,5,'?F?').enemy('puff',120,6,{rx:3});
-  /* three ropes */
-  B.vine(133,10,6).vine(142,10,6,0.9,1.7,1.2).vine(151,10,6,0.9,1.7,2.4).coins(132,4,2).coins(141,4,2).coins(150,4,2);
+  /* two ropes again, a stump to catch your breath on, and one more */
+  B.vine(133,10,6).vine(142,10,6,0.9,1.7,1.2).coins(132,4,2).coins(141,4,2).vine(159,10,6).coins(158,4,2);
   /* for Pip: coins far out over the drop */
   B.coins(126,9,6);
-  B.row(163,6,'===').enemy('hometreeBandit',164,7).enemy('balloon',170,5).coins(169,10,3);
+  B.row(167,6,'===').enemy('hometreeBandit',168,7).enemy('balloon',171,5).coins(170,10,3);
   B.warp(174,2,'in').enemy('blob',179).warp(182,3,'out',true);
   B.stairs(186,4);
   B.goal(194);

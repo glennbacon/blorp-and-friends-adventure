@@ -461,7 +461,7 @@ function w07l4(){
   B.vine(116,18,5).coins(115,16,3);
   B.fill(120,0,146,13,HARD).enemy('bayHermit',127,14).cannon(145,14,3.6);
   /* a crow's nest up the yards, off the way, and the second drop at its top */
-  B.row(134,17,'===').row(137,20,'===').row(134,23,'===').drop(135,25).coins(137,21,3);
+  B.row(134,16,'===').row(137,19,'===').row(134,22,'===').drop(135,24).coins(137,20,3);
   w07Masts(B,[[136,14,27]]);
   /* up a yard to the last deck, high and dry */
   B.row(147,16,'===').fill(150,0,203,17,HARD);
@@ -478,7 +478,47 @@ function w07l4(){
   B.row(222,22,'?L?').coinBox(222,18,225,19).warp(227,2,'out',false,18);
   return B.L;
 }
-function w07l5(){ return stubLevel('bay')(); }
+/* 7-5: The Sorry Sally's Hold, by night. The old galleon lies on the beach, and the way on is through her: in at a
+   door in her side, along the gun deck with a cannon at its end, down to the flooded hold where the first key lies
+   under the bilge, through its lock to the galley and the second key, through that lock to the captain's passage,
+   and out by a door onto the poop deck. Old Soak haunts every cabin. A purser's cabin up a door off the passage
+   hides a drop, and her treasure room has a loft that only a door reaches. */
+function w07l5(){
+  const B=LevelBuilder(270,'bay',20);
+  B.room(0,240).room(245,269,0,19,true);
+  B.ground(0,240);
+  B.fill(34,2,150,19,HARD).fill(151,2,190,9,HARD);
+  w07Lamps(B,[6,20,[44,2],[100,2],[134,2],[158,10],202,230]);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('snippy',14);
+  B.sign(17,'Old Soak, the ghostly pirate. He fades out and back in: stomp him while you can see him, slip by while you cannot.');
+  B.enemy('bayGhost',25,2.4,{rx:3});
+  /* the door in her side, and the gun deck: a cannon at the far end, and the first drop */
+  B.door(31,2,'a').clear(35,2,62,7).door(36,2,'a').set('holds',[[35,2,62,7],[64,2,96,8],[98,2,122,7],[124,2,150,7],[126,10,146,13]]);
+  B.row(42,5,'?B?').enemy('bayGhost',48,2.4,{rx:3,phase:1.5}).drop(53,4).coins(51,2,5).cannon(62,2,3.6).door(59,2,'b');
+  /* the hold, half full of bilge water: the first key is on the bottom, by Inky */
+  B.clear(64,2,96,8).door(65,2,'b').water(70,2,92,5).enemy('inky',78,3.5).key(87,2).coinBox(80,2,83,2).coins(72,6,4);
+  B.locks(97,2,97,8);
+  /* the galley: the second key on a shelf, and another lock */
+  B.clear(98,2,122,7).enemy('bayGhost',104,2.4,{rx:3}).row(110,5,'===').key(111,6).coins(113,6,2).enemy('snippy',117);
+  B.locks(123,2,123,7);
+  /* the captain's passage: a door up to the purser's cabin, and a door out onto the poop deck */
+  B.clear(124,2,150,7).checkpoint(128).row(131,5,'?M?').door(138,2,'d').door(148,2,'c');
+  B.clear(126,10,146,13).door(127,10,'d').enemy('bayGhost',136,10.4,{rx:3,phase:2.2}).drop(144,10).coins(131,10,4).row(140,13,'I');
+  /* the poop deck: a Squatter, a gull, and a pirate; for Pogo, a ledge too high to jump to */
+  B.door(153,10,'c').enemy('bayHermit',161,10).enemy('swoop',170,16,{span:8}).row(176,16,'HH').coins(176,17,2).enemy('flinger',186,10);
+  w07Masts(B,[[164,10,19],[181,10,19]]);
+  B.stairs(191,8,-1).enemy('bayGhost',203,2.4,{rx:3,phase:0.7});
+  /* for Blorp, a lone post; for Tumble, a beach hut with a cracked door */
+  B.fill(207,2,207,12,HARD).coins(206,13,3);
+  B.fill(210,2,214,4,HARD).clear(211,2,213,3).cracked(210,2,210,3).coinBox(211,2,213,3);
+  B.warp(216,2,'in').warp(219,3,'out',true);
+  B.goal(222);
+  /* the treasure room: a door up to the loft where the treasure is kept */
+  w07Vault(B,245,269,20);
+  B.warp(247,2,'in',true).door(252,2,'v').row(250,6,'?L?').coinBox(254,2,256,4);
+  B.fill(258,2,268,9,HARD).door(260,10,'v').drop(266,10).coins(261,12,3).warp(264,2,'out',false,10);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 function w07mpLighthouse(){ const b=[[-9,0,-9,18,3,18,'#9a8c7e'],[-7,3,-7,14,2,14,'#b0a090'],[-5.5,5,-5.5,11,1,11,'#8fd46a']];

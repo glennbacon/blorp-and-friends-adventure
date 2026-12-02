@@ -221,7 +221,7 @@ THEMES.dino={ music:'dino', air:'birds',
   cart:['#8a5a2e','#c8945a','#5a3a1e'], rail:['#6a4a2a','#3f7a2a'], kiteCols:['#e0783a','#d8a838','#6a9ad8','#b070c0','#58b070'],
   bumper:['#e8603a','#fff4dc','#ffd23e'], heapCol:'#8a5a30', door:['#6a4a2a','#a87a4a','#ffd23e'], rollerCol:'#f4ecd8',
   disc:['#ffd27a','#ffe8b0','#e8904a'], discX:-1, bloom:0.95, hi:0.15, rays:0.45, sat:1.06, grade:{shadow:[0.98,0.95,1.04],high:[1.06,1.0,0.94]},
-  skins:{copycat:w13mRaptor, swoop:w13mPtero, swoopWL:()=>w13mPteroWing(-1), swoopWR:()=>w13mPteroWing(1), kite:w13mKitePtero, roller:w13mRollEgg, spikit:w13mStego},
+  skins:{snapper:()=>mSnapper('#7a9a6a','#d8703a'), copycat:w13mRaptor, swoop:w13mPtero, swoopWL:()=>w13mPteroWing(-1), swoopWR:()=>w13mPteroWing(1), kite:w13mKitePtero, roller:w13mRollEgg, spikit:w13mStego},
   looks:[null,
     /* 13-2: hot noon, the sky white-blue and the air shimmering */
     {sky:['#3a96e4','#9cd6f6','#fff2c8'],fog:0xe8ecd8,fogNear:20,fogFar:160,sunDir:[-0.25,0.9,0.4],sunI:0.82,sunCol:0xfff6e4,hemiSky:0xffffff,hemiGround:0xd0d8a0,hemiI:0.64,
@@ -229,7 +229,7 @@ THEMES.dino={ music:'dino', air:'birds',
     /* 13-3: a thunderstorm, rain sheeting down, lightning over the swamp */
     {sky:['#232a3c','#4a5266','#7a7e88'],fog:0x5e6672,fogNear:12,fogFar:110,storm:1,sunI:0.4,sunCol:0xc8d4e8,hemiSky:0xb8c4d8,hemiGround:0x5a6a5a,hemiI:0.55,sunDir:[-0.4,0.8,0.5],
       cloud:0.95,cloudCol:'#5a6274',cloudShade:'#2e3444',cloudY:0.6,rays:0,sunGlow:0,glowCol:0x8090a8,air:'rain',top:'#8aa070',topS:['#94a878','#7e9468','#9cb080','#768c62'],
-      dirt:'#6e8a7a',dirtS:['#64806e','#7a9684','#5a7464'],cap:'#8aa070',capL:'#aac090',capD:'#5a7050',fringe:['#94a878','#6a8a5a','#aac090'],
+      dirt:'#5f8f7a',dirtS:['#568470','#6a9a84','#4e7a66'],cap:'#8aa070',capL:'#aac090',capD:'#5a7050',fringe:['#94a878','#6a8a5a','#aac090'],
       grade:{shadow:[0.94,0.97,1.08],high:[1.0,1.02,1.04]},sat:0.96},
     /* 13-4: ash falling from a red sky, the volcano awake; the river runs grey */
     {sky:['#2e141c','#a03a26','#ff9a58'],fog:0x9a5a48,fogNear:12,fogFar:120,ash:1,sunI:0.55,sunCol:0xffa070,hemiSky:0xffb090,hemiGround:0x7a5a48,hemiI:0.55,sunDir:[-0.6,0.5,0.5],
@@ -289,17 +289,30 @@ THEMES.dino={ music:'dino', air:'birds',
     else if(night) S.addWeather('firefly',{n:70});
     else S.addWeather('dust',{n:60,size:[0.09,0.09],vel:[-0.4,0.25,0],sway:[0.6,0.4,0.7],cols:['#fff8d8','#e8f0b0','#ffffff'],op:0.85});
     if(!storm&&!night) for(let x=12;x<W;x+=18+R()*16) S.addShaft(x,5+R()*3,-4-R()*2,2+R()*2,9,ash?'#ffa070':'#fff0d0',-0.5);
-    /* the big brontosaurus of the climb: its head behind the top of its neck, its eye and mouth on the front */
-    if(Lv.bronto){ const q=Lv.bronto, hx=q[0], hy=q[1];
-      put(S.near,[[-4,-26,-36,40,26,30,'#6e8a7a'],[-6,-30,-34,40,4,28,'#5a7464'],[30,-22,-30,10,18,22,'#7a9684'],[4,0,-28,4,8,4,'#5a7464'],[12,0,-24,3,6,3,'#5a7464']],hx*8,hy*8,0);
-      put(S.near,[[0,-14,8.05,4,4,0.3,WHITE],[1.6,-13,8.35,2,2.4,0.2,INK],[2.2,-11.6,8.55,0.8,0.8,0.1,WHITE],[-2,-9,8.05,8,1,0.3,'#5a7464'],[18,-20,8.05,14,1,0.3,'#3a4a40'],[28,-15,8.05,1.6,1.6,0.3,'#3a4a40']],hx*8,hy*8,0);
-      put(S.flora,w13dCycad(rng(5)),(hx+5)*8,hy*8,-30,0.2); }
+    /* The big brontosaurus of the climb. Every column of its hide gets a rounded flank behind it, spots and a pale
+       belly on its front, toenails on its feet; its eye, nostril and mouth go on the front of its head, and a frond
+       of cycad hangs out of its mouth. */
+    if(Lv.bronto){ const hx=Lv.bronto[0], hy=Lv.bronto[1], hide='#5f8f7a', dk='#4a7464', pale='#a8c8a8', nr=S.near;
+      for(let x=0;x<Lv.bronto[2];x++){ let top=-1; for(let y=S.H-1;y>=0;y--) if(tileAt(x,y)===GROUND){ top=y; break; } if(top<2) continue;
+        let bot=top; while(bot>0&&tileAt(x,bot-1)===GROUND) bot--;
+        const h=(top+1-bot)*8;
+        nr.push([x*8,bot*8,-30,8.02,h-3,22,hide],[x*8,bot*8+4,-42,8.02,h-10,12,dk]);
+        if(bot>2) nr.push([x*8,bot*8,8,8,3,0.4,pale]);
+        if(bot===0&&x>47&&tileAt(x-1,2)!==GROUND) for(let k=0;k<2;k++) nr.push([x*8+1+k*3.4,11,8,2.4,2.2,0.5,'#e8dcc0']);
+        if(R()<0.35&&h>16) nr.push([x*8+R()*4,bot*8+4+R()*(h-12),8,2+R()*2,1.6+R()*1.4,0.3,dk]); }
+      put(nr,[[-6,-11,8,5,5,0.4,WHITE],[-4.4,-10.4,8.4,2.4,3.2,0.3,INK],[-3.6,-8.6,8.7,1,1,0.2,WHITE],[-8,-6,8,8,1.2,0.4,dk],
+        [10,-14,8,1.6,1.2,0.4,'#3a4a40'],[-14,-35,8,26,1.2,0.4,'#3a4a40'],[10,-35,8,4,3,0.4,'#c86a6a']],hx*8,hy*8,0);
+      put(nr,[[-12,0,-44,24,6,32,hide],[-10,6,-41,20,4,28,hide],[-7,10,-37,14,3,22,dk],[-6.5,1.5,-12.3,13,9,0.5,WHITE],[-2.5,2.5,-11.8,6,7,0.5,INK],[-1.5,6.8,-11.3,2,1.6,0.3,WHITE],[-8,10,-13,16,2,2,dk],
+        [14,0,-20,3,2,3,dk],[14,0,-34,3,2,3,dk]],(hx-3)*8,hy*8,0);
+      for(let i=0;i<6;i++) put(S.flora,[[0,0,-1,7-i*0.5,0.6,2,i%2?'#4a9a3a':'#5aa040']],(hx+1.6)*8+i*1.2,hy*8-34-i*1.6,-6+i*2,0.6); }
   },
   /* On the jungle floor: giant ferns and cycads, horsetails, nests of eggs, ribcages and bones, black rocks and
      steam vents; glowing toadstools at night. On the front lip, small ferns and the odd pebble. */
   decor(S,D,R){
     if(D.wet||[3,4,5,6].some(k=>tileAt(D.x,D.ty+k)===GROUND)) return;
     const r=R(), y=D.ty*8, lit=!!TH.lit;
+    /* on the big brontosaurus's back, only moss */
+    if(S.L.bronto){ if(r<0.4) put(S.flora,dTuft(pick(R,['#7e9468','#94a878'])),D.jx(),y,D.zb(1.2,3.6),1.3); return; }
     if(r<0.06&&D.free(4)&&D.open) put(S.flora,w13dCycad(R),D.jx(),y,D.zb(3.2,5.4),0.15);
     else if(r<0.15&&D.free(3)&&D.open) put(S.flora,w13dFern(R),D.jx(),y,D.zb(2.8,5),0.5);
     else if(r<0.19&&D.free(2)) put(S.near,w13dNest(R),D.jx(),y,D.zb(1.6,3.6));
@@ -412,7 +425,7 @@ function w13l2(){
    is the brontosaur's hide (the look of this level paints it so); its head and eye are drawn beside the top. */
 function w13l3(){
   const B=LevelBuilder(216,'dino',44);
-  B.room(0,181).room(186,215,0,15,true).set('bronto',[176,34]);
+  B.room(0,181).room(186,215,0,15,true).set('bronto',[178,34,181]);
   /* the tail, lying along the ground and rising to the hips */
   B.ground(0,20).ground(21,26,3).ground(27,31,4).ground(32,35,5).ground(36,39,6).ground(40,43,7).ground(44,47,8);
   /* the body, a band from the belly to the back, on four legs; then the neck in great steps, and the head */
@@ -448,7 +461,44 @@ function w13l3(){
   B.warp(188,2,'in',true).coinBox(192,3,194,4).row(197,2,'JJ').coinCol(197,6,3).row(199,10,'====').coins(199,11,2).drop(201,11).row(205,5,'?L?').warp(210,2,'out');
   return B.L;
 }
-function w13l4(){ return w13Stub(); }
+/* 13-4: Ashfall Rapids. Ash falls from a red sky and the river runs grey: rafts to ride down it with fish leaping
+   round them, a steam vent up a cliff, a raft that shoots the rapids down the far side, stepping-stones of rock with
+   geysers puffing between them, and a last long raft under swooping pterosaurs. A fall lands in the river, which
+   can be swum. */
+function w13l4(){
+  const B=LevelBuilder(306,'dino');
+  B.room(0,270).room(275,305,0,15,true);
+  B.ground(0,30).ground(63,69).ground(70,95,8).ground(135,170).ground(199,205).ground(243,270);
+  for(const x of [175,181,187,193]) B.fill(x,0,x+1,1,HARD);
+  B.sign(4,'The volcano is grumbling! Down the river, quick.');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('dinoTrike',20).row(24,5,'B?B');
+  /* the first raft; the first drop over the river */
+  B.sign(28,'Step on a raft and it floats you down the river. Mind the fish!');
+  B.cart(31,2,3,[[29,0]],4.2).enemy('snapper',42,2,{rise:3.5,gap:2.2}).enemy('snapper',53,2,{rise:3.5,gap:2.2,phase:1});
+  B.drop(47,5);
+  /* a steam vent up the cliff */
+  B.sign(64,'Hot steam! Ride the vent up the cliff.').geyser(67,2,8,4).coinCol(67,4,4);
+  B.row(76,12,'?B?').enemy('copycat',80,8).enemy('dinoHatch',86,8);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(90,14,'==').coins(90,15,2);
+  /* the rapids: the raft runs off the cliff and down; a hop from it reaches the second drop */
+  B.cart(96,8,3,[[8,0],[6,-6],[22,0]],4.6).coins(97,11,6).drop(121,6);
+  B.checkpoint(139).row(143,5,'?M?').enemy('dinoTrike',151);
+  B.warp(156,2,'in').enemy('dinoHatch',160).warp(163,3,'out',true);
+  /* for Tumble: a stone hut with a cracked door */
+  B.fill(165,2,169,4,HARD).clear(165,2,168,3).cracked(169,2,169,3).coinBox(165,2,168,3);
+  /* stepping-stones over the river, fish leaping between; for Pip, coins far out over them */
+  B.sign(166,'Hop the stepping-stones. Watch the fish!',5);
+  B.enemy('snapper',172.5,2,{rise:4,gap:2}).enemy('snapper',178.5,2,{rise:4,gap:2,phase:0.7}).enemy('snapper',184.5,2,{rise:4,gap:2,phase:1.4}).enemy('snapper',190.5,2,{rise:4,gap:2}).enemy('snapper',196.5,2,{rise:4,gap:2,phase:0.7});
+  B.coins(172,10,26).row(201,5,'?B?');
+  /* the last raft, under swooping pterosaurs */
+  B.cart(206,2,3,[[34,0]],4.4).enemy('swoop',218,8,{span:10,dir:1}).enemy('swoop',236,8,{span:10,dir:-1});
+  B.enemy('copycat',246).goal(250);
+  /* a hollow in the cliff: eggs to bounce on, and the third drop */
+  w13Hut(B,275,305,16);
+  B.warp(277,2,'in',true).coinBox(281,3,283,4).row(286,2,'JJ').coinCol(286,6,3).row(288,10,'====').coins(288,11,2).drop(290,11).row(294,5,'?L?').warp(299,2,'out');
+  return B.L;
+}
 function w13l5(){ return w13Stub(); }
 
 /* ---------- the island on the map ---------- */

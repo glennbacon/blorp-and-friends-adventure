@@ -242,7 +242,7 @@ defBoss('inkwell','Admiral Inkwell','Admiral Inkwell sinks away in a sulk of bub
 
 /* ---------- the theme ---------- */
 THEMES.foghorn={ music:'foghorn', air:'wind',
-  sky:['#7d8ea0','#b9c2c8','#e8d2c8'], skyMid:0.5, glowCol:0xffe0c8, sunGlow:0.5, cloud:0.8, cloudCol:'#c8ccd0', cloudShade:'#8a94a0', cloudY:0.64,
+  sky:['#7d8ea0','#b9c2c8','#e8d2c8'], skyMid:0.5, glowCol:0xffe0c8, sunGlow:0.3, cloud:0.8, cloudCol:'#c8ccd0', cloudShade:'#8a94a0', cloudY:0.64,
   fog:0xc8ccd0, fogNear:8, fogFar:80,
   hemiSky:0xe8ecf0, hemiGround:0x8a8e90, hemiI:0.66, sunI:0.5, sunCol:0xffe6d6, sunDir:[-0.5,0.55,0.5],
   top:'#4a5058', topS:['#525a62','#444a52','#5a6058','#4e5a50'], dirt:'#2e3138', dirtS:['#282a30','#363a42','#2a2d34'], cap:'#5a6458', capL:'#7a8a6a', capD:'#3a4038', stone:true,
@@ -300,7 +300,7 @@ THEMES.foghorn={ music:'foghorn', air:'wind',
     const fb=TH.fogBank||0;
     for(let i=0;i<Math.round(W/12*fb);i++){ const m=new T.Mesh(geo('w10FogBank',()=>[[-8,0,-2,16,2.4,4,'#e8ecee'],[-5,2.2,-1.5,10,1.6,3,'#eef2f4'],[-11,0,-1,5,1.4,2,'#e0e6e8']],1),MAT.soft), x0=R()*W, z=-12-R()*30, y=1.3+R()*2.5, sp=0.25+R()*0.35;
       world.add(m); critters.push({tick(dt,time){ m.position.set(((x0-time*sp)%(W+60)+W+60)%(W+60)-30,y,z); }}); }
-    for(let x=-50;x<W+50;x+=10+R()*12) S.addCloud(x,9+R()*Math.max(7,(Lv.H||16)-9),-36-R()*44,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.3),TH.gale?1.4+R()*0.8:0.4+R()*0.3);
+    for(let x=-50;x<W+50;x+=10+R()*12) S.addCloud(x,9+R()*Math.max(7,(Lv.H||16)-9),-36-R()*44,R,TH.cloudCol,TH.gale?1.4+R()*0.8:0.4+R()*0.3);
     if(TH.disc) skyDisc(TH.disc,null,TH.stars?13:9.5);
     /* the weather: spray on the wind always, a gale's flying spume, the storm's rain and lightning */
     S.addWeather('dust',{n:TH.gale?80:40,size:[0.1,0.06],vel:[TH.gale?-7:-2.5,0.4,0],sway:[0.6,0.3,0.8],cols:['#eef4f2','#ffffff','#dfe8e6'],op:0.8});
@@ -498,8 +498,79 @@ function w10l3(){
   B.goal(36,41);
   return B.L;
 }
-function w10l4(){ return stubLevel('foghorn')(); }
-function w10l5(){ return stubLevel('foghorn')(); }
+/* 10-4: Up the Lighthouse. Inside at last, out of the storm: up the tower floor by floor, by doors that lead from one
+   floor to the next, a stair of ledges, and a shaft to kick up; and on every floor the lamp's beams sweep the
+   stairwell, on and off in turn, to be waited for and run past. A door on the middle floor leads to the keeper's
+   store. The flag is in the lamp room at the top. */
+function w10l4(){
+  const B=LevelBuilder(68,'foghorn',64);
+  B.room(0,39,0,63).room(44,67,0,15,true);
+  B.fill(0,0,1,63,GROUND).fill(38,0,43,63,GROUND).ground(2,37);
+  for(let k=1;k<=5;k++) B.fill(2,10*k,37,10*k+1,GROUND);
+  /* the ground floor: the first beams */
+  B.sign(4,'Inside the lighthouse! Up every floor to the lamp.');
+  B.row(8,6,'?M?').coins(12,3,3).drop(15,4).enemy('foghornLobster',18);
+  B.sign(20,'The lamp\'s beams sweep the stairs. Wait for one to go dark, then go!');
+  for(let i=0;i<3;i++) B.laser(24+i*3,9,'d',8,3.2,3.2-i*0.5,{duty:0.45});
+  B.door(34,2,'w10d1').door(35,12,'w10d1',true);
+  /* the first floor: beams up through the boards, and a stair of ledges to a gap in the ceiling */
+  B.enemy('volt',27,12).laser(22,11,'u',8,3,0,{duty:0.45}).laser(18,11,'u',8,3,1.5,{duty:0.45});
+  B.row(10,14,'===').row(4,17,'====').clear(2,20,5,21).row(2,20,'====').coins(10,15,3);
+  /* the middle floor: the halfway flag, the keeper's store, a hidden step up to a high shelf, a sweep of four beams */
+  B.checkpoint(9,22).row(12,26,'?T?').door(16,22,'w10s').door(19,22,'w10t',true);
+  B.row(21,24,'i').row(24,26,'==').drop(25,27);
+  for(let i=0;i<4;i++) B.laser(27+i*2,29,'d',7,3.4,3.4-i*0.45,{duty:0.45});
+  B.enemy('spikit',31,22).door(35,22,'w10d2').door(3,32,'w10d2',true);
+  /* the third floor: a Honker, and a shaft to kick up with a beam across it */
+  B.enemy('foghornLobster',12,32).enemy('foghornHooter',24,32);
+  B.fill(33,34,33,39,HARD).clear(34,40,37,41).laser(38,37,'l',4,3.5,0,{duty:0.4});
+  B.sign(29,'Kick from wall to wall to climb the shaft.',32);
+  /* the fourth floor: a last sweep, right to left */
+  B.enemy('volt',26,42,{phase:0.6}).coins(28,44,3);
+  for(let i=0;i<3;i++) B.laser(22-i*3,49,'d',7,3.2,3.2-i*0.5,{duty:0.45});
+  B.enemy('foghornLobster',10,42).door(4,42,'w10d4').door(4,52,'w10d4',true);
+  /* the lamp room */
+  B.sign(7,'The lamp room! Night is falling outside.',52).coins(10,54,3);
+  B.goal(16,52);
+  /* the keeper's store: crates to climb, the last drop on the top shelf, and a life */
+  w10Hut(B,44,67,16);
+  B.door(46,2,'w10s',true).coinBox(49,3,51,4).stairs(53,3).fill(56,2,58,4,HARD).row(58,7,'===').drop(59,8).row(62,5,'?L?').door(64,2,'w10t');
+  return B.L;
+}
+/* 10-5: The Lamp at Night. The storm has blown itself out, and the lamp is lit and turning. Out along the causeway in
+   the dark under the old signal gantries, whose beams sweep the path; buoys over the surf, a Honker, a last wreck
+   with a rope and a hold, Zappies in the last of the cloud; then the pipe down to the deck at the lighthouse's foot,
+   where Admiral Inkwell comes up through the boards. */
+function w10l5(){
+  const B=LevelBuilder(216,'foghorn');
+  B.room(0,139).room(144,183).room(188,215,0,15,true).set('lamp',164);
+  B.ground(0,44).ground(58,80).ground(102,139);
+  B.sign(4,'Night, and the lamp is lit. Out along the causeway to the lighthouse!');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('foghornLobster',17).arc(18,4,5).drop(20,6);
+  /* the first gantry: its beams sweep the causeway */
+  B.fill(28,7,40,7,HARD); for(let i=0;i<4;i++) B.laser(30+i*3,7,'d',5,3.2,3.2-i*0.45,{duty:0.45});
+  B.enemy('volt',42);
+  /* bell buoys over the surf; a big bounce from the middle one reaches the second drop */
+  B.bumper(49,3).bumper(54,3).coins(49,7,6).drop(54,9).enemy('snapper',51.5,2,{rise:4});
+  B.enemy('foghornHooter',68).enemy('zappy',72,9,{rx:5}).enemy('foghornLobster',76);
+  /* the last wreck, and a rope from its mast; a door down into its hold */
+  w10Wreck(B,84,92,5,90,97);
+  B.door(86,5,'w10k').coins(95,12,4).enemy('foghornPetrel',63,7,{rx:2});
+  B.checkpoint(108).row(111,5,'?T?').door(104,2,'w10l',true);
+  B.enemy('volt',117,2,{phase:0.8}).enemy('spikit',120);
+  /* the second gantry, sweeping the other way */
+  B.fill(122,7,131,7,HARD); for(let i=0;i<3;i++) B.laser(129-i*3,7,'d',5,3,3-i*0.5,{duty:0.45});
+  B.sign(132,'Admiral Inkwell! Jump his tentacles. When he flops on the deck, stomp him!');
+  B.warp(135,2,'w10boss');
+  /* the deck at the foot of the lighthouse */
+  B.fill(140,2,143,15,GROUND).ground(144,183).fill(144,2,145,15,HARD).fill(182,2,183,15,HARD);
+  B.warp(146,2,'w10boss',true);
+  B.boss(170,150,178,12,'inkwell');
+  /* the wreck's hold: crates, a high shelf with the last drop, and a life */
+  B.fill(184,2,187,15,GROUND).ground(188,215).fill(188,2,188,15,HARD).fill(215,2,215,15,HARD);
+  B.door(190,2,'w10k',true).coinBox(193,3,196,4).stairs(198,3).fill(201,2,203,4,HARD).row(204,7,'===').drop(205,8).row(208,5,'?L?').door(212,2,'w10l');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:10,name:'Foghorn Point',theme:'foghorn',levels:[w10l1,w10l2,w10l3,w10l4,w10l5],
