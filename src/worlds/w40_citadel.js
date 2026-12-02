@@ -432,7 +432,45 @@ function w40l2(){
   B.warp(254,2,'v',true).coinBox(258,3,260,4).wind(263,2,264,11,0,70).fill(266,11,270,11,HARD).drop(268,12).coins(266,12,2).row(272,5,'?L?').warp(275,2,'w');
   return B.L;
 }
-const w40l3=stubLevel('citadel'), w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
+/* 40-3: The Crystal Spire. A climb up the inside of the great spire, in its magenta glow: crystal beams to leap up
+   between, a Sputnik circling where the way crosses it, a tractor beam up the middle, ledges that drop away, a lift,
+   a space jelly to bounce from at the top, and the flag on the spire's crown. Pound through the cracked lid of the
+   crystal store at the foot of the spire for the drop sealed inside. */
+function w40l3(){
+  const B=LevelBuilder(52,'citadel',64);
+  B.ground(0,51).fill(0,2,1,63,HARD).fill(50,2,51,63,HARD);
+  B.sign(5,'The crystal spire! The way is up.');
+  B.row(8,5,'?M?').enemy('blob',17);
+  /* for Tumble: a cupboard with a cracked door */
+  B.fill(2,2,5,4,HARD).clear(2,2,4,3).cracked(5,2,5,3).coinBox(2,2,4,3);
+  /* the crystal store, sealed: a pound breaks its cracked lid */
+  B.sign(36,'Cracked crystal gives way to a pound. Jump, then {down}.');
+  B.fill(40,2,49,6,HARD).clear(41,2,48,5).cracked(44,6,45,6).drop(47,3).coins(41,2,3).coins(44,2,2);
+  /* crystal beams up the left, past a Sputnik */
+  B.row(13,8,'=====').row(21,13,'=====').row(10,18,'======').coins(21,14,3);
+  B.enemy('citadelSat',19,17,{r:2.6,sp:1});
+  B.drop(12,20);
+  B.row(22,23,'=======').row(30,23,'HHHHHHHHHHHHHHHHHHHH');
+  /* for Rocko: coins on crystal shards */
+  B.spikes(42,47,24).coins(42,25,6).enemy('citadelSaucer',40,30,{rx:3});
+  /* the tractor beam up the middle */
+  B.sign(31,'Ride the beam up.',24);
+  B.wind(34,24,35,36,0,70).coinCol(34,27,6);
+  B.row(37,36,'=============').checkpoint(45,37).row(40,41,'?M?');
+  /* for Pogo: a ledge far overhead */
+  B.row(45,47,'===').coins(45,48,3);
+  /* ledges that drop away, a lift, and a Sputnik across the way */
+  B.fall(30,38,3).fall(23,40,3).enemy('citadelSat',34,44,{r:2.4,sp:0.9,ccw:true});
+  B.plat(14,40,3,'y',6,0.8).enemy('drone',6,41,{ry:3});
+  B.row(3,46,'======').coins(3,47,4);
+  /* a space jelly to bounce from: holding jump, up to the high shelf and the second drop */
+  B.enemy('citadelJelly',13,51,{ry:0.5}).row(5,57,'===').drop(6,58).row(17,53,'=====').coins(17,54,5);
+  /* the crown of the spire */
+  B.fill(23,55,49,56,GROUND).enemy('puff',36,60,{rx:3});
+  B.goal(27,57);
+  return B.L;
+}
+const w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
 
 /* ---------- the island on the map ---------- */
 /* the citadel's crystal spire: a stone foot, a stack of glowing prisms, and a ring of masts */

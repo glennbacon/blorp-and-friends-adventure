@@ -315,7 +315,7 @@ function w39Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0
 function w39l1(){
   const B=LevelBuilder(266,'fiesta');
   B.room(0,232).room(238,265,0,15,true);
-  B.ground(0,30).ground(36,52).ground(64,80,8).ground(84,100).ground(112,128).ground(132,133).fill(137,7,141,8,HARD).ground(146,147).ground(151,166,8).ground(170,182,4).ground(195,206,9).ground(207,232);
+  B.ground(0,30).ground(36,52).fill(64,6,80,7,GROUND).ground(84,100).ground(112,128).ground(132,133).fill(137,7,141,8,HARD).ground(146,147).fill(151,6,166,7,GROUND).fill(170,2,182,3,GROUND).fill(195,7,206,8,GROUND).ground(207,232);
   B.coins(5,3,3).row(9,5,'?M?').enemy('blob',15);
   /* the first burner: ride the flame up to the ledge and the first drop */
   B.sign(18,'A burner! When it roars, stand in the flame and ride it up.');
@@ -350,7 +350,78 @@ function w39l1(){
   return B.L;
 }
 
-const w39l2=stubLevel('fiesta'), w39l3=stubLevel('fiesta'), w39l4=stubLevel('fiesta'), w39l5=stubLevel('fiesta');
+/* 39-2: Bunting Lines. A clear blue morning, the sky full of balloons: a Pilot drifting overhead, bunting strung
+   between two balloons to swing across, two baskets swinging under their balloons, three baskets bobbing up and down
+   to climb to a high deck, kites across the long gap (and for the candyfloss, a drop far out over it), and a pipe down
+   to the ticket tent, where party balloons bounce you up to the third drop. */
+function w39l2(){
+  const B=LevelBuilder(266,'fiesta');
+  B.room(0,232).room(238,265,0,15,true);
+  B.ground(0,28).ground(50,68).ground(90,110).fill(131,8,145,9,GROUND).fill(161,4,175,5,GROUND).ground(187,232);
+  B.coins(5,3,3).row(9,5,'?F?').enemy('blob',16);
+  B.sign(19,'A Pilot! When his burner roars, he drops his ballast.').enemy('fiestaPilot',25,8,{rx:5});
+  /* bunting between two balloons; for Pip, coins far up */
+  B.vine(34,11,7).vine(43,11,7,0.9,1.7,1.6).coins(31,14,16);
+  B.row(54,5,'B?B').enemy('blob',59);
+  /* for Tumble: a crate with a cracked side */
+  B.fill(63,2,67,4,HARD).clear(64,2,66,3).cracked(63,2,63,3).coinBox(64,2,66,3);
+  /* two baskets swinging under their balloons */
+  B.plat(73,3,3,'s',5,1.5,0).plat(82,3,3,'s',5,1.5,3.14);
+  B.row(94,5,'?B?').enemy('fiestaGull',100,9,{rx:3});
+  /* for Pogo: a rail too high to jump to */
+  B.row(104,9,'==').coins(104,10,2);
+  /* three baskets bobbing up and down, up to the high deck; the first drop hangs over them */
+  B.plat(113,2,3,'y',5,1.3,0).plat(119,4,3,'y',5,1.3,2).plat(125,6,3,'y',4,1.3,4).drop(122,12);
+  B.checkpoint(134,10).row(138,14,'?F?');
+  /* kites across the long gap; far out over it, a drop for the candyfloss */
+  B.flock(146,162,8,1.7,-1,0.5).drop(153,13,'fluff');
+  B.enemy('fiestaGull',170,11,{rx:3});
+  B.vine(181,13,7).coins(184,12,3);
+  B.row(190,5,'B?B').warp(196,2,'h').enemy('fiestaPilot',200,9,{rx:4}).warp(203,3,'k',true);
+  B.goal(212);
+  /* the ticket tent: party balloons up to the rail and the third drop */
+  w39Hut(B,238,265,16);
+  B.warp(240,2,'h',true).coinBox(243,3,245,5).enemy('balloon',248,4).enemy('balloon',251,7).row(253,10,'====').drop(255,11).row(258,5,'?L?').warp(261,2,'k');
+  return B.L;
+}
+
+/* 39-3: Airship Armada. Noon among the cumulus, and the airships are out: a gangway up to the first gondola deck, a
+   propeller blowing in your face, Fizzers pacing the decks, firework cannons, lantern balloons rising to the higher
+   deck, a burner up into the rigging, a bunting rope down to the flagship, a row of bumpers to the last deck, and a
+   door into the flagship's hold. */
+function w39l3(){
+  const B=LevelBuilder(274,'fiesta',20);
+  B.room(0,239,0,19).room(244,273,0,19,true);
+  B.ground(0,26).stairs(22,3).fill(28,4,70,5,GROUND).fill(79,9,110,10,GROUND).fill(122,7,160,8,GROUND).fill(178,6,200,7,GROUND).ground(204,239);
+  B.set('w39ships',[[30,68,6],[81,108,11],[124,158,9],[180,198,8]]);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('blob',15);
+  /* the first deck: a propeller blowing against you, a Fizzer, and a cannon at the far end */
+  B.sign(32,'A propeller! Lean into the wind.',6).wind(42,6,52,10,-40,0).coins(43,7,8);
+  B.sign(55,'A Fizzer rushes at you. Jump it, or stomp it!',6).enemy('fiestaFizz',60,6).cannon(69,6,3.6);
+  /* lantern balloons rising to the higher deck; the first drop at the top */
+  B.bubbles(74,1,13,1.7).drop(76,15);
+  B.checkpoint(84,11).row(88,15,'?M?');
+  /* a burner up into the rigging, for the second drop */
+  B.geyser(94,11,5,4.4).row(96,17,'===').drop(98,18).coins(96,18,1);
+  B.enemy('fiestaFizz',103,11).enemy('fiestaGull',100,16,{rx:3});
+  /* a bunting rope down to the flagship; for Pip, coins far out */
+  B.vine(116,18,7).coins(112,17,8);
+  /* the flagship: spikes on deck (for Rocko, coins over them), a propeller, two Fizzers, a cannon, and the door to the hold */
+  B.spikes(128,130,9).coins(128,11,3).enemy('fiestaFizz',136,9);
+  B.door(141,9,'c').wind(146,9,154,13,-40,0).enemy('fiestaFizz',152,9).cannon(159,9,3.4,1.2);
+  /* bumpers to the last deck */
+  B.bumper(164,7).bumper(169,8).bumper(174,9).coins(168,13,7);
+  B.enemy('fiestaPilot',190,13,{rx:6}).door(196,8,'d',true);
+  /* for Blorp: a mooring post */
+  B.row(207,5,'?H?').fill(208,6,208,15,HARD).coinCol(208,16,2);
+  B.goal(215);
+  /* the flagship's hold: a bouncy bale up to the rail and the third drop */
+  w39Hut(B,244,273,20);
+  B.door(246,2,'c',true).coinBox(249,3,251,5).row(254,2,'J').row(256,10,'====').drop(258,11).row(262,5,'?L?').door(268,2,'d');
+  return B.L;
+}
+
+const w39l4=stubLevel('fiesta'), w39l5=stubLevel('fiesta');
 
 /* ---------- the island on the map ---------- */
 defWorld({n:39,name:'Balloon Fiesta',theme:'fiesta',levels:[w39l1,w39l2,w39l3,w39l4,w39l5],

@@ -468,7 +468,7 @@ function w36l4(){
   const B=LevelBuilder(268,'snow');
   B.room(0,236).room(241,267,0,15,true);
   /* the patrol shelf at the top: a power-up, and the first snow cannon at its edge */
-  B.ground(0,33,10);
+  B.ground(0,33,10).start(3,10);
   B.sign(4,'Avalanche! Snowballs roll down after you. Keep moving!',10);
   B.coins(7,11,3).row(11,13,'?M?').enemy('blob',19,10).enemy('snowPelter',27,10);
   B.chute(33,10,4,1);

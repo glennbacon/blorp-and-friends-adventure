@@ -499,7 +499,7 @@ function w19l4(){
   B.fill(129,13,150,13,HARD);
   for(let i=0;i<5;i++) B.laser(131+i*4,12,'d',10,3.4,i*0.55,{duty:0.42});
   B.enemy('blob',146).spikes(152,153).coins(152,4,2);
-  B.scales(155,3,158,5,2,2).fill(161,9,170,9,HARD).door(168,10,'e').coins(162,10,4);
+  B.scales(155,4,158,6,2,3).fill(161,9,170,9,HARD).door(168,10,'e').coins(162,10,4);
   B.door(168,2,'f').enemy('theatreMoth',164,6,{rx:2});
   /* the last wing, out onto the stage for the bows */
   B.door(174,2,'e').row(178,5,'B?B').enemy('theatreKnight',182).laser(185,12,'d',10,3,0.8);
@@ -590,7 +590,7 @@ defWorld({n:19,name:'Shadowplay Theatre',theme:'theatre',levels:[w19l1,w19l2,w19
       M.put(M.glow,[[-11.4,5.6,-9.2,22.8,17,0.4,'#ffc46a']],x,y,z,k);
       for(let i=0;i<7;i++) M.put(M.glow,[[-11.6+i*4,5.6,3.2,1,0.6,1,'#fff0c0']],x,y,z,k);
       /* a castle cut-out on the screen behind the knight */
-      M.put(M.land,scaled(w19fCastle(rng(4)),1.6).map(q=>[q[0]*5,q[1]*5+5,-8.6,q[3]*5,q[4]*5,0.4,q[6]]),x,y,z,k);
+      M.put(M.land,scaled(w19fCastle(rng(4)),1.6).map(q=>[q[0],q[1]+5.6,-8.6,q[3],q[4],0.4,q[6]]),x,y,z,k);
       M.spin(M.part(w19mKnight(),x,y+6*S8,z-0.2,1.6),'y',0.8);
       M.lamp(x,y+1.6,z+1.4,0xffc46a,1.3,6); }
   }});

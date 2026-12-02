@@ -134,8 +134,9 @@ defEnemy('moonMochi',{w:0.8,h:1.1,stomp:true,
     else if(e.st==='rest'){ e.vx=0; if(e.stT<=0){ e.st='walk'; e.stT=0.9; e.vx=e.dir*1; } }
     if(walk(e,dt)&&e.st==='walk') e.vx=-e.vx; },
   anim(e,m,dt,time){ const u=m.userData; m.rotation.y=e.dir*0.55;
-    const want=e.st==='lift'?-2.6*Math.min(1,(0.7-e.stT)/0.35):e.st==='rest'?(e.stT>1.2?0.25:0):0.15*Math.sin(time*5+e.x);
-    u.arm.rotation.z+=(want*(-e.dir)*-1-u.arm.rotation.z)*Math.min(1,dt*(e.st==='rest'?30:9));
+    /* the mallet, as if facing right: held forward, raised over the head, and brought down flat on the floor */
+    const want=e.st==='lift'?0.6:e.st==='rest'&&e.stT>1.05?-1.75:-0.55+Math.sin(time*5+e.x)*0.1;
+    u.arm.rotation.z+=(want*e.dir-u.arm.rotation.z)*Math.min(1,dt*(e.st==='rest'?30:8));
     u.body.position.y=e.st==='walk'?Math.abs(Math.sin(time*6+e.x))*0.05:0; }});
 
 /* ---------- the Lumoth ---------- */
@@ -365,11 +366,229 @@ THEMES.moon={ music:'moon', air:'hum', grav:0.7, w42:'out',
 
 /* ---------- the levels ---------- */
 function w42stub(){ const B=LevelBuilder(64,'moon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w42l1(){ return w42stub(); }
-function w42l2(){ return w42stub(); }
-function w42l3(){ return w42stub(); }
-function w42l4(){ return w42stub(); }
-function w42l5(){ return w42stub(); }
+/* 42-1: Moonwalk Rim. The bright edge of the moon under the Earth, to learn the weak gravity: long floaty leaps over
+   the void, craters to dip through, a Mochi and his ripple, a row of bumpers that fling the hero across a chasm, the
+   first Lumoths to bounce on over nothing at all, falling slabs up to a high drop, and a pipe down into a crater
+   cellar. */
+function w42l1(){
+  const B=LevelBuilder(272,'moon');
+  B.set('w42pal',[190,6,-80,1]);
+  B.room(0,239).room(244,271,0,15,true);
+  B.ground(0,40).ground(49,72).ground(94,130).ground(153,186).ground(201,239);
+  B.sign(4,'Gravity is weak up here. Every jump floats: hold {jump} and see how far you go!');
+  B.coins(8,3,3).row(12,6,'?M?').enemy('moonBoing',22);
+  /* a crater to dip through */
+  B.clear(26,1,31,1).coins(27,2,4);
+  /* for Blorp: a lone pillar of moon-rock */
+  B.fill(35,2,35,12,HARD).coinCol(35,13,2);
+  /* the first leap over the void */
+  B.arc(41,6,8);
+  B.sign(51,'A Mochi pounds the floor with his mallet. Jump the ripple, then stomp him!');
+  B.row(55,6,'B?B').enemy('moonMochi',63);
+  /* the first drop, in plain sight on a slab above the crater */
+  B.clear(66,1,70,1).row(66,8,'HHH').drop(67,10);
+  /* the bumpers over the chasm */
+  B.sign(71,'A bumper throws you high up here. Bounce along them over the void!');
+  B.bumper(78,3).bumper(84,4).bumper(90,3).coins(77,7,3).coins(83,8,3).coins(89,7,3);
+  /* for Pip: coins high over the chasm */
+  B.coins(80,13,8);
+  B.enemy('moonBoing',104).row(108,6,'?B?');
+  /* for Pogo: a beam too high to jump to */
+  B.row(113,12,'===').coins(113,13,3);
+  B.checkpoint(118);
+  B.row(122,6,'?M?').enemy('moonMochi',128);
+  /* the Lumoths over the void */
+  B.sign(126,'A Lumoth means no harm. Bounce off one to cross the void!');
+  B.enemy('moonMoth',136,5,{rx:1.2,ry:0.4}).enemy('moonMoth',145,6,{rx:1.2,ry:0.4,phase:1.5}).coins(135,9,2).coins(144,10,2);
+  /* falling slabs up to the second drop */
+  B.enemy('moonBoing',158).fall(163,6,3).fall(168,9,3).fall(173,12,2).drop(174,15);
+  B.clear(176,1,180,1).coins(176,2,5).enemy('moonMochi',183);
+  /* for Tumble: a cracked door in a moon-rock hut */
+  B.fill(158,2,162,4,HARD).clear(159,2,161,3).cracked(158,2,158,3).coinBox(159,2,161,3);
+  /* a slab that slides over the last of the void */
+  B.plat(188,2,3,'x',8,1.3).coins(190,5,6);
+  B.warp(203,2,'w42in').row(206,6,'I').enemy('moonBoing',207).warp(210,3,'w42out',true);
+  B.stairs(213,4).fill(217,2,217,5,HARD);
+  B.goal(221);
+  /* the crater cellar: a spring up to a crystal ledge with the third drop, and a life */
+  B.fill(240,2,243,15,GROUND).ground(244,271).fill(244,2,244,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(246,2,'w42in',true).coinBox(250,3,253,4).spring(256).coinCol(256,5,3).row(259,12,'===').drop(260,13).coins(259,13,1).row(264,6,'?L?').warp(267,2,'w42out');
+  return B.L;
+}
+/* 42-2: Shard Drift. Under the nebula, across the void on whatever floats: shards that slide and shards that lift,
+   slabs that fall the moment they are stood on, strung out so that one long low-gravity leap follows another, a
+   launch pod to fire the hero across the widest gap, shards that wheel round, Lumoths, and a Zapbot to keep him
+   moving. A pipe in the last big shard goes down into a crystal hollow. */
+function w42l2(){
+  const B=LevelBuilder(282,'moon',20);
+  B.set('w42pal',[150,8,-76,1.1]);
+  B.room(0,249).room(254,281,0,19,true);
+  B.ground(0,20).ground(70,84).ground(104,124).ground(214,249);
+  B.sign(3,'The shards drift. Ride the ones that move, and never wait about on the ones that fall!');
+  B.coins(7,3,3).row(10,6,'?M?').enemy('moonBoing',16);
+  /* a sliding shard, then a big one */
+  B.plat(22,2,3,'x',6,1.2).fill(33,4,40,5,GROUND).enemy('moonMochi',38,6).coins(34,6,3);
+  /* a lifting shard up to a high one, and a string of falling slabs down to the next big shard */
+  B.plat(43,5,3,'y',5,1.1).fill(48,10,53,11,GROUND).row(50,15,'?B?');
+  B.fall(57,10,2).fall(62,9,2).fall(67,8,2).drop(62,13);
+  /* for Pip: coins far out over the void */
+  B.coins(55,17,9);
+  B.enemy('moonBoing',78);
+  /* the pod across the widest void */
+  B.sign(80,'Hop in the pod. It fires you clean across the void!');
+  B.pod(84,3,40,22).arc(88,10,10);
+  /* for Pogo: a beam high over the far shard */
+  B.row(117,13,'===').coins(117,14,3);
+  B.checkpoint(108);
+  B.row(112,6,'?M?').enemy('moonMochi',121);
+  /* wheeling shards, then a Lumoth up to a high shard */
+  B.plat(128,6,3,'c',3,0.9).plat(138,8,3,'c',3,0.9,Math.PI).coins(129,11,3).coins(139,13,3);
+  B.fill(146,9,152,10,GROUND).enemy('moonBoing',150,11);
+  /* for Nutmeg: a Spikit pacing a shard of coins, out of reach of anything but an acorn */
+  B.fill(147,15,151,15,HARD).coins(147,16,5).enemy('spikit',149,16);
+  B.enemy('moonMoth',157,9,{rx:1,ry:0.5}).fall(162,11,2).enemy('moonMoth',167,10,{rx:1,ry:0.5,phase:2});
+  /* the second drop, on a shard that slides high over the rest */
+  B.plat(166,15,3,'x',5,1).drop(170,18);
+  B.fill(173,8,180,9,GROUND).coins(174,10,4);
+  /* a Zapbot over the last of the falling slabs */
+  B.enemy('drone',190,10,{ry:3}).fall(184,8,2).fall(189,7,2).fall(194,6,2).fall(199,5,2).plat(203,3,3,'x',5,1.3);
+  B.warp(215,2,'w42in').row(218,6,'B?B').warp(221,3,'w42out',true).enemy('moonMochi',226);
+  B.stairs(228,3).fill(231,2,231,4,HARD);
+  B.goal(232);
+  /* the crystal hollow: Lumoths up to the third drop, and a life */
+  B.fill(250,2,253,19,GROUND).ground(254,281).fill(254,2,254,19,HARD).fill(281,2,281,19,HARD);
+  B.warp(256,2,'w42in',true).coinBox(260,3,263,4).enemy('moonMoth',266,5,{rx:0.8,ry:0.3}).enemy('moonMoth',270,9,{rx:0.8,ry:0.3,phase:1}).row(272,13,'HHH').drop(273,14).row(268,6,'L').warp(277,2,'w42out');
+  return B.L;
+}
+/* 42-3: The Silver Halls. Inside the palace, hall after hall walled off from the next, and the only ways on are the
+   mirrors, which are doorways. Laser beams drop from the ceiling and run along the floor, flickering first; Zapbots
+   keep level and fire; a Mochi guards the gallery. In the hall of three mirrors one leads back, one up to a gallery
+   with a drop, and the one with coins over it goes on. Bumpers carry the hero over a pit between beams, a walk of
+   ledges over spikes runs under more lasers, and one plain mirror in the last hall opens on the Queen's treasury. */
+function w42l3(){
+  const B=LevelBuilder(272,'moon',18);
+  B.room(0,243).room(248,271,0,17,true);
+  B.ground(0,243).fill(0,15,243,17,GROUND);
+  /* hall 1: the first lasers */
+  B.coins(5,3,3).row(8,6,'?M?');
+  /* for Tumble: a cracked cabinet */
+  B.fill(12,2,16,4,HARD).clear(13,2,15,3).cracked(16,2,16,3).coinBox(13,2,15,3);
+  B.sign(18,'A laser flickers before it fires. Slip through while it rests!');
+  B.laser(21,14,'d',12,2.8,0).laser(27,14,'d',12,2.8,0.93).laser(33,14,'d',12,2.8,1.87).drop(24,9);
+  /* for Pogo: a cornice too high to jump to */
+  B.row(4,11,'===').coins(4,12,3);
+  B.sign(35,'The mirrors are doorways. Stand before one and press {down}.');
+  B.door(39,2,'w42a').fill(42,2,43,17,HARD);
+  /* hall 2: a sliding slab over a pit, a beam along the floor, and three mirrors */
+  B.door(46,2,'w42a',true).row(48,6,'B?B');
+  B.clear(53,0,60,1).plat(52,2,3,'x',6,1.2).coins(54,5,6);
+  B.enemy('moonMochi',66).laser(70,2,'r',8,2.4,0.6).coins(72,4,5);
+  B.door(80,2,'w42b').door(85,2,'w42c').door(90,2,'w42d').coinCol(90,5,3);
+  B.door(49,2,'w42b',true);
+  /* the gallery, with the second drop */
+  B.row(60,11,'HHHHHHHH').door(62,12,'w42c',true).drop(66,13).coins(64,12,2);
+  B.fill(96,2,97,17,HARD);
+  /* hall 3: Zapbots, and bumpers over a pit under a beam */
+  B.door(100,2,'w42d',true).checkpoint(103).row(107,6,'?M?').enemy('drone',113,7,{ry:3});
+  B.clear(119,0,133,1).bumper(122,3).bumper(129,3).laser(125,14,'d',14,2.6,0.4).coins(121,8,2).coins(128,8,2);
+  /* for Pip: coins over the pit, high under the ceiling */
+  B.coins(119,13,14);
+  B.enemy('moonMochi',139).enemy('drone',142,9,{ry:3}).row(136,6,'?I?');
+  B.door(147,2,'w42e').fill(150,2,151,17,HARD);
+  /* hall 4: a walk of ledges over spikes, under the lasers */
+  B.door(154,2,'w42e',true).row(157,6,'B?B');
+  B.spikes(161,181).row(160,5,'======================').laser(165,14,'d',12,2.6,0).laser(171,14,'d',12,2.6,0.9).laser(177,14,'d',12,2.6,1.8);
+  /* for Rocko: coins on the spikes */
+  B.coins(163,3,6);
+  B.enemy('drone',188,6,{ry:3}).enemy('moonBoing',193);
+  /* a plain mirror into the treasury, and the way on, with coins over it */
+  B.door(185,2,'w42t').door(198,2,'w42u',true).door(202,2,'w42f').coinCol(202,5,3).fill(206,2,207,17,HARD);
+  /* hall 5: home stretch */
+  B.door(210,2,'w42f',true).enemy('moonMochi',215);
+  B.goal(219);
+  /* the treasury: heaps of coins, a life, and the third drop on a stack of gold */
+  B.fill(244,2,247,17,GROUND).ground(248,271).fill(248,2,248,17,HARD).fill(271,2,271,17,HARD).fill(248,15,271,17,GROUND);
+  B.door(251,2,'w42t',true).coinBox(254,2,258,4).stairs(260,4).drop(263,8).row(266,6,'?L?').door(268,2,'w42u');
+  return B.L;
+}
+/* 42-4: The Palace Spire. Up the outer wall of the palace under the aurora, from the dust to the gate at the top:
+   falling slabs, a shaft to kick up between two buttresses (and a ledge hidden over the far one), a rising draught
+   off the gallery, a Zapbot on watch, a launch pod up to the gate, and a pipe from the last ledge into a turret room. */
+function w42l4(){
+  const B=LevelBuilder(100,'moon',58);
+  B.set('w42wall',1).set('w42pal',[48,30,-84,1.2]);
+  B.room(0,69,0,57).room(74,99,0,15,true);
+  B.ground(0,20);
+  B.sign(3,'Up the palace wall to the gate at the very top!');
+  B.coins(5,3,3).row(7,6,'?M?').enemy('moonMochi',17);
+  /* for Blorp: a lone flagpole */
+  B.fill(12,2,12,14,HARD).coinCol(12,15,2);
+  /* a ledge, then falling slabs up to the gallery */
+  B.fill(24,5,31,5,HARD).coins(25,6,4);
+  B.fall(34,8,2).fall(38,11,2).fill(42,13,53,13,HARD).drop(46,17).enemy('moonBoing',44,14);
+  /* for Pip: coins far out over the void */
+  B.coins(58,20,8);
+  /* the shaft between two buttresses: kick up it. Over the right one is a ledge with the second drop. */
+  B.sign(48,'Kick off one wall and the other, up and up!',14);
+  B.fill(50,19,50,32,HARD).fill(54,14,54,35,HARD);
+  B.fill(55,30,61,30,HARD).drop(59,32).coins(56,31,3);
+  B.enemy('drone',44,24,{ry:3});
+  /* the gallery at the top of the shaft */
+  B.fill(36,32,49,32,HARD).checkpoint(42,33).row(38,37,'?M?');
+  /* for Pogo: a cornice high over the gallery */
+  B.row(44,42,'===').coins(44,43,3);
+  /* a draught rising off the end of the gallery */
+  B.sign(37,'A draught rises off the edge. Step off and ride it up!',33);
+  B.wind(30,33,34,47,0,110).coinCol(32,36,8);
+  B.fill(18,44,29,44,HARD).enemy('moonBoing',22,45).enemy('drone',24,50,{ry:2});
+  B.warp(27,2,'w42in',false,45);
+  /* the pod up to the gate */
+  B.pod(19,46,32,22).sign(17,'The pod fires you up to the gate.',45);
+  B.fill(34,50,69,51,GROUND).warp(36,2,'w42out',true,52).enemy('moonMochi',41,52);
+  B.goal(46,52);
+  /* the turret room: Lumoths up to the third drop, and a life */
+  B.fill(70,0,73,15,GROUND).ground(74,99).fill(74,2,74,15,HARD).fill(99,2,99,15,HARD);
+  B.warp(76,2,'w42in',true).coinBox(80,3,83,4).enemy('moonMoth',87,5,{rx:0.6,ry:0.3}).row(90,10,'HHH').drop(91,12).row(93,6,'?L?').warp(95,2,'w42out');
+  return B.L;
+}
+/* 42-5: The Throne of the Moon. Up the crimson hall to the throne, through everything the palace has: a sliding slab
+   under a beam, Mochis and Zapbots, a wall of mirrors where only one goes on, bumpers over the void between lasers,
+   a dais with a cracked lid and a drop sealed inside, falling slabs, a pod across the last gap, and the pipe down
+   into the throne room, where Queen Grizzle waits. */
+function w42l5(){
+  const B=LevelBuilder(232,'moon',18);
+  B.room(0,181).room(186,231,0,17);
+  B.ground(0,30).ground(46,73).ground(93,118).ground(137,150).ground(166,181).fill(0,15,181,17,GROUND);
+  B.sign(3,'The throne room is at the end of the hall. Everything the palace has stands in the way!');
+  B.coins(6,3,3).row(9,6,'?M?').enemy('moonMochi',22);
+  /* a sliding slab under a beam */
+  B.plat(31,2,3,'x',10,1.4).laser(38,14,'d',13,2.4,0).coins(33,5,3).coins(40,5,3);
+  B.enemy('drone',53,7,{ry:3}).row(50,6,'B?B');
+  /* the wall of mirrors: the left one leads back, the one with coins over it goes on */
+  B.door(58,2,'w42m1').door(64,2,'w42m2').coinCol(64,5,3).fill(67,2,68,17,HARD).door(48,2,'w42m1',true).door(71,2,'w42m2',true);
+  /* bumpers over the void between the lasers; the first drop above the middle one */
+  B.bumper(77,3).bumper(83,4).bumper(89,3).laser(80,14,'d',13,2.6,0).laser(86,14,'d',13,2.6,1.3).drop(83,9);
+  B.checkpoint(97).row(101,6,'?M?').enemy('moonBoing',108).laser(111,2,'r',6,2.4,0.5);
+  /* the dais with the cracked lid: pound through it for the second drop */
+  B.fill(113,2,118,5,HARD).clear(114,2,117,4).cracked(115,5,116,5).drop(116,2).coins(114,2,2);
+  /* falling slabs and a Zapbot */
+  B.fall(121,4,2).fall(126,6,2).fall(131,4,2).enemy('drone',128,10,{ry:2});
+  /* for Pip: coins high over the slabs */
+  B.coins(120,13,15);
+  /* for Rocko: coins on spikes */
+  B.spikes(139,141).coins(139,3,3).enemy('moonMochi',146);
+  /* the pod across the last gap */
+  B.pod(149,3,58,20).coins(155,8,6);
+  /* the third drop on a beam high over the pod's gap */
+  B.row(158,11,'===').drop(159,12);
+  B.sign(170,'Queen Grizzle! Jump her bombs and her charge. When she hits the wall and sees stars, stomp her!');
+  B.warp(176,2,'w42throne');
+  /* the throne room */
+  B.fill(182,2,185,17,GROUND).ground(186,231).fill(186,2,187,17,HARD).fill(228,2,231,17,HARD).fill(186,15,231,17,GROUND);
+  B.warp(189,2,'w42throne',true);
+  B.boss(215,193,225,15,'grizzle');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:42,name:'Lunar Palace',theme:'moon',levels:[w42l1,w42l2,w42l3,w42l4,w42l5],

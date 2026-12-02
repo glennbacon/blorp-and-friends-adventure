@@ -415,14 +415,14 @@ function w30l2(){
    mirrors for the blue; the third is a low corridor over holes in the floor; and in the last three doors stand one
    above the other, and only the one the coins point to leads out. */
 function w30l3(){
-  const B=LevelBuilder(246,'park');
+  const B=LevelBuilder(252,'park');
   B.set('hall',[40,192]);
-  B.room(0,41).room(42,78).room(79,114).room(115,151).room(152,191).room(192,226).room(227,245,0,15,true);
-  B.ground(0,245);
+  B.room(0,226).room(227,251,0,15,true);
+  B.ground(0,251);
   /* outside on the boards */
   B.coins(5,3,3).row(9,5,'?M?').enemy('parkToy',17).enemy('swoop',27,9,{span:8});
-  /* for Blorp: a lone flagpole with coins on its top */
-  B.fill(31,2,31,10,HARD).coinCol(31,11,3);
+  /* for Blorp: a tall board hung from the gantry over the boards, coins on its top */
+  B.fill(31,6,31,11,HARD).coinCol(31,12,3);
   B.sign(34,'The hall of mirrors! Press {down} at a mirror to step through it.');
   B.fill(40,2,41,15,HARD).door(38,2,'a');
   /* room 1: shelves either side of a stack of prize blocks, two Copycats, and a drop on top of the stack */
@@ -456,11 +456,11 @@ function w30l3(){
   B.coins(181,7,3).coins(184,7,2).door(155,2,'w1',true).door(156,2,'w2',true);
   /* back out on the boards, and the flag */
   B.fill(192,2,192,15,HARD).door(195,2,'e');
-  B.enemy('parkToy',199).goal(204);
+  B.enemy('parkToy',199).goal(206);
   B.fill(223,2,226,15,HARD);
   /* the dressing room: a trampoline to the top shelf, a life, and the third drop */
-  B.fill(227,2,227,15,HARD).fill(245,2,245,15,HARD).door(229,2,'x');
-  B.coinBox(232,3,235,4).row(238,2,'J').row(239,10,'====').drop(241,11).row(234,12,'?L?');
+  B.fill(227,2,227,15,HARD).fill(251,2,251,15,HARD).door(229,2,'x');
+  B.coinBox(232,3,235,4).row(240,2,'J').row(241,10,'====').drop(243,11).row(235,12,'?L?').coins(246,3,3);
   return B.L;
 }
 /* 30-4: The Roller Coaster. Fireworks over the bay, and the fair's two great rides. The coaster: a car from the

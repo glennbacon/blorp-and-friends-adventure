@@ -472,6 +472,8 @@ function w35l5(){
   /* the serving hatch over the canal */
   B.plat(70,2,3,'x',6,1.2).coins(72,5,3).enemy('neonPigeon',76,8,{rx:2});
   B.row(85,5,'?L?').enemy('drone',90,4.5,{ry:2});
+  /* for Nutmeg: a Spikit pacing the shelf over the pass, with its coins */
+  B.row(88,8,'HHHHH').enemy('spikit',90,9).coins(88,9,5);
   /* the steam vent up to the pass; ride it higher for the drop */
   B.geyser(96,2,9,4).drop(96,13);
   B.checkpoint(103,6).row(107,9,'?M?').enemy('neonBun',111,6);

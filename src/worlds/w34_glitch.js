@@ -484,7 +484,7 @@ function w34l4(){
   B.sign(125,'Red opens, blue closes. Keep your head down!').button(128,2,7);
   B.fill(131,9,150,15,HARD).laser(132,8,'d',6,0,0,{sw:'red'}).laser(134,6,'r',13,0,0,{sw:'blue'}).row(135,2,'UUUUUUUUUU').fill(148,2,148,8,RED).coins(136,4,8);
   /* a sealed block of corrupted data: a bolt from the ledge opens it, and the third drop is inside */
-  B.stairs(155,4).row(159,8,'HHHH').fill(168,8,174,12,HARD).clear(169,9,173,11).cracked(168,9,168,11).drop(171,9,'storm').coinBox(172,9,173,10);
+  B.stairs(155,4).row(159,8,'HHHHHHHHH').fill(168,8,174,12,HARD).clear(169,9,173,11).cracked(168,9,168,11).drop(171,9,'storm').coinBox(172,9,173,10);
   /* for Rocko: coins over a bed of spikes */
   B.spikes(177,179).coins(177,3,3);
   /* ledges that drop away over the data; the second drop over a higher one off to the side */

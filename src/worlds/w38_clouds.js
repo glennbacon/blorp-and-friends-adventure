@@ -418,7 +418,7 @@ function w38l4(){
   B.fill(100,2,112,27,HARD);
   B.row(78,5,'====').row(84,8,'====').row(90,11,'=====').enemy('cloudFleecy',92,12);
   B.sign(93,'A rising wind up the face of the cloud!',12);
-  B.wind(96,12,97,22,0,110).coinCol(96,15,5).row(91,22,'=====');
+  B.wind(96,6,97,22,0,110).coinCol(96,9,8).row(91,22,'=====');
   B.row(84,25,'====').row(77,28,'===').drop(78,31).coins(84,26,4);
   B.row(90,28,'========').enemy('cloudThunder',93,32,{period:3.4}).coins(90,29,3);
   /* the top of the cloud, and across the void */
@@ -431,7 +431,7 @@ function w38l4(){
   B.coins(150,18,1).coins(152,15,1).coins(154,12,1).coins(156,9,1);
   B.row(160,5,'B?B').enemy('cloudFleecy',166).enemy('cloudThunder',172,9,{period:3.4});
   /* the second drop, behind the shrine of the storm: a cracked floor to pound through */
-  B.fill(178,2,186,7,HARD).clear(179,2,185,6).cracked(181,7,183,7).drop(182,3).coins(179,2,2).coins(184,2,2);
+  B.fill(178,2,186,5,HARD).clear(179,2,185,4).cracked(181,5,183,5).drop(182,3).coins(179,2,2).coins(184,2,2);
   /* for Rocko: coins on a bed of spikes */
   B.spikes(189,191).coins(189,3,3);
   B.goal(197);

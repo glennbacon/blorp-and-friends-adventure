@@ -466,8 +466,8 @@ function w32l4(){
   B.ground(0,34).ground(47,80).ground(96,124).ground(141,174).ground(190,238);
   B.coins(6,3,3).row(10,5,'?M?').enemy('boomtick',16);
   B.sign(20,'This street speeds up as you go. Listen to the ticks!');
-  /* for Blorp: a lone pillar */
-  B.fill(27,2,27,12,HARD).coins(27,13,1);
+  /* for Blorp: a lone pillar behind the start, with nothing to kick off but itself */
+  B.fill(1,2,1,12,HARD).coins(1,13,1);
   B.row(35,2,'RRRUUURRRUUU').coins(35,4,3).coins(38,4,3).coins(41,4,3).coins(44,4,3);
   B.row(51,5,'B?B').enemy('boomnote',56,2,{hop:2});
   /* two stage lights to step between */
@@ -489,7 +489,7 @@ function w32l4(){
   B.row(194,5,'B?B').row(195,9,'I').enemy('boomtick',199).enemy('boomnote',204,2,{hop:2});
   B.warp(207,2,'in').warp(212,3,'out',true);
   /* for Nutmeg: a Spikit on a shelf of coins */
-  B.row(215,6,'=====').coins(215,7,5).enemy('spikit',217,7);
+  B.row(212,6,'=====').coins(212,7,5).enemy('spikit',214,7);
   B.goal(220);
   /* the rehearsal room: stairs on the beat to the drop */
   w32Hut(B,243,269,15);
