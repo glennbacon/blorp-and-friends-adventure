@@ -385,8 +385,8 @@ function w11l2(){
   B.pod(81,3,40,22).pod(89,9,45,20).pod(97,10,50,18).pod(86,1,-40,20).enemy('snapper',93,2,{rise:4.5,phase:0.7});
   B.coins(90,13,10);
   B.enemy('swoop',112,8,{span:10}).row(110,5,'?B?');
-  /* a cannon straight up, then one across: a branch in the canopy with the second drop */
-  B.pod(118,2,0,22).pod(118,11,60,14).row(122,12,'======').drop(126,13).coins(122,13,3);
+  /* a cannon straight up past a branch in the canopy: drift onto it for the second drop */
+  B.pod(118,2,0,24).row(120,10,'=====').drop(122,12).coins(120,11,2).coins(123,11,2);
   B.checkpoint(130);
   B.row(133,5,'?M?').enemy('ribbit',138);
   /* the last reach: butterflies across to an islet, then a cannon up the cliff */
@@ -401,7 +401,7 @@ function w11l2(){
   B.goal(205);
   /* the cannon garden: a cannon up to the treetop with the third drop */
   w11Hut(B,219,249,16);
-  B.warp(221,2,'in',true).coinBox(225,3,228,4).pod(231,2,0,22).row(229,11,'=====').drop(231,13).coins(229,12,2).row(238,5,'?L?').warp(245,2,'out');
+  B.warp(221,2,'in',true).coinBox(225,3,228,4).pod(231,2,0,22).row(229,9,'=====').drop(231,11).coins(229,10,2).row(238,5,'?L?').warp(245,2,'out');
   return B.L;
 }
 /* 11-3: The Temple Stair. A golden afternoon, and the long climb up the face of the temple, tier upon tier, back and
@@ -421,9 +421,9 @@ function w11l3(){
   B.fill(19,7,71,8,GROUND);
   B.fill(23,9,27,11,HARD).clear(24,9,26,10).cracked(27,9,27,10).coinBox(24,9,26,10);
   B.enemy('copycat',34,9).drop(42,11).coins(40,10,5).enemy('ribbit',52,9);
-  B.pod(66,9,-25,24).coinCol(62,14,3);
+  B.pod(66,9,-20,24).coinCol(64,11,3);
   /* tier two: a crumbling bridge, then the shaft at the far end */
-  B.fill(0,15,30,16,GROUND).row(31,16,'KKKKKKK').fill(38,15,56,16,GROUND);
+  B.fill(0,15,30,16,GROUND).row(31,16,'KKKKKKK').fill(38,15,61,16,GROUND);
   B.enemy('jungleToucan',34,22,{rx:4}).enemy('boing',46,17).coins(32,18,5);
   B.sign(10,'Kick up the shaft: jump at one wall, then at the other.',17);
   B.fill(6,20,6,23,HARD);
@@ -447,8 +447,86 @@ function w11l3(){
   B.warp(78,2,'in',true).coinBox(82,3,85,4).pod(88,2,0,20).row(86,10,'=====').drop(88,11).coins(86,11,2).row(92,5,'?m?').warp(95,2,'out');
   return B.L;
 }
-function w11l4(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w11l5(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 11-4: Ruins in the Mist. A green dawn among fireflies, and the old town round the temple, falling to bits: a
+   causeway of crumbling stones over the river, a long slow creeper and a short quick one, then a ruined hall walled
+   to the sky, entered by its door, with a stair of crumbling steps up to a door high in the far wall. Ledges that drop
+   away carry the hero over the last reach, under a parrot. Behind a door at the foot of the hall's stair is a store
+   room with the third drop up a swing. */
+function w11l4(){
+  const B=LevelBuilder(250,'jungle');
+  B.room(0,219).room(224,249,0,15,true);
+  B.ground(0,34).ground(59,88).ground(108,154).ground(170,219);
+  B.sign(3,'Dawn in the ruins. Crumbled stones come back after a while.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('snippy',18).enemy('jungleToucan',27,9,{rx:3});
+  /* for Pogo: a branch too high to jump to */
+  B.row(21,9,'==').coins(21,10,2);
+  /* the causeway: crumbling stones over the river, the first drop over the middle gap */
+  B.row(37,4,'KKK').row(42,5,'KKK').row(47,4,'KKK').row(52,5,'KKK').drop(45,8).enemy('snapper',56,2,{rise:4,phase:0.5});
+  B.row(63,5,'B?B?B').enemy('copycat',68).row(60,6,'i');
+  /* for Nutmeg: a Prickle keeping a fenced ledge of coins */
+  B.row(71,7,'H====H').row(71,8,'H').row(76,8,'H').enemy('prickle',73,8).coins(72,9,4);
+  B.enemy('ribbit',82);
+  /* a long slow creeper and a short quick one over the reach; for Pip, coins far out over it */
+  B.vine(93,12,6,0.9,1.4).vine(101,11,5,0.9,2.1,1).coins(92,14,12).enemy('snapper',97,2,{rise:4});
+  B.checkpoint(112);
+  B.row(116,5,'?M?').enemy('swoop',121,9,{span:9}).row(119,9,'I');
+  /* the ruined hall: walled to the sky, a door in, a stair of crumbling steps up to a door out high in the far wall */
+  B.sign(118,'A door! Stand in front of it and press {down}.');
+  B.fill(124,2,124,15,HARD).fill(145,2,145,15,HARD).door(122,2,'a').door(126,2,'a');
+  B.row(128,4,'KK').row(131,6,'KK').row(134,8,'KK').row(137,10,'KK').fill(140,11,144,11,HARD).door(142,12,'b').door(148,2,'b');
+  B.drop(135,13).coins(128,5,2).coins(131,7,2);
+  /* at the foot of the stair, a door to the store room */
+  B.door(142,2,'c').coinBox(132,2,134,3);
+  /* for Tumble: coins under a fallen lintel, too low to walk under when big */
+  B.fill(150,3,153,3,HARD).coins(150,2,4);
+  /* ledges that drop away over the last reach, a parrot above */
+  B.fall(156,3,3).fall(161,4,3).fall(166,3,3).enemy('swoop',165,10,{span:8}).coins(161,7,3);
+  B.enemy('jungleSwinger',180,9,{len:5,sp:1.7}).coins(177,3,7);
+  B.row(186,5,'?B?').enemy('ribbit',191);
+  /* for Rocko: coins on a bed of thorns */
+  B.spikes(195,197,2).coins(195,3,3).enemy('copycat',199);
+  B.goal(201);
+  /* the store room: a swing up to the shelf with the third drop */
+  w11Hut(B,224,249,16);
+  B.door(226,2,'c').coinBox(229,3,231,4).plat(234,3,3,'s',6,1.2).row(240,8,'=====').drop(242,10).coins(240,9,2).row(245,4,'?L?');
+  return B.L;
+}
+/* 11-5: Bongo's Court. Dusk, and the drums. Drums to bounce across the first reach, a string of three creepers over
+   the second, the halfway flag, a pipe down to a drum store, and a chain of flower cannons up onto the last cliff.
+   Down off it is the court itself, walled to the sky, with a gate at floor level, where Big Bongo drums. */
+function w11l5(){
+  const B=LevelBuilder(240,'jungle');
+  B.room(0,205).room(214,239,0,15,true);
+  B.ground(0,30).ground(49,80).ground(106,130).ground(147,163,7).ground(164,205);
+  B.sign(3,'Drums in the dusk... Big Bongo is near.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('snippy',18).enemy('boing',25);
+  /* drums over the river: the first drop over the middle one */
+  B.sign(28,'Drums! Land on one to bounce. Hold {jump} for more.');
+  B.bumper(33,3).bumper(37,4).bumper(41,4).bumper(45,3).drop(39,8).coins(36,7,7);
+  /* for Nutmeg: a Spikit pacing a fenced ledge of coins */
+  B.row(55,5,'?B?').row(60,7,'H====H').row(60,8,'H').row(65,8,'H').enemy('spikit',62,8).coins(61,9,4).enemy('copycat',67);
+  /* for Pogo: a branch too high to jump to */
+  B.row(70,9,'==').coins(70,10,2).enemy('jungleToucan',75,10,{rx:3}).enemy('ribbit',78);
+  /* three creepers in a string: long and slow, short and quick, long again */
+  B.vine(85,12,6,0.9,1.5).vine(93,11,5,0.9,2.0,1).vine(101,12,6,0.9,1.6,0.5).enemy('snapper',89,2,{rise:4}).enemy('snapper',97,2,{rise:4.5,phase:0.7});
+  B.checkpoint(108);
+  B.row(111,5,'?M?').warp(115,3,'out',true).sign(118,'A pipe down to the drum store...').warp(121,2,'in');
+  B.enemy('jungleSwinger',126,9,{len:5,sp:1.7});
+  /* the chain of cannons up onto the cliff, and one at the water's edge to try again */
+  B.pod(132,3,30,22).pod(139,9,35,20).pod(135,1,-35,19).enemy('snapper',142,2,{rise:4});
+  /* the second drop on a branch over the cliff top, past a Beanbeak */
+  B.row(152,9,'====').drop(153,11).enemy('jungleToucan',156,13,{rx:3}).enemy('boing',160,7);
+  /* a last power-up before the court */
+  B.row(166,6,'?M?').coins(166,3,3);
+  B.sign(168,'Big Bongo! Jump his barrels and ripples. When he hits the wall, stomp him!');
+  /* the court: a gate at floor level, the far wall up to the sky */
+  B.fill(172,5,172,15,HARD).fill(201,2,205,15,HARD);
+  B.boss(192,174,199,9,'bongo');
+  /* the drum store: crumbling steps up to the drop on top of the big drum */
+  w11Hut(B,214,239,16);
+  B.warp(216,2,'in',true).coinBox(219,3,221,4).row(222,4,'KK').row(225,7,'KK').row(228,10,'KK').drop(229,13).row(232,5,'?L?').warp(235,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* a jungle tree for the map, a fern, the temple with Big Bongo's drum on top, and the lamps by its stair */

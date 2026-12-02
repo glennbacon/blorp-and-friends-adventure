@@ -445,15 +445,94 @@ function w18l3(){
   /* the second coach: down to the gate of the graveyard */
   B.cart(183,4,3,[[6,0],[6,-2],[8,0]]).coins(190,7,4).enemy('batty',196,7,{rx:3});
   /* the mausoleum door, into the vault, and the way out of it by the gate */
-  B.fill(207,2,211,6,HARD).clear(208,2,210,4).door(209,2,'vault').door(214,2,'back',true);
+  B.fill(207,2,211,6,HARD).clear(207,2,210,4).door(209,2,'vault').door(214,2,'back',true).fill(202,2,203,4,HARD).coins(202,5,2);
   B.goal(218);
   /* the vault: coins and a stair of coffins to the third drop, and a door out by the gate */
   B.fill(238,2,241,15,GROUND).ground(242,269).fill(242,2,242,15,HARD).fill(269,2,269,15,HARD);
   B.door(245,2,'vault',true).coinBox(248,3,251,4).stairs(254,3).row(258,7,'===').coins(258,8,3).drop(260,10).row(259,12,'L').door(265,2,'back');
   return B.L;
 }
-function w18l4(){ return stubLevel('hollow')(); }
-function w18l5(){ return stubLevel('hollow')(); }
+/* 18-4: The Crooked House. Inside, by candlelight (a mild dark level): pumpkins roll down the grand staircase from a
+   hatch on the landing, a Dangle hangs in the library, and then the doors. In the hall of doors one leads round in a
+   circle, one up to a gallery with a drop, and one, with coins over it, on into the dining hall. Shelves climb to a
+   door into the attic. Then two rooms whose wrong doors send you back to the start of them: follow the coins. */
+function w18l4(){
+  const B=LevelBuilder(264,'hollow');
+  B.set('house',1).set('dark',0.45).set('lightR',5.5);
+  B.room(0,235).room(240,263,0,15,true);
+  B.ground(0,61).ground(66,235);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('hollowJack',19);
+  /* the grand staircase, pumpkins rolling down it from the hatch by the landing, and a footstool they break on */
+  B.fill(25,2,25,2,HARD).stairs(28,4).fill(32,2,50,5,HARD).fill(51,2,52,7,HARD).chute(51,6,3.6,-1);
+  B.coins(34,7,4).drop(41,9).enemy('ghost',46,9);
+  /* the library: a hole in the floorboards, a bat, and a Dangle hanging from the chandelier */
+  B.row(56,5,'?B?').enemy('batty',64,6,{rx:3}).enemy('bones',70);
+  B.row(72,10,'HHH').enemy('hollowDangle',73,9,{len:5.6});
+  /* for Pogo: a bookshelf too high to jump to */
+  B.row(78,8,'==').coins(78,9,2);
+  /* the hall of doors: one goes round in a circle, one up to the gallery, the one with coins over it goes on */
+  B.sign(83,'Some doors here lead round in circles. The right one has coins over it!');
+  B.door(86,2,'w18h1',true).door(92,2,'w18h1');
+  B.door(100,2,'w18h2').coinCol(100,5,3).door(116,2,'w18h2',true);
+  B.door(107,2,'w18h3').row(94,10,'HHHHHHH').door(95,11,'w18h3',true).coins(97,11,2).drop(99,12);
+  B.enemy('ghost',104,8);
+  B.fill(112,2,113,15,HARD);
+  /* the dining hall */
+  B.checkpoint(120).row(124,5,'?M?');
+  B.row(128,4,'======').coins(128,5,6).enemy('hollowJack',131);
+  /* shelves up to the attic door */
+  B.row(136,5,'===').row(140,8,'===').row(135,11,'====').door(137,12,'w18att').coins(140,9,3);
+  B.enemy('bones',145);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(148,150).coins(148,3,3);
+  /* for Tumble: a cache in the sideboard behind a cracked panel */
+  B.fill(153,2,157,4,HARD).clear(154,2,156,3).cracked(153,2,153,3).coinBox(154,2,156,3);
+  /* the rooms that go round in circles: the doors without coins send you back to the start */
+  B.door(159,2,'w18p3',true).door(161,2,'w18p4',true).door(164,2,'w18p1').fill(166,2,167,15,HARD);
+  B.door(170,2,'w18p1',true).door(175,2,'w18p2').coinCol(175,5,3).door(180,2,'w18p3').enemy('ghost',178,8).fill(184,2,185,15,HARD);
+  B.door(188,2,'w18p2',true).door(192,2,'w18p4').door(198,2,'w18p5').coinCol(198,5,3).enemy('hollowJack',195).fill(202,2,203,15,HARD);
+  B.door(206,2,'w18p5',true);
+  B.goal(217);
+  /* the attic: rafters, an old trunk, a life up in the roof and the third drop, and a door back down */
+  B.fill(236,2,239,15,GROUND).ground(240,263).fill(240,2,240,15,HARD).fill(263,2,263,15,HARD);
+  B.door(242,2,'w18att',true).coinBox(245,2,247,3).enemy('hollowJack',250).row(248,5,'===').row(252,8,'===').row(256,11,'===').drop(257,13).row(250,11,'I').coins(252,9,3);
+  B.door(260,2,'w18att2').door(143,2,'w18att2',true);
+  return B.L;
+}
+/* 18-5: Chapel Yard. A storm over the graveyard on the hill: strands of web to swing on over the bog, the
+   lightning showing the way, two swings in a row with a drop between them, a stack of pumpkin bumpers up to a
+   bell-cote high over the path, and the chapel's own pipe down into the yard where Count Boohoo weeps. */
+function w18l5(){
+  const B=LevelBuilder(200,'hollow');
+  B.set('yard',1).set('w18chapel',178);
+  B.room(0,151).room(156,199);
+  B.ground(0,31).ground(42,77).ground(97,151);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('bones',18).enemy('ghost',25,7);
+  /* a strand of web over the bog */
+  B.vine(36,10,6).coins(35,4,2);
+  /* a grave tower with the first drop on top, a Jack, an owl */
+  B.row(50,5,'B?B').drop(51,8).enemy('hollowJack',57).enemy('swoop',68,9,{span:9}).row(62,5,'?I?');
+  /* two swings in a row, and the second drop between them */
+  B.vine(82,10,6).vine(90,10,6,0.9,1.7,1.2).coins(81,4,2).coins(89,4,2).drop(86,11);
+  /* for Pip: coins far out over the bog */
+  B.coins(78,13,6);
+  B.checkpoint(102).row(106,5,'?M?');
+  B.row(112,10,'HHH').enemy('hollowDangle',113,9,{len:5.6}).enemy('ghost',118,7);
+  /* for Pogo: a plank too high to jump to */
+  B.row(120,8,'==').coins(120,9,2);
+  B.enemy('bones',124);
+  /* pumpkin bumpers up to the bell-cote, and the third drop under its roof */
+  B.bumper(128,3).bumper(131,6).row(133,9,'HHH').coins(133,10,3).fill(133,13,135,13,HARD).drop(134,11);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(138,140).coins(138,3,3);
+  B.sign(143,'Count Boohoo! Dodge his tears, jump his swoop, and stomp him while he sobs.');
+  B.warp(147,2,'w18yard');
+  /* the chapel yard */
+  B.fill(152,2,155,15,GROUND).ground(156,199).fill(156,2,157,15,HARD).fill(196,2,199,15,HARD);
+  B.warp(158,2,'w18yard',true);
+  B.boss(184,162,194,12,'boohoo');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:18,name:'Spooky Hollow',theme:'hollow',levels:[w18l1,w18l2,w18l3,w18l4,w18l5],

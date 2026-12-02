@@ -1,11 +1,12 @@
 /* ================= World 22: Whistlestop Canyon ================= */
 /* A desert railway strung along the rim of a red canyon: mesas and spires on the skyline, a long trestle where a train
    puffs to and fro, cactus, water towers, signal arms and telegraph poles beside the line. The world of the rail cart:
-   rides over gulches that go a very long way down, legs that dive and climb, a jump from one cart to the next, a
-   platform to hop over while the cart runs underneath. Also boost pads, hot springs, chutes of tumbleweeds, and the
-   first Fizzles, Rammies and cannons in the game. Its own creature is the Rattler, a rattlesnake that warns before it
-   strikes low. Golden morning, noon glare, an amber afternoon over a muddy river, a starless night at the depot, and
-   a red sunset for the runaway express. */
+   changing carts in mid-gulch, low signal arms to hop while the cart runs on beneath, trestles over a muddy river with
+   tumbleweeds blowing along them, switch points in the old mine worked by timed buttons, a cart ride through the
+   tunnel in the dark, and a runaway with the cannons firing. Its own creatures are the Rattler, a rattlesnake that
+   warns before it strikes low, and the Bandit Crow, which flies over a hero and drops its stolen nugget. Golden
+   morning, noon glare, an amber afternoon over a muddy river, a starless night at the depot and in the mine, and a
+   red sunset for the runaway express. */
 
 /* ---------- the tune ---------- */
 /* @song */
@@ -83,7 +84,7 @@ function w22Loco(){ const k='#2a2a32',r='#c9443a',g='#ffc928',w='#5a5a66'; retur
   [3,0,-3.4,3,3,0.8,r],[8,0,-3.4,3,3,0.8,r],[13,0,-3.4,3,3,0.8,r],[18,0,-3.4,3,3,0.8,r],[3,0,2.6,3,3,0.8,r],[8,0,2.6,3,3,0.8,r],[13,0,2.6,3,3,0.8,r],[18,0,2.6,3,3,0.8,r],[3,1.2,-3.6,15,0.5,0.2,w]]; }
 function w22Car(c){ const k='#2a2a32', d=shade(c,0.75); return [[0,3,-3,18,8,6,c],[-0.4,11,-3.4,18.8,1,6.8,d],[0,3,3,18,0.4,0.15,d],[6,4,3.05,6,6,0.15,d],[-1,2.4,-0.4,20,0.8,0.8,k],[2,0,-3.4,3,3,0.8,k],[13,0,-3.4,3,3,0.8,k],[2,0,2.6,3,3,0.8,k],[13,0,2.6,3,3,0.8,k]]; }
 function w22Puff(){ return [[-1,-1,-1,2,2,2,'#f4efe6'],[-1.4,-0.6,-0.6,2.8,1.2,1.2,'#e8e2d8']]; }
-/* a water tank built round the hard blocks Blorp can climb in 7-1: its staves front and back, and its legs behind */
+/* a water tank built round a box of hard blocks for Blorp to climb: its staves front and back, and its legs behind */
 function w22Tank(w,h){ const W8=w*8, H8=h*8, c='#9a5a2e', l='#b8743e', k='#3a3a44', b=[[-1,-1,-10,W8+2,H8+1,1.6,c],[-1,-1,8.6,W8+2,1.2,1.4,c],[-1,H8-2,8.6,W8+2,1.4,1.4,c]];
   for(let x=1;x<W8;x+=3) b.push([x,0,9.2,0.5,H8-1,0.3,l]);
   b.push([-1.4,2,-10.4,W8+2.8,0.8,21,k],[-1.4,H8-4,-10.4,W8+2.8,0.8,21,k]);
@@ -130,6 +131,35 @@ defEnemy('canyonRattler',{h:0.75,stomp:true,solo:true, init(e){ e.st=0; e.stT=0.
     if(e.st===2){ u.head.position.set(0.3+e.tl,0.22,0.05); u.neck.visible=e.tl>0.08; if(u.neck.visible){ u.neck.position.set(0.25+e.tl/2,0.18,0.05); u.neck.scale.set(e.tl,0.2,0.24); } }
     else { u.neck.visible=false; const back=e.st===1?0.1:0; u.head.position.set(0.12-back,0.58+back*0.6+Math.sin(time*2+e.x)*0.03,0.05); }
     u.tail.rotation.x=e.st===1?Math.sin(time*70)*0.5:Math.sin(time*3+e.x)*0.05; }});
+
+/* the Bandit Crow: black as a stovepipe, a red kerchief tied over its eyes, and a gold nugget in its claws */
+function w22mCrow(){ const k='#24222e',d='#16141e',l='#3c3a52',r='#d8343a',bk='#f0b030'; return [[-2,0.6,-2.6,4,3.2,5,k],[-1.5,1,2.3,3,2,0.4,l],[-1.6,3.2,0.4,3.2,2.8,3,k],[-0.6,3.7,3.4,1.2,0.9,2,bk],[-0.45,3.5,3.4,0.9,0.4,1.4,shade(bk,0.8)],
+  [-1.75,4.3,0.3,3.5,1,3.25,r],[-1.2,4.45,3.5,0.9,0.7,0.12,WHITE],[0.3,4.45,3.5,0.9,0.7,0.12,WHITE],[-0.9,4.55,3.6,0.4,0.45,0.1,INK],[0.55,4.55,3.6,0.4,0.45,0.1,INK],
+  [-0.5,4.1,-0.5,1,0.9,1,r],[-0.3,3.2,-1.3,0.6,1.2,0.5,r],[0.1,3.4,-1.2,0.5,0.9,0.5,shade(r,0.8)],[-0.4,6,0.8,0.8,0.8,1.4,d],
+  [-1.3,1.2,-4.4,2.6,0.9,2,d],[-0.9,1.5,-5.4,1.8,0.6,1.2,k],[-1,0,0.2,0.5,0.7,0.5,bk],[0.5,0,0.2,0.5,0.7,0.5,bk]]; }
+function w22mCrowWing(sx){ const d='#16141e',k='#2e2c3a',l='#4a4860'; return sx>0?[[0,-0.4,-2,3,0.8,3.8,k],[3,-0.3,-1.6,2.2,0.6,3,d],[5.2,-0.2,-1.2,1.2,0.4,2.2,d],[0.4,0.4,-1.4,2.4,0.12,2.6,l]]:[[-3,-0.4,-2,3,0.8,3.8,k],[-5.2,-0.3,-1.6,2.2,0.6,3,d],[-6.4,-0.2,-1.2,1.2,0.4,2.2,d],[-2.8,0.4,-1.4,2.4,0.12,2.6,l]]; }
+function w22mNugget(){ return [[-1.3,-1.1,-1.2,2.6,2.2,2.4,'#ffc928'],[-0.8,0.6,-0.8,1.5,0.8,1.5,'#fff09a'],[0.2,-1.2,-0.4,1.3,1.1,1.3,'#d89a1a'],[-1.5,-0.5,-0.4,0.6,0.9,0.9,'#e8b020']]; }
+
+/* ---------- the Bandit Crow ---------- */
+/* Perches in the air. When a hero passes below within eight tiles it caws and ruffles up, flies along at its own
+   height until it is over him (or gives up), hangs there shaking for a moment, and lets go of its nugget, which falls
+   straight down. Then it flies home for another. It can be stomped at any time. */
+defEnemy('canyonCrow',{w:0.8,h:0.75,stomp:true,fly:true, init(e,d){ e.ox=d.x; e.oy=d.y; e.rx=d.rx||8; e.st=0; e.stT=0.8+Math.random(); e.face=-1; },
+  mesh(){ const g=new T.Group(), u=g.userData; u.body=vmesh('w22crow',w22mCrow); u.loot=vmesh('w22nugget',w22mNugget); u.loot.position.set(0,-0.05,0.05); u.loot.scale.setScalar(0.7);
+    u.wl=vmesh('w22crowWL',()=>w22mCrowWing(-1)); u.wr=vmesh('w22crowWR',()=>w22mCrowWing(1)); u.wl.position.set(-2*S8,3.6*S8,-0.4*S8); u.wr.position.set(2*S8,3.6*S8,-0.4*S8);
+    g.add(u.body,u.loot,u.wl,u.wr); return g; },
+  tick(e,dt){ const p=player; e.stT-=dt;
+    if(e.st===0){ e.x=e.ox; e.y=e.oy+Math.sin(e.t*1.7)*0.12; e.face=p.x<e.x?-1:1;
+      if(e.stT<=0&&!p.dead&&!p.goal&&Math.abs(p.x-e.x)<8&&p.y<e.oy-1.5&&e.oy-p.y<9){ e.st=1; e.stT=0.5; if(onScreen(e)){ soundAt(e.x); sfx.caw(); } } }
+    else if(e.st===1){ e.y=e.oy+Math.max(0,Math.sin((0.5-e.stT)*12))*0.25; if(e.stT<=0){ e.st=2; e.stT=1.8; } }
+    else if(e.st===2){ const tx=clamp(p.x,e.ox-e.rx,e.ox+e.rx), dx=tx-e.x; e.face=dx<0?-1:1; e.x+=clamp(dx,-1,1)*4.4*dt; e.y=e.oy+Math.sin(e.t*5)*0.1;
+      if((Math.abs(p.x-e.x)<0.4&&p.y<e.y-1)||e.stT<=0){ e.st=3; e.stT=0.4; } }
+    else if(e.st===3){ if(e.stT<=0){ e.st=4; e.stT=0.6; if(onScreen(e)){ throwAt(e.x,e.y-0.3,0,-1,w22mNugget,'w22nugget',{g:22,r:0.32,col:'#ffd23a'}); soundAt(e.x); sfx.caw(); } } }
+    else if(e.st===4){ if(e.stT<=0) e.st=5; }
+    else { const dx=e.ox-e.x, dy=e.oy-e.y, d=Math.hypot(dx,dy); e.face=dx<0?-1:1; if(d<0.15){ e.st=0; e.stT=2.4; e.x=e.ox; e.y=e.oy; } else { e.x+=dx/d*Math.min(d/dt,3.4)*dt; e.y+=dy/d*Math.min(d/dt,3.4)*dt; } } },
+  anim(e,m,dt,time){ const u=m.userData, flap=e.st===0?Math.sin(time*2+e.ox)*0.12:Math.sin(time*(e.st===3?40:16)+e.ox)*0.7;
+    u.wl.rotation.z=flap; u.wr.rotation.z=-flap; u.loot.visible=e.st<4; m.rotation.y=e.face*1.1; m.rotation.z=e.st===3?Math.sin(time*50)*0.08:0;
+    m.position.y=e.y+(e.st===1?0.05:0); }});
 
 /* ---------- the theme ---------- */
 const w22MesaCols=['#c8643c','#d8784a','#b8553a','#e08a58'];
@@ -203,11 +233,37 @@ THEMES.canyon={ music:'canyon', air:'wind',
           for(let q=-3;q>(foot-top)*8;q-=10) bt.push([-0.25,q,-6.2,0.5,0.6,12,'#5a3a22']);
           put(S.near,bt,bx*8,top*8,0); }
         x+=leg[0]; y+=leg[1]; } }
+    /* trestle bents under the decks a level asks for: [first column, last column, row of the deck] */
+    for(const dk of Lv.decks||[]) for(let bx=dk[0]+0.5;bx<=dk[1]+0.6;bx+=1.5){ const col=Math.floor(bx); let foot=floorY;
+      for(let q=dk[2]-1;q>=0;q--) if(SOLID[Lv.tiles[q*W+col]]===1){ foot=q+1; break; }
+      const top=dk[2]; if(top-foot<0.3) continue;
+      const bt=[[-0.3,(foot-top)*8,-6.4,0.6,(top-foot)*8,0.8,'#7a4a2a'],[-0.3,(foot-top)*8,5,0.6,(top-foot)*8,0.8,'#7a4a2a']];
+      for(let q=-3;q>(foot-top)*8;q-=10) bt.push([-0.25,q,-6.2,0.5,0.6,12,'#5a3a22'],[-0.2,q-5,-6.2,0.4,5,0.4,'#6a4224']);
+      put(S.near,bt,bx*8,top*8,0); }
     /* the stations a level asks for, by the line */
     const topAt=x=>{ let y=0; while(y<Lv.H&&Lv.tiles[y*W+x]===GROUND) y++; return y; };
     for(const x of Lv.stations||[]){ const y=topAt(x), z=-4.7; put(S.near,w22dStation(),x*8,y*8,z*8); if(lit){ put(S.glow,w22dStationGlow(),x*8,y*8,z*8); lamps.push({x,y:y+1,z:z+1,col:0xffc060,power:1.6,reach:9}); } }
     /* Blorp's water tank */
     for(const t of Lv.tanks||[]) put(S.near,w22Tank(t[2],t[3]),t[0]*8,t[1]*8,0);
+    /* low signal arms over the line: the hard block is the arm, striped red and white, on a post behind the lane that
+       stands on whatever is below, with a lamp on top */
+    const footAt=(x,y)=>{ for(let q=Math.min(Lv.H-1,y-1);q>=0;q--) if(SOLID[Lv.tiles[q*W+x]]===1) return q+1; return floorY; };
+    for(const g of Lv.gantries||[]){ const x=g[0], y=g[1], f=footAt(x,y), h=(y+1.6-f)*8, gl=lit||Lv.dark?'#ff3a2a':'#ff6a4a';
+      put(S.near,[[-0.8,0,-1.2,1.6,h,1.6,'#3a3a44'],[-1.6,h,-1.6,3.2,2.4,2.4,'#2a2a30'],[-1.2,-0.6,-1.4,2.4,0.8,2,'#5a5a66']],x*8+4,f*8,-12);
+      put(S.glow,[[-0.9,h+0.6,0.85,1.8,1.4,0.12,gl]],x*8+4,f*8,-12);
+      put(S.near,[[0.2,1,0.02,1.8,6,0.3,'#e8473f'],[2.2,1,0.02,1.8,6,0.3,WHITE],[4.2,1,0.02,1.8,6,0.3,'#e8473f'],[6.2,1,0.02,1.6,6,0.3,WHITE]],x*8,y*8,8);
+      if(lit||Lv.dark) lamps.push({x:x+0.5,y:y+1.2,z:-1,col:0xff5a3a,power:1.1,reach:5}); }
+    /* the mine: a wall of dark rock behind the lane up to its roof, banded, and timber frames along it */
+    if(Lv.mine){ const x0=Lv.mine[0], x1=Lv.mine[1], roof=Lv.mine[2];
+      far.push([x0,floorY,-3.6,x1-x0+1,roof-floorY+5,1.4,'#3a2a36']);
+      for(let y=floorY+2.2;y<roof;y+=2.4) far.push([x0,y,-2.26,x1-x0+1,0.3,0.1,y%4.8<2.4?'#4a3644':'#30222e']);
+      for(let x=x0+3;x<x1-1;x+=6){ const f=footAt(x,roof); if(f<1) continue; const h=(roof-f)*8;
+        put(S.near,[[-0.8,0,-15,1.6,h,1.6,'#6a4428'],[-6,h-1.8,-15,12,1.8,1.8,'#7a4a2a'],[-5.5,h-3.4,-14.6,1.2,1.6,1.2,'#6a4428'],[4.3,h-3.4,-14.6,1.2,1.6,1.2,'#6a4428']],x*8+4,f*8,0); } }
+    /* lanterns hung in the mine on chains from the roof */
+    for(const q of Lv.lanterns||[]){ const x=q[0], y=q[1]; let top=y+1; while(top<Lv.H&&SOLID[Lv.tiles[top*W+x]]!==1) top++; const c=(top-y)*8-4;
+      put(S.near,[[-0.2,4,-0.2,0.4,c,0.4,'#3a3a44'],[-1.4,-0.6,-1.4,2.8,0.8,2.8,'#3a3a44'],[-1.4,3.2,-1.4,2.8,0.8,2.8,'#3a3a44'],[-1.4,-0.6,-1.4,0.4,4.6,0.4,'#3a3a44'],[1,-0.6,1,0.4,4.6,0.4,'#3a3a44']],x*8+4,y*8,-10);
+      put(S.glow,[[-1.1,0.2,-1.1,2.2,3,2.2,'#ffc860']],x*8+4,y*8,-10);
+      lamps.push({x:x+0.5,y:y+0.5,z:-1,col:0xffb850,power:1.5,reach:7}); }
     for(let x=-50;x<W+50;x+=18+R()*20) S.addCloud(x,12+R()*7,-50-R()*40,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',night?0:0.4),0.15+R()*0.2);
     skyDisc(TH.disc,null,night?13.5:TH.kind==='noon'?15.5:TH.kind==='sunset'?8.5:12,night?1.3:1.15);
     if(TH.kind==='noon') S.addWeather('sand',{n:160}); else if(!night) S.addWeather('dust',{n:70,cols:['#fff0c9','#ffd8a0']});
@@ -239,11 +295,166 @@ THEMES.canyon={ music:'canyon', air:'wind',
 };
 
 /* ---------- the levels ---------- */
-function w22l1(){ const B=LevelBuilder(64,'canyon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w22l2(){ const B=LevelBuilder(64,'canyon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w22l3(){ const B=LevelBuilder(64,'canyon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w22l4(){ const B=LevelBuilder(64,'canyon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w22l5(){ const B=LevelBuilder(64,'canyon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 22-1: All Change. A golden morning at the top of the line. Every gulch has a cart waiting at its edge; the second
+   and third crossings are two carts each, so the rider changes from one to the next in mid-gulch, up to a higher
+   rail, then down to a lower one that climbs a mesa. The Bandit Crow, which drops what it stole on whoever is below.
+   A pipe by the halfway flag goes down to the cellar under the station. */
+function w22l1(){
+  const B=LevelBuilder(262,'canyon');
+  B.room(0,229).room(234,261,0,15,true).set('stations',[26]);
+  B.ground(0,34).ground(53,75).ground(112,140).ground(141,148,6).ground(192,199,6).ground(200,229);
+  B.sign(5,'Whistlestop Canyon! A cart waits at every gulch: step on, and away it rolls.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('snippy',19).coins(22,4,3).enemy('dugg',30);
+  /* the first crossing: one cart, coins along the way */
+  B.cart(35,2,3,[[15,0]],4.5).coins(39,3,9);
+  /* the crow, over a drop in plain sight; for Tumble, a rock shed with a cracked door */
+  B.sign(56,'A bandit crow! It caws, flies over you and drops its loot. Keep moving.');
+  B.row(59,5,'B?B').cracked(62,2,62,3).fill(62,4,66,4,HARD).fill(66,2,66,3,HARD).coinBox(63,2,65,3);
+  B.enemy('canyonCrow',70,8).drop(70,3).enemy('canyonRattler',73);
+  /* change carts: the first runs out of rail beside the second, which waits higher up */
+  B.sign(74,'Change carts! Hop from one to the next before the rail runs out.');
+  B.cart(76,2,3,[[14,0]],4.5).cart(95,4,3,[[10,0],[4,-2]],4.5).coins(96,5,3).arc(80,6,6);
+  /* for Pip: coins far out over the gulch */
+  B.coins(103,10,4);
+  B.checkpoint(118).row(121,5,'?M?').warp(127,2,'in').warp(130,3,'out',true).enemy('canyonRattler',134);
+  /* for Blorp: a water tank on stilts, coins on top */
+  B.fill(133,7,135,9,HARD).set('tanks',[[133,7,3,3]]).coins(133,10,3);
+  B.stairs(141-4,4).enemy('dugg',145,6);
+  /* the mesa crossing: a cart along the top, then down onto a lower one that climbs to the next mesa. A drop over the
+     first, for a hop from the moving cart; for Pogo, coins higher still */
+  B.cart(149,6,3,[[18,0]],4.5).drop(157,9).coins(158,13,3);
+  B.cart(171,3,3,[[8,0],[4,3],[6,0]],4.5).enemy('canyonCrow',182,12,{rx:6});
+  B.stairs(200,4,-1).row(196,10,'?').enemy('canyonRattler',207);
+  B.goal(211);
+  /* the cellar under the station: a stack of crates with the third drop on top, and a life */
+  B.ground(234,261).fill(230,2,233,15,GROUND).fill(234,2,234,15,HARD).fill(261,2,261,15,HARD);
+  B.warp(236,2,'in',true).coinBox(240,2,242,3).fill(244,2,246,4,HARD).fill(249,2,251,7,HARD).drop(250,9).coins(244,5,3).row(253,6,'?L?').warp(257,2,'out');
+  return B.L;
+}
+/* 22-2: Signal Arms. The high line at noon, under a white sky. Low signal arms hang across the rail at a rider's
+   height: hop each one and the cart runs on beneath you. First over a trestle with the ground safe below, then over
+   the gulches, in pairs to land between and hop again, and a double arm to clear in one go. A dust devil on a mesa
+   throws you to a drop; a cracked lid in the mesa top opens on a cave. */
+function w22l2(){
+  const B=LevelBuilder(254,'canyon'), arms=[[31,5],[39,5],[70,2],[79,2],[160,2],[166,2],[173,2],[174,2],[207,2],[221,4]];
+  B.ground(0,60).ground(88,140).ground(119,140,6).ground(141,152).ground(182,199).ground(230,253,4);
+  for(const a of arms) B.fill(a[0],a[1],a[0],a[1],HARD); B.set('gantries',arms);
+  B.row(9,5,'?M?').coins(5,3,3);
+  /* the first arms, over a trestle with the ground below: a fall here only costs the ride */
+  B.sign(14,'Low signal arms! Hop over them, and the cart runs on beneath you.');
+  B.stairs(18,3).fill(21,2,23,4,HARD).cart(24,5,3,[[20,0]],4.5).fill(48,2,50,4,HARD).stairs(51,3,-1);
+  B.coins(33,6,4).drop(35,5).enemy('snippy',41).enemy('canyonRattler',57);
+  /* the first gulch, two arms over it */
+  B.cart(61,2,3,[[24,0]],4.5).coins(73,3,4).coins(82,3,2);
+  /* for Tumble: a rock shed with a cracked door */
+  B.cracked(90,2,90,3).fill(90,4,94,4,HARD).fill(94,2,94,3,HARD).coinBox(91,2,93,3);
+  B.row(97,5,'B?B').enemy('rammy',102);
+  B.checkpoint(106).row(109,5,'?M?').enemy('canyonCrow',112,9);
+  /* the mesa: a dust devil to ride up to the second drop, and a cracked lid over a cave with the third, and a pipe out */
+  B.stairs(115,4).enemy('whirl',129,6,{rx:2}).drop(129,12);
+  B.clear(124,2,138,4).cracked(134,5,135,5).coins(134,7,2).coinBox(125,2,127,3).drop(130,3).enemy('snippy',132).warp(137,1,'cv');
+  B.warp(146,2,'cv',true).enemy('canyonCrow',147,10);
+  /* the second gulch: a pair to land between, and a double arm */
+  B.cart(153,2,3,[[26,0]],5).coins(163,3,2).coins(168,3,4).coins(161,9,6);
+  /* for Pogo: a ledge too high to jump to; a hidden life over the path */
+  B.row(193,9,'===').coins(193,10,3).row(187,6,'I').enemy('swoop',190,10,{span:8});
+  /* change carts under the arms, up to the last ledge */
+  B.cart(200,2,3,[[12,0]],4.5).cart(216,4,3,[[11,0]],4.5).coins(218,5,2).coins(224,5,2);
+  B.goal(234,4);
+  return B.L;
+}
+/* 22-3: Trestle Chase. Amber afternoon in the narrows, the river below gone to mud. The line runs on trestles now,
+   high over the river: tumbleweeds blow along the decks from hatches in the water towers, carts cross where the
+   trestle has gone, and a walkway under the deck leads to a drop. After the depot island (with a cellar under a
+   cracked floor) a long stair of decks runs down to the last cart, with tumbleweeds bouncing down after you and
+   planks giving way underfoot. */
+function w22l3(){
+  const B=LevelBuilder(250,'canyon');
+  B.ground(0,23).ground(105,124,5).ground(200,249,3);
+  const decks=[[24,56,6],[79,104,6],[125,140,8],[141,152,7],[153,164,6],[165,176,5]];
+  for(const d of decks) B.fill(d[0],d[2],d[1],d[2],HARD); B.set('decks',decks);
+  B.sign(4,'Tumbleweeds blow along the trestles. Jump them, or bounce off the top!');
+  B.coins(6,3,3).row(9,5,'?M?').enemy('snippy',15).stairs(19,5);
+  /* the first deck, a hatch at the far end letting tumbleweeds out */
+  B.chute(56,10,3.4,-1).coins(29,8,5).drop(42,8).enemy('canyonCrow',36,12);
+  /* where the trestle has gone: a cart dips across. For Pogo, coins high over the dip */
+  B.cart(57,7,3,[[5,0],[5,-4],[4,0],[5,4]],4.5).coins(66,13,3);
+  /* the second deck, with a hole down to a walkway underneath: the second drop is at its far end */
+  B.clear(89,6,91,6).fill(80,2,93,2,HARD).fill(90,3,90,3,HARD).coins(84,3,4).drop(81,3);
+  B.enemy('rammy',99,7).enemy('canyonRattler',85,7);
+  /* the depot island: the halfway flag, and a cracked floor over a cellar with the third drop; a door leads out */
+  B.checkpoint(107,5).clear(108,2,114,3).cracked(111,4,112,4).drop(109,2).coins(110,2,3).door(113,2,'cel').door(118,5,'cel');
+  B.row(114,8,'?M?').enemy('canyonRattler',117,5).stairs(121,4,1,5);
+  /* the chase: a hatch behind you, decks stepping down, and planks that give way */
+  B.chute(126,12,3.4,1).row(145,7,'KKK').row(169,5,'KKK').coins(130,10,4).coins(146,9,3).coins(158,8,3).coins(170,7,3);
+  B.enemy('swoop',150,13,{span:8}).row(160,11,'L');
+  /* the last cart, over the river to the far bank */
+  B.cart(177,6,3,[[6,0],[6,-3],[8,0]],5).coins(186,8,4);
+  /* for Nutmeg: a Spikit on a ledge of coins */
+  B.row(205,7,'=====').coins(205,8,5).enemy('spikit',207,8).enemy('prickle',212,3);
+  B.goal(218,3);
+  return B.L;
+}
+/* 22-4: The Old Mine. Night at the depot, and the line runs on into the old silver mine. Switch points first: a
+   timed button swings blue rails across a pit and opens a red gate, and later a red rail vanishes under you as the
+   blue one comes across. Then a long cart ride through the tunnel in the dark, by lantern light, hopping the signal
+   arms by the glow of their lamps. A cracked floor at the far end hides a cellar. */
+function w22l4(){
+  const B=LevelBuilder(246,'canyon'), arms=[[112,2],[127,5],[140,2],[146,2],[160,5]];
+  B.set('dark',0.72).set('lightR',5.5).set('stations',[15]).set('mine',[34,214,11]);
+  B.ground(0,43).ground(53,64).ground(89,104).ground(166,245,5);
+  B.fill(34,11,214,15,GROUND).clear(125,11,129,12);
+  for(const a of arms) B.fill(a[0],a[1],a[0],a[1],HARD); B.set('gantries',arms);
+  B.set('lanterns',[[37,9],[52,9],[66,9],[82,9],[95,9],[108,9],[120,9],[134,9],[150,9],[164,9],[176,9],[190,9],[204,9]]);
+  B.coins(6,3,3).row(9,5,'?M?').enemy('canyonCrow',24,9).enemy('dugg',28);
+  /* switch points: the button lays blue rails over the pit and lifts the red gate, for a few seconds. A drop hangs
+     over the pit, up a blue step; for Zig, the pit is just narrow enough to leap at full tilt */
+  B.sign(36,'Switch points! The button swings the blue rails across, and lifts the red gate. Run!');
+  B.button(40,2,7).row(44,2,'UUUUUUUUU').row(48,5,'UU').drop(49,8).fill(56,2,56,10,RED).enemy('bones',61);
+  /* a red rail out to a little island with a button: once it is pressed, the red rail goes and the blue one comes */
+  B.row(65,2,'RRRRRRRRRR').row(75,2,'HH').button(76,3,4).row(77,2,'UUUUUUUUUUUU').drop(82,4).coins(68,3,4);
+  B.checkpoint(92).row(97,5,'?M?').enemy('bones',102);
+  /* the dark ride: dips and climbs, and arms to hop. For Pogo, coins in a notch in the roof */
+  B.cart(105,2,3,[[12,0],[4,3],[10,0],[4,-3],[14,0],[6,3],[8,0]],4.5).coins(126,12,3).coins(116,4,2).coins(136,4,3).coins(152,7,3);
+  /* the far end: a cracked floor over a cellar with the third drop, and a door out */
+  B.clear(169,2,178,3).cracked(172,4,173,4).coins(172,6,2).drop(170,2).coinBox(174,2,175,3).door(177,2,'mx').door(183,5,'mx');
+  B.enemy('volt',188,5).enemy('batty',198,9,{rx:3});
+  /* for Tumble: a nook behind a cracked wall */
+  B.cracked(193,5,193,6).fill(193,7,197,7,HARD).fill(197,5,197,6,HARD).coinBox(194,5,196,6);
+  B.row(205,8,'?L?').enemy('canyonRattler',210,5);
+  B.goal(222,5);
+  return B.L;
+}
+/* 22-5: The Runaway Express. A red sunset, and every cart on the line has slipped its brake. Faster rides, longer
+   gulches, signal arms to hop at speed, two changes of cart in mid-air, and the cannons on the mesas awake: one
+   fires after you as you ride away from it, one straight at you as you come in. A pipe at the halfway mesa drops into
+   the mail car. */
+function w22l5(){
+  const B=LevelBuilder(312,'canyon'), arms=[[40,2],[47,2],[172,6],[189,4],[195,4],[237,2],[243,2]];
+  B.room(0,279).room(284,311,0,15,true).set('stations',[15]);
+  B.ground(0,28).ground(62,84).ground(127,150).ground(204,230).ground(252,279);
+  for(const a of arms) B.fill(a[0],a[1],a[0],a[1],HARD); B.set('gantries',arms);
+  B.sign(4,'Runaway carts! They go faster now, and the cannons are awake.');
+  B.coins(6,3,3).row(9,5,'?M?').enemy('canyonRattler',22);
+  /* the first ride: two arms, a drop in plain sight, and for Pogo, coins high over it */
+  B.cart(29,2,3,[[30,0]],5.5).drop(53,2).coins(43,9,3).coins(50,3,2);
+  /* a cannon on the mesa fires at you as you come and after you as you go */
+  B.enemy('rammy',70).row(74,5,'B?B').cannon(82,2,3.2);
+  B.cart(85,2,3,[[14,0]],4.5).cart(103,5,3,[[6,0],[5,-3],[10,0]],4.5).coins(104,6,3).coins(118,3,4);
+  /* the halfway mesa: a pipe down to the mail car (it also stops a rocket), and for Nutmeg, a Spikit on a ledge */
+  B.warp(128,2,'mail').checkpoint(133).row(136,5,'?M?').row(141,6,'====').coins(141,7,4).enemy('spikit',143,7).enemy('canyonCrow',147,10);
+  /* the big runaway: up to a high rail, an arm, a drop for a hop, then down onto the next cart and under two more arms */
+  B.cart(151,2,3,[[8,0],[6,4],[12,0]],5.5).drop(167,10).cart(181,4,3,[[16,0],[4,-2]],5.5).coins(186,5,2).coins(192,5,2);
+  /* the cannon on the far mesa fires straight at the rider; for Blorp, a water tank with coins on top */
+  B.cannon(213,2,2.8).warp(216,3,'back',true).fill(220,8,222,10,HARD).set('tanks',[[220,8,3,3]]).coins(220,11,3).enemy('rammy',226);
+  /* the last ride, fast, to the depot */
+  B.cart(231,2,3,[[18,0]],6).coins(239,3,3);
+  B.goal(258);
+  /* the mail car: sacks to climb, the third drop on the top one, a life, and a pipe back */
+  B.ground(284,311).fill(280,0,283,15,GROUND).fill(284,2,284,15,HARD).fill(311,2,311,15,HARD);
+  B.warp(286,2,'mail',true).coinBox(289,2,290,3).fill(292,2,294,3,HARD).fill(296,2,298,5,HARD).fill(300,2,302,7,HARD).drop(301,9).row(297,9,'L').coins(292,4,3).warp(306,2,'back');
+  return B.L;
+}
 
 
 /* ---------- the island on the map ---------- */
