@@ -414,7 +414,7 @@ function w34l2(){
   B.enemy('glitchCursor',189,5.5,{rx:4});
   /* the Recycle Bin: pound through its lid; the third drop is inside, and a door lets you out */
   B.sign(195,'The Recycle Bin. Pound your way in! ({down} in the air)');
-  B.fill(199,2,207,6,HARD).clear(200,2,206,5).cracked(202,6,204,6).coinBox(200,2,201,3).drop(203,2).row(204,5,'I').door(206,2,'r').door(211,2,'r',true);
+  B.row(196,3,'HH').fill(199,2,207,6,HARD).clear(200,2,206,5).cracked(202,6,204,6).coinBox(200,2,201,3).drop(203,2).row(204,5,'I').door(206,2,'r').door(211,2,'r',true);
   /* for Pogo: a ledge too high to jump to */
   B.row(216,9,'==').coins(216,10,2).enemy('blob',220);
   B.goal(228);

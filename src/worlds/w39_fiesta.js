@@ -308,7 +308,49 @@ THEMES.fiesta={ music:'fiesta', air:'wind',
 /* a secret room past the hut: walled in to the top, a pipe in at the left and a pipe out at the right */
 function w39Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0,2,x0,H-1,HARD).fill(x1,2,x1,H-1,HARD); return B; }
 
-const w39l1=stubLevel('fiesta'), w39l2=stubLevel('fiesta'), w39l3=stubLevel('fiesta'), w39l4=stubLevel('fiesta'), w39l5=stubLevel('fiesta');
+/* 39-1: Dawn Ascent. The mass ascent at first light, balloons rising all round: a burner to ride up to a ledge, the
+   first pair of baskets on one rope, a deck with a sandbag hung over it, a bunting rope over the gap, two burners on
+   posts to climb from deck to deck, a Gull, a second pair of baskets up to the last deck, and a pipe down to the
+   crew's tent, where a burner lifts you to the third drop. */
+function w39l1(){
+  const B=LevelBuilder(266,'fiesta');
+  B.room(0,232).room(238,265,0,15,true);
+  B.ground(0,30).ground(36,52).ground(64,80,6).ground(84,100).ground(112,128).ground(132,133).fill(137,7,141,8,HARD).ground(146,147).ground(151,166,8).ground(170,182,4).ground(195,206,7).ground(207,232);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('blob',15);
+  /* the first burner: ride the flame up to the ledge and the first drop */
+  B.sign(18,'A burner! When it roars, stand in the flame and ride it up.');
+  B.geyser(22,2,7,4.2).row(24,9,'=====').coins(24,10,2).drop(27,10);
+  B.enemy('balloon',33,5);
+  B.row(39,5,'B?B').enemy('blob',47);
+  /* for Pogo: a rail too high to jump to */
+  B.row(43,9,'==').coins(43,10,2);
+  /* the first pair of baskets: sink in one, and jump to the other as it rises */
+  B.sign(49,'Two baskets on one rope: the one you stand in sinks and the other rises.');
+  B.scales(54,2,60,2,3,3).drop(58,8);
+  B.sign(66,'Look up! Sandbags drop on whoever passes under.',6).enemy('fiestaSandbag',72,11).coins(69,7,5);
+  B.row(76,10,'?B?');
+  B.row(87,5,'B?B').enemy('blob',91);
+  /* for Blorp: a lone post */
+  B.row(95,5,'?H?').fill(96,6,96,13,HARD).coinCol(96,14,2);
+  /* a bunting rope over the gap; for Pip, coins far out above it */
+  B.vine(106,11,7).coins(102,14,9);
+  B.checkpoint(116).row(120,5,'?M?').enemy('fiestaGull',126,9,{rx:2});
+  /* two burners on posts, from deck to deck */
+  B.geyser(132,2,8,4.4,0).coins(138,10,3);
+  B.geyser(146,2,9,4.4,2.2);
+  B.row(155,12,'B?B').enemy('fiestaGull',158,13,{rx:2.5}).enemy('fiestaSandbag',163,13);
+  B.warp(176,2,'h',false,4).enemy('blob',180,4);
+  /* the second pair of baskets, up to the last deck */
+  B.scales(185,3,191,3,3,4).coins(188,9,2);
+  B.warp(199,2,'k',true,7);
+  B.goal(212);
+  /* the crew's tent: a burner up to the third drop */
+  w39Hut(B,238,265,16);
+  B.warp(240,2,'h',true).coinBox(243,3,245,5).geyser(248,2,8,4).row(250,10,'====').drop(252,11).row(256,5,'?L?').warp(261,2,'k');
+  return B.L;
+}
+
+const w39l2=stubLevel('fiesta'), w39l3=stubLevel('fiesta'), w39l4=stubLevel('fiesta'), w39l5=stubLevel('fiesta');
 
 /* ---------- the island on the map ---------- */
 defWorld({n:39,name:'Balloon Fiesta',theme:'fiesta',levels:[w39l1,w39l2,w39l3,w39l4,w39l5],

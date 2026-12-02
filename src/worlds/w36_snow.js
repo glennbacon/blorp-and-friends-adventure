@@ -385,7 +385,7 @@ function w36l2(){
   B.coins(66,5,3).coins(84,10,3);
   /* the ridge, in a headwind */
   B.sign(99,'The wind on the ridge pushes you back. Lean into it!',10);
-  B.wind(96,10,150,15,-20,0);
+  B.wind(96,10,150,15,-12,0);
   B.checkpoint(104,10);
   B.row(108,13,'?M?');
   B.clear(113,0,116,9).coins(113,12,4).enemy('snowTobog',122,10);

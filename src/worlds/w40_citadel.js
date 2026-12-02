@@ -342,7 +342,52 @@ THEMES.citadel={ music:'citadel', air:'hum', grav:0.6,
 };
 
 /* ---------- the levels ---------- */
-const w40l1=stubLevel('citadel'), w40l2=stubLevel('citadel'), w40l3=stubLevel('citadel'), w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
+/* A walled vault beyond the end of a level, for a secret room: x0 is its left wall, and the hero comes in by a pipe. */
+function w40Vault(B,x0,x1){ const t=B.L.H-1; B.fill(x0-4,0,x0-1,t,GROUND).ground(x0,x1).fill(x0,2,x0,t,HARD).fill(x1,2,x1,t,HARD).fill(x0,t,x1,t,HARD); return B; }
+/* an asteroid: a lump of ground hanging in space, its walking surface at row y */
+function w40Rock(B,x0,x1,y){ B.fill(x0,y-2,x1,y-1,GROUND); return B; }
+
+/* 40-1: Comet Landing. The violet night at the landing field, and the first lesson: the pull is weak, so everything
+   jumps high and floats far. Asteroids to hop between, a first wide gap to take at a run, Glorps in their saucers,
+   space jellies to bounce across the void on, a Zapbot, and a high asteroid over the jellies for the hero who holds
+   jump as he bounces. A pipe past the last jelly leads into a vault of the citadel. */
+function w40l1(){
+  const B=LevelBuilder(270,'citadel',18);
+  B.room(0,239).room(244,269,0,17,true);
+  B.ground(0,30).ground(56,90).ground(101,111).ground(133,170).ground(196,239);
+  B.sign(4,'Low gravity! Every jump goes higher, and floats further.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('blob',20);
+  /* for Pogo: a ledge far overhead */
+  B.row(24,14,'===').coins(24,15,3);
+  /* the first asteroids */
+  w40Rock(B,36,41,7); w40Rock(B,47,51,10); B.coins(37,7,4).coins(48,10,3).drop(49,13);
+  B.enemy('blob',60);
+  B.sign(62,'A Glorp beams down on whoever passes under. Stomp the saucer!');
+  B.enemy('citadelSaucer',70,8,{rx:4}).row(72,5,'B?B');
+  /* for Tumble: a store with a cracked door */
+  B.fill(78,2,82,4,HARD).clear(79,2,81,3).cracked(78,2,78,3).coinBox(79,2,81,3);
+  B.sign(85,'Wide gaps out here. Hold {run} and leap!');
+  B.arc(91,8,9);
+  B.enemy('puff',106,7,{rx:3});
+  /* space jellies over the void; for Pip, coins far out over it */
+  B.sign(103,'A space jelly! Bounce on its dome. Its stingers hurt.');
+  B.enemy('citadelJelly',117,5,{ry:1}).enemy('citadelJelly',126,6,{ry:1,phase:1.5}).coins(114,13,16);
+  B.checkpoint(138);
+  B.row(142,5,'?M?').enemy('drone',152,6);
+  /* for Blorp: a lone pillar */
+  B.fill(158,2,158,13,HARD).coinCol(158,14,2).enemy('blob',164);
+  /* a string of asteroids, and a jelly under a high one: bounce with jump held to reach the drop */
+  w40Rock(B,176,178,6); w40Rock(B,184,186,9); w40Rock(B,191,193,5);
+  B.enemy('citadelJelly',180,10,{ry:0.6}).fill(179,15,181,15,HARD).drop(180,16).coins(176,6,3).coins(184,9,3);
+  B.row(198,5,'B?B').enemy('citadelSaucer',202,8,{rx:3});
+  B.warp(206,2,'v').warp(212,3,'w',true).enemy('blob',216);
+  B.goal(222);
+  /* the vault: a rock to bounce up to, and the drop above it */
+  w40Vault(B,244,269);
+  B.warp(246,2,'v',true).coinBox(250,3,252,4).enemy('citadelJelly',256,5,{ry:0.5}).row(259,12,'===').drop(260,14).coins(259,13,1).coins(261,13,1).row(263,5,'?L?').warp(266,2,'w');
+  return B.L;
+}
+const w40l2=stubLevel('citadel'), w40l3=stubLevel('citadel'), w40l4=stubLevel('citadel'), w40l5=stubLevel('citadel');
 
 /* ---------- the island on the map ---------- */
 /* the citadel's crystal spire: a stone foot, a stack of glowing prisms, and a ring of masts */
