@@ -506,7 +506,60 @@ function w36l4(){
   B.warp(243,2,'in',true).coinBox(247,3,249,4).row(250,5,'?L?').stairs(253,5).drop(257,9).coins(255,9,2).warp(263,2,'out');
   return B.L;
 }
-function w36l5(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 36-5: The Summit. Night on the last climb, every cabin lit far below: five ledges of the mountain's face walked
+   right, left, right, left and right, each with its own way up. On the first, ice and pits under a row of icicles,
+   and two lift chairs that rise and fall by turns; on the second, a bridge of crumbling snow and an updraft that blows
+   up the cliff; on the third, a chair across a chasm and two marshmallows to bounce up (the second drop for whoever
+   bounces high); on the fourth, snowballs bowling at you along the ridge, and a stair of crumbling snow; and on the
+   top, a chair, a gale, and the flag on the very peak. The summit cabin is down a pipe at the top. */
+function w36l5(){
+  const B=LevelBuilder(110,'snow',64);
+  B.room(0,79,0,63).room(84,109,0,15,true).set('lift',1);
+  B.ground(0,109).fill(0,2,1,63,GROUND).fill(78,2,83,63,GROUND).fill(84,16,109,63,GROUND);
+  /* the ledges: surfaces at 2, 14, 26, 38 and 50 */
+  B.fill(2,12,65,13,GROUND).fill(14,24,77,25,GROUND).fill(2,36,65,37,GROUND).fill(14,48,77,49,GROUND);
+  /* the foot of the face, rightward: ice and pits under icicles, a woodshed, and two lift chairs up */
+  B.sign(4,'The summit! Climb all the way to the top.');
+  B.coins(6,3,3).row(9,5,'?N?').enemy('blob',16);
+  B.clear(26,0,29,1).clear(46,0,49,1).ice(18,25).ice(30,40);
+  B.enemy('icicle',22,11).enemy('icicle',33,11).enemy('icicle',37,11).enemy('snowTobog',39);
+  /* for Pip: coins high over the first pit */
+  B.coins(26,8,4);
+  B.enemy('snowCub',52);
+  /* for Tumble: a woodshed with a cracked door */
+  B.fill(57,2,61,4,HARD).clear(58,2,60,3).cracked(61,2,61,3).coinBox(58,2,60,3);
+  B.plat(70,3,3,'y',6,0.9).plat(66,9,3,'y',6,0.9,Math.PI).coinCol(69,6,4);
+  /* the second ledge, leftward: a Tobogganeer, a crumbling bridge with the first drop over it, a hidden life, and an
+     updraft up the cliff */
+  B.coins(58,15,4).enemy('snowTobog',50,14);
+  B.clear(36,12,40,13).row(36,13,'KKKKK').drop(38,17);
+  B.enemy('snowCub',28,14).clear(20,12,23,13).row(16,17,'I');
+  B.sign(14,'The wind blows up the cliff here. Step in!',14);
+  B.wind(11,14,12,27,0,110).coinCol(11,18,5);
+  /* the third ledge, rightward: the checkpoint, a power-up, a chair across a chasm, icicles over the ice, and two
+     marshmallows up; bounce high off the second for the second drop */
+  B.checkpoint(16,26).row(20,29,'?M?');
+  B.clear(32,24,43,25).plat(32,27,3,'x',9,1).coins(35,30,6);
+  B.ice(48,64,25).enemy('snowTobog',60,26).enemy('icicle',50,35).enemy('icicle',54,35).enemy('icicle',58,35);
+  B.fill(68,25,69,25,BOUNCE).row(72,31,'JJJ').coins(72,33,3).drop(75,40);
+  /* the fourth ledge, leftward: snowballs bowling along the ridge, two gaps, icicles, spikes (for Rocko, coins on
+     them), and a stair of crumbling snow up */
+  B.enemy('snowPelter',58,38).clear(48,36,51,37).clear(28,36,31,37);
+  B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',24,47);
+  B.row(38,40,'HHHHH').spikes(39,41,41).coins(39,42,3);
+  B.chute(2,38,3.8,1).enemy('blob',20,38);
+  B.row(9,40,'KK').row(5,43,'KK').row(9,46,'KK');
+  /* the top, rightward: a chair, the gale, a shelf for Pogo, the pipe to the summit cabin, and the flag */
+  B.coins(16,51,4).clear(24,48,33,49).plat(24,51,3,'x',7,1).coins(26,54,6);
+  B.enemy('snowPelter',37,50).wind(39,50,57,58,-16,0);
+  B.row(42,56,'==').coins(42,57,2);
+  B.warp(46,2,'in',false,50).warp(52,3,'out',true,50);
+  B.goal(59,50);
+  /* the summit cabin: a marshmallow up to the third drop on a stack of logs, and a life */
+  w36Hut(B,84,109,16);
+  B.warp(86,2,'in',true).coinBox(90,3,92,4).row(94,5,'?L?').row(97,2,'J').fill(100,2,101,6,HARD).drop(100,8).coins(101,8,1).warp(105,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:36,name:'Snowcone Summit',theme:'snow',levels:[w36l1,w36l2,w36l3,w36l4,w36l5],

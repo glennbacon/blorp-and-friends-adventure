@@ -463,9 +463,9 @@ function w37l4(){
   B.row(131,8,'?M?');
   /* the hole in the ice: swim under; for Splosh, coins at the bottom */
   B.sign(137,'A hole in the ice. Swim through, and jump out!',5);
-  B.clear(140,1,151,4).water(140,1,151,4).coins(142,1,8).enemy('puffer',146,3,{rx:3}).row(154,8,'B?B').enemy('glacierFlopper',157,5);
+  B.clear(140,1,151,4).water(140,1,151,4).coins(142,2,8).enemy('puffer',146,3,{rx:3}).row(154,8,'B?B').enemy('glacierFlopper',157,5);
   /* the hot spring on a rock, up to the high berg; the second drop rides at its crest */
-  B.sign(163,'A hot spring! Ride it up, then jump off.',5);
+  B.sign(159,'A hot spring! Ride it up, then jump off.',5);
   B.geyser(166,2,8,4.2).drop(166,12).coinCol(167,6,4);
   B.ice(172,190,5).enemy('glacierFlopper',180,6).enemy('glacierFlurry',184,10,{rx:4});
   /* the far shore */
