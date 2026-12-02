@@ -320,7 +320,10 @@ function heroMark(){ const kids=$('heroes').children; for(let i=0;i<kids.length;
   $('hero-note').textContent=heroStep?'Pick a buddy to swap to in the middle of a level ('+(isTouch?'the friends button':'C')+'), or pick '+HEROES[G.hero].name+' again to go alone.':heroFor==='map'?'Change friends as often as you like: the map remembers who has cleared what.':'You can change friends on the map at any time.'; }
 function heroPeek(i){ heroAt=i; if(G.state!=='hero'||heroStep||i===G.hero||!friendHas(i)) return; setHero(i); heroMark(); sfx.uiMove(); player.squash=1.4; mapIdleT=3; }
 function pickHero(why){
-  heroFor=why; heroWas=G.hero; buddyWas=G.buddy; heroStep=0; heroAt=G.hero; G.state='hero'; heroCards(); heroMark();
+  heroFor=why; heroWas=G.hero; buddyWas=G.buddy; heroStep=0;
+  /* a new game starts with four friends, and the saved game's leader or buddy may not be one of them */
+  if(!friendHas(G.buddy)) G.buddy=-1; if(!friendHas(G.hero)) setHero(0);
+  heroAt=G.hero; G.state='hero'; heroCards(); heroMark();
   show('s-hero'); if(!isTouch){ const b=$('heroes').children[G.hero]; if(b&&b.focus){ try{ b.focus({preventScroll:true}); }catch(e){} } }
 }
 function chooseHero(i){
@@ -346,7 +349,9 @@ function showAtlas(){
 function chooseRealm(r){
   if(G.state!=='atlas'||WP.dir) return; if(!realmState(r).open){ sfx.mapNo(); return; }
   if(r===MAPREALM){ act('atlas-back'); return; }
-  sfx.mapPlay(); const to=realmOf(Math.min(G.open,LEVELS.length-1))===r?Math.min(G.open,LEVELS.length-1):r*REALM_LEVELS;
+  /* never across the rainbow bridge without the drops it asks for: the furthest marker short of it instead */
+  sfx.mapPlay(); let to=realmOf(Math.min(G.open,LEVELS.length-1))===r?Math.min(G.open,LEVELS.length-1):r*REALM_LEVELS;
+  if(to>=BRIDGE_LEVEL&&dropTotal()<BRIDGE_DROPS) to=BRIDGE_LEVEL-1;
   G.state='map'; wipeOut(()=>{ G.levelIdx=to; showMap(-1); mapBanner(REALMS[r].name+': '+REALMS[r].blurb); });
 }
 function primaryAction(){

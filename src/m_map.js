@@ -179,14 +179,17 @@ function buildIsle(r){
   for(let s=0;s<REALM_WORLDS;s++){ const n=marks[s*WORLD_STAGES+4], at=I.h[n[1]*MAP_W+n[0]], base=I.base[n[1]*MAP_W+n[0]];
     for(let dz=-3;dz<=-1;dz++) for(let dx=-1;dx<=1;dx++){ const k=(n[1]+dz)*MAP_W+n[0]+dx; I.kind[k]=MK_LAND; I.world[k]=w0+s; I.h[k]=at; I.base[k]=base; blocked.add(k); } }
   /* the gates: a cell of ground beyond the first marker and the last, which the path keeps off */
-  const G_=realmGates(r), gate=(n,dir,s)=>{ const d=MAP_DIR[dir], k=(n[1]+d[1])*MAP_W+n[0]+d[0], m=n[1]*MAP_W+n[0]; I.kind[k]=MK_LAND; I.world[k]=w0+s; I.h[k]=I.h[m]; I.base[k]=I.base[m]; blocked.add(k); return {x:n[0]+d[0],z:n[1]+d[1],dir}; };
+  /* A gate that juts out from the coast would have only the marker beside it, and tidy() would take it away; so the
+     cells either side of it are made ground too, if they are sea. They lean on the marker's own side cells. */
+  const G_=realmGates(r), gate=(n,dir,s)=>{ const d=MAP_DIR[dir], k=(n[1]+d[1])*MAP_W+n[0]+d[0], m=n[1]*MAP_W+n[0], side=[];
+    for(const j of [k,k+(d[0]?MAP_W:1),k-(d[0]?MAP_W:1)]) if(j===k||I.kind[j]===MK_SEA){ I.kind[j]=MK_LAND; I.world[j]=w0+s; I.h[j]=I.h[m]; I.base[j]=I.base[m]; if(j!==k) side.push(j); }
+    blocked.add(k); return {x:n[0]+d[0],z:n[1]+d[1],dir,side}; };
   const gates={entry:r>0?gate(marks[0],G_.entry,0):null,exit:r<REALMS.length-1?gate(marks[marks.length-1],G_.exit,REALM_WORLDS-1):null};
   B.tidy();
   const made=B.route(marks[0][0],marks[0][1],mapWays(I,marks,blocked,MAP_HINTS[r]));
   /* a lair stands level with its marker, whatever the path did to the marker's height; so does a gate */
   for(let s=0;s<REALM_WORLDS;s++){ const n=made.nodes[s*WORLD_STAGES+4]; for(let dz=-3;dz<=-1;dz++) for(let dx=-1;dx<=1;dx++) I.h[(n.z+dz)*MAP_W+n.x+dx]=n.h; }
-  if(gates.entry){ gates.entry.h=made.nodes[0].h; I.h[gates.entry.z*MAP_W+gates.entry.x]=gates.entry.h; }
-  if(gates.exit){ gates.exit.h=made.nodes[made.nodes.length-1].h; I.h[gates.exit.z*MAP_W+gates.exit.x]=gates.exit.h; }
+  for(const [g,n] of [[gates.entry,made.nodes[0]],[gates.exit,made.nodes[made.nodes.length-1]]]) if(g){ g.h=n.h; I.h[g.z*MAP_W+g.x]=g.h; for(const j of g.side) if(I.route[j]<0) I.h[j]=g.h; delete g.side; }
   return {ISLE:I,MAPNODES:made.nodes,MAPSEGS:made.segs,GATES:gates};
 }
 /* The map in use: the islands, markers and stretches of path of one realm. MAPNODES and MAPSEGS count from that realm's

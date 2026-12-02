@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-/* Proves the four heroes' own moves do what the read-me says, in numbers, and that the frost form freezes.
+/* Proves the eight friends' own moves do what the read-me says, in numbers, and so do the leap out of water, the swap
+   to the buddy, the frost and storm forms, and the ropes, doors, timed buttons and bumpers.
 
-   The game code in src/ is loaded as-is (see game.js), with three.js and the page stubbed out, and a bare test level
-   is added after the real ones: flat ground, a tall wall with nothing opposite, bricks, a cracked wall, a roof one
-   tile high, and a few monsters. Each check starts that level afresh as one hero, feeds it buttons, and measures.
+   The game code in src/ is loaded as-is (see game.js), with three.js and the page stubbed out, and three bare test
+   levels are added after the real ones. The first has flat ground, a tall wall with nothing opposite, bricks, a cracked
+   wall, a roof one tile high, and a few monsters; the second a pool, a bed of spikes and a ledge of bricks; the third
+   one of each new fixture. A plain boss of the check's own stands in for a real one. Each check starts a level afresh
+   as one hero, feeds it buttons, and measures. Any set of world files will do (ROMP_ONLY=w04 loads one).
 
      node tools/check-heroes.js
 */
@@ -26,11 +29,35 @@ const probe=function(){
     B.drop(150,3).drop(151,3).drop(152,3).goal(138);
     const L=B.L; L.name='Test'; L.world=0; L.stage=0; L.stages=1; L.label='T'; L.rooms.push({x0:0,x1:L.W,y0:0,y1:L.H}); return L;
   });
-  LABELS.push('T'); LEVEL_WORLD.push(0); G.drops.push(0); G.done.push(0);
-  /* start the test level as a hero (-1: nobody's own move), in a form, at a place */
-  function begin(hero,form,x,y){
-    G.lives=3; G.cp=false; G.bossSeen=false; G.bossDead=false; player.form=form||0; player.plain=hero<0; G.hero=Math.max(0,hero);
-    loadLevel(at,false); G.state='play'; player.x=x; player.y=y===undefined?2:y; player.face=1;
+  /* the second: a pool 8 deep with a floor under it, a bed of spikes, a ledge of bricks, a storm block, and room to run */
+  LEVELS.push(()=>{
+    const B=LevelBuilder(240,theme,24);
+    B.ground(0,239);
+    B.water(10,2,49,9);                                        /* surface at 10 */
+    B.spikes(60,66);
+    B.fill(80,6,84,6,BRICK);                                   /* a ledge of bricks to pound */
+    B.row(100,6,'T');                                          /* a storm block */
+    B.drop(230,3).drop(231,3).drop(232,3);
+    const L=B.L; L.name='Test 2'; L.world=0; L.stage=0; L.stages=1; L.label='T2'; L.rooms.push({x0:0,x1:L.W,y0:0,y1:L.H}); return L;
+  });
+  /* the third: a rope, two doors and a one-way pair, a timed button with red and blue blocks, and two bumpers */
+  LEVELS.push(()=>{
+    const B=LevelBuilder(240,theme,24);
+    B.ground(0,239);
+    B.vine(30,12,6);                                           /* its ring comes down to 6 */
+    B.door(60,2,'a').door(120,2,'a').door(130,2,'b',true).door(140,2,'b');
+    B.button(160,2,4).row(166,2,'R').row(168,2,'U');
+    B.bumper(190,5).bumper(210,2);
+    B.drop(230,3).drop(231,3).drop(232,3);
+    const L=B.L; L.name='Test 3'; L.world=0; L.stage=0; L.stages=1; L.label='T3'; L.rooms.push({x0:0,x1:L.W,y0:0,y1:L.H}); return L;
+  });
+  for(let i=0;i<3;i++){ LABELS.push('T'+i); LEVEL_WORLD.push(0); G.drops.push(0); G.done.push(0); }
+  /* a boss with nothing to it but hit points, standing still */
+  defBoss('checkBoss','Check Boss','The check boss is beaten.',{init(e,d){ bossInit(e,d); }, mesh:()=>G1('checkBoss',()=>[[-8,0,-8,16,16,16,'#ffffff']]), tick(e,dt){ if(e.inv>0) e.inv-=dt; bossMove(e,dt); }});
+  /* start a test level (0, 1 or 2) as a hero (-1: nobody's own move), in a form, at a place, with a buddy or none */
+  function begin(hero,form,x,y,lvl,buddy){
+    G.lives=3; G.cp=false; G.bossSeen=false; G.bossDead=false; player.form=form||0; player.plain=hero<0; G.hero=Math.max(0,hero); G.buddy=buddy===undefined?-1:buddy; G.friends=255;
+    loadLevel(at+(lvl||0),false); G.state='play'; player.x=x; player.y=y===undefined?2:y; player.face=1;
     input.left=input.right=input.jump=input.run=input.down=false; input.jumpBuf=0; input.runEdge=false; input.downEdge=false;
   }
   /* hold some buttons for a while: o is {dir, run, jump, down}; a press of jump or down counts once, at the start */
@@ -43,7 +70,12 @@ const probe=function(){
   return n=>eval(n);
 };
 function game(){ const g=loadGame(probe).api; return new Proxy({},{get:(_,k)=>g(k)}); }
-const BLORP=0, PIP=1, POGO=2, TUMBLE=3, NOBODY=-1;
+const live=(m,type)=>m.enemies.filter(e=>e.type===type&&!e.dead&&!e.gone);
+/* put a monster down where it is wanted, awake */
+function put(m,type,x,y,o){ const e=m.spawnEnemy(Object.assign({type,x,y:y===undefined?2:y},o||{})); e.active=true; return e; }
+const BLORP=0, PIP=1, POGO=2, TUMBLE=3, SPLOSH=4, NUTMEG=5, ROCKO=6, ZIG=7, NOBODY=-1, STORM=6;
+/* Replace some of the game's functions with ones that only note they were called. */
+function listen(m,names){ const log=[]; globalThis.__heard=log; for(const n of names) m[n+'=function(){ __heard.push("'+n+'"); }']; return log; }
 
 /* a running jump with jump held throughout: how far along the hero comes down */
 function runJump(m,hero){ m.begin(hero,0,24); m.hold(1,{dir:1,run:1}); const x0=m.player.x; m.hold(0.3,{dir:1,run:1,jump:1});
@@ -109,7 +141,8 @@ const checks=[
     m.hold(1.2,{dir:1,run:1}); assert(b.dead,'running into the ice did not smash it'); assert.strictEqual(m.player.form,5,'smashing the ice hurt');
     for(const t of ['saw','wisp','roller','clonk','balloon','whirl','kite','rang']) assert(!m.canFreeze({K:m.ETYPES[t]}),t+' can be frozen');
     for(const t of ['blob','batty','copycat','volt','flinger','dugg','springle','inky','skitter']) assert(m.canFreeze({K:m.ETYPES[t]}),t+' cannot be frozen');
-  }]
+  }],
+@@NEW@@
 ];
 
 let bad=0;
