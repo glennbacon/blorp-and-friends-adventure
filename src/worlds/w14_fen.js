@@ -347,7 +347,7 @@ function w14l3(){
   B.enemy('ribbit',42).stairs(46,5);
   /* the high bank: mud and a ring of Wisps on top; a flooded passage through it, a well at each end */
   B.clear(53,2,88,6).clear(53,7,54,7).clear(87,7,88,7).water(53,2,88,7);
-  B.fill(60,2,60,4,HARD).fill(66,5,66,6,HARD).fill(72,2,72,4,HARD).fill(78,5,78,6,HARD);
+  B.fill(60,2,60,3,HARD).fill(66,5,66,6,HARD).fill(72,2,72,3,HARD).fill(78,5,78,6,HARD);
   B.enemy('jelly',63,4,{ry:0.8}).enemy('jelly',75,3.5,{ry:0.8,sp:1.3}).drop(69,3).coins(56,3,3).coins(81,3,4);
   B.sticky(58,7,64,7).coins(58,9,7).row(70,12,'?').enemy('wisp',70,12.4,{rx:2.2,ry:2,sp:1.2}).enemy('wisp',70,12.4,{rx:2.2,ry:2,sp:1.2,phase:Math.PI/1.2});
   B.enemy('fenDozy',80,8,{rx:2}).enemy('ribbit',85,8);
@@ -357,8 +357,8 @@ function w14l3(){
   B.row(116,9,'==').coins(116,10,2);
   /* the bank to the sky: through the reeds under it, or nowhere */
   B.sign(118,'The way on is under the bank, through the flooded reeds.');
-  B.clear(121,2,150,5).water(121,2,150,5);
-  B.fill(127,2,127,3,HARD).fill(133,4,133,5,HARD).fill(139,2,139,3,HARD).fill(145,4,145,5,HARD);
+  B.clear(121,2,150,6).water(121,2,150,6);
+  B.fill(127,2,127,3,HARD).fill(133,5,133,6,HARD).fill(139,2,139,3,HARD).fill(145,5,145,6,HARD);
   B.enemy('puffer',136,3,{rx:1.5}).enemy('jelly',142,4,{ry:0.9}).coins(123,4,3).coins(129,3,3).coins(147,3,3);
   B.enemy('ribbit',158);
   /* two posts of mud to kick up between: the third drop at the top, above the lantern light */

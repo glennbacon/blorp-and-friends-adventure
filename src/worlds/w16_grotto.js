@@ -103,7 +103,7 @@ defEnemy('grottoSporeling',{w:0.8,h:0.75,stomp:true,fly:true,
    wriggles, drops down its thread to just above the floor, hangs there a moment and climbs back. Stomp it from above
    while it hangs high, or wait until it climbs. A star or a dash puts it out. */
 defEnemy('grottoWorm',{w:0.6,h:0.85,stomp:true,fly:true,glowing:true,
-  init(e,d){ e.oy=d.y; e.st=0; e.wait=0; const tx=Math.floor(d.x); let fy=Math.floor(d.y); while(fy>0&&!solidAt(tx,fy-1)&&!semiAt(tx,fy-1)) fy--; e.low=Math.min(d.y,fy+0.35);
+  init(e,d){ e.oy=d.y; e.st=0; e.wait=0; const tx=Math.floor(d.x); let fy=Math.floor(d.y); while(fy>0&&!solidAt(tx,fy-1)&&!semiAt(tx,fy-1)) fy--; e.low=Math.min(d.y,Math.max(fy+0.35,d.y-(d.drop||7)));
     let ty=Math.floor(d.y)+1; while(ty<L.H&&!solidAt(tx,ty)) ty++; e.top=ty; },
   mesh(){ const g=G1('w16Worm',w16mWorm,MAT.glow), u=g.userData; u.th=vmesh('w16Thread',w16mThread,MAT.glow); g.add(u.th); return g; },
   tick(e,dt){ const p=player;
