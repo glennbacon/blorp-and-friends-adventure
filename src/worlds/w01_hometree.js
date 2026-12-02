@@ -424,7 +424,7 @@ function w01l4(){
   const B=LevelBuilder(246,'hometree');
   B.room(0,213).room(218,245,0,15,true);
   B.set('high',1).liquid(0);
-  B.ground(0,30).ground(34,50).ground(63,80).ground(101,128).ground(149,153).ground(166,217);
+  B.ground(0,30).ground(34,50).ground(63,80).ground(101,128).ground(147,153).ground(166,217);
   B.coins(7,3,3).row(11,5,'?M?').enemy('hometreePecker',20);
   B.sign(24,'High in the boughs now. Mind the gaps!');
   /* a little gap, with the first drop over it */
