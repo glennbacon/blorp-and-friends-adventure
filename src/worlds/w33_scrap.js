@@ -3,12 +3,12 @@
    tyres, cranes swinging cars on magnets, oil drums, a compactor and its chimneys, pylons, and the sodium lamps coming
    on one by one as the sparks fly. Rust, teal and safety yellow. The pits are black oil with a rainbow glint, or the
    glow of the furnace.
-   It is the first world to show Volt, lasers, Zapbots, red and blue blocks on a switch and on the beat, Clonk the
-   crusher and sticky tar; and everywhere there are belts, which are the yard's rhythm, with chutes rolling drums, boost
-   pads, carts on gantries, flame jets, bouncy tyres and levels that go dark. Its own creatures are the Rivet Rat, who
-   scurries and stops and darts; Torchbot, a welding robot who stops to weld whatever is in front of him; and Magnet
-   Mag, a crane's magnet swinging on its cable, whose top is safe to bounce on. The last level is the compactor itself:
-   a climb with the oil rising behind and the belts running the wrong way. */
+   The yard runs on its machines: lines of crushers hung from girders, crane magnets carrying ledges over the oil, belts
+   that run the wrong way over the pits, laser grids that answer to switches and timed buttons, a stack of crushed cars
+   to climb, and the furnace itself, filling with molten scrap. Its own creatures are the Rivet Rat, who scurries and
+   stops and darts; Torchbot, a welding robot who stops to weld whatever is in front of him; and Magnet Mag, a crane's
+   magnet swinging on its cable, whose top is safe to bounce on. Clonk is dressed here as a hydraulic press, Zapbots
+   in safety yellow, and the chutes roll oil drums. */
 
 /* ---------- the tune ---------- */
 /* @song */
@@ -104,6 +104,17 @@ BOUNCE_LOOKS.scrapTyre=(g,part,c)=>{
 function w33mZapbot(){ return mDrone('#e8a92a','#9a6a10','#ffe08a').concat([[-3.9,2.6,-1,0.4,1.6,2,'#3f8f8c'],[3.5,2.6,-1,0.4,1.6,2,'#3f8f8c'],[-2.6,4.2,2.4,1.6,0.6,0.2,'#b5562e']]); }
 function w33mDrumRoll(){ const c='#3f8f8c',d='#2a5a58'; return [[-3,-3.6,-3.4,6,7.2,6.8,c],[-3.6,-3,-3.4,7.2,6,6.8,c],[-3.8,-3.8,-3.7,7.6,7.6,0.9,d],[-3.8,-3.8,2.8,7.6,7.6,0.9,d],[-3.8,-3.8,-0.5,7.6,7.6,0.9,d],
   [-1.6,-1.6,3.7,3.2,3.2,0.15,'#f2b632'],[-0.5,-0.5,3.85,1,1,0.15,'#1c1a20'],[1.6,1.8,3.7,1,1,0.3,'#c9d2dc']]; }
+/* Clonk as a hydraulic press: a steel ram with a jaw of teeth, hazard paint, two warning lamps, and its piston going up
+   into the girder it hangs from (it shows as the ram comes down) */
+function w33mCrusher(){ const st='#6a6e78',l='#9aa2ac',d='#3a3f48',y='#f2b632',k='#1c1a20', b=[[-8,2.4,-5,16,11.6,10,st],[-8,14,-5,16,2,10,l],[-8.4,0.6,-5.4,16.8,1.8,10.8,d],
+  [-8,5,5,16,3,0.2,y],[-6.6,10,5,2.2,2.2,0.3,'#ff3b2e'],[4.4,10,5,2.2,2.2,0.3,'#ff3b2e'],[-1.5,10.4,5,3,1.4,0.2,d],[-3,16,-3,6,2,6,d],[-2,18,-2,4,40,4,'#c9d2dc'],[-2.1,18,1.95,0.6,40,0.2,'#8a94a0']];
+  for(let i=0;i<4;i++) b.push([-7+i*4,5,5.15,2,3,0.1,k]);
+  for(let x=-7.6;x<7;x+=3.8) b.push([x,-0.8,-4,2.2,1.4,8,'#c9d2dc']);
+  return b; }
+/* a crane's rig for a moving ledge, in tiles from the ledge's left end: a chain at each end up to a spreader, the
+   magnet holding the spreader, and the cable going up out of sight */
+function w33RigM(w){ const k='#2a2c34',r='#c9302a'; return [[0.15,0,-1.08,0.14,2.6,0.14,k],[w-0.29,0,-1.08,0.14,2.6,0.14,k],[0,2.6,-1.15,w,0.22,0.3,'#4a4e58'],
+  [w/2-0.9,2.82,-1.3,1.8,0.2,0.6,'#c9d2dc'],[w/2-0.85,3.02,-1.3,1.7,0.6,0.6,r],[w/2-0.25,3.62,-1.1,0.5,0.3,0.2,'#f2b632'],[w/2-0.06,3.62,-1.06,0.12,30,0.12,k]]; }
 
 /* The Rivet Rat: grey, pink-eared, a collar of rivets down its back. Seen from the side, nose to the right. */
 function w33mRat(){ const c='#8a7a72',d='#5a4c48',p='#ff9aa8',s='#c9d2dc'; return scaled([
@@ -178,7 +189,8 @@ THEMES.scrap={ music:'scrap', air:'hum',
   sticky:['#231d24','#4a3f4c','#0f0c10'], stickyCol:'#1a141c',
   laser:'#ff3b2e', crack:['#9a9088','#c4bab0','#6a625c'], cart:['#e8a92a','#ffe08a','#2a2a30'], rail:['#6a7078','#4a3a2e'], rollerCol:'#3f8f8c', heapCol:'#6a5a4a',
   disc:['#ffd27a','#fff0c0','#e0782a'], bloom:0.95, hi:0.18, rays:0.35, sat:1.08, grade:{shadow:[0.95,0.97,1.06],high:[1.07,1.0,0.92]},
-  skins:{drone:w33mZapbot, roller:w33mDrumRoll},
+  skins:{drone:w33mZapbot, roller:w33mDrumRoll, clonk:w33mCrusher},
+  rope:['#4a4e58','#2a2c34','#c9302a'], bumper:['#c9302a','#f2b632','#ffffff'], door:['#4a4e58','#b5562e','#f2b632'],
   looks:[null,
     /* knocking-off time: the sun going down red behind the cranes */
     {sky:['#3e4f8f','#e07a6a','#ffc27a'],skyMid:0.52,fog:0xd88a74,sunCol:0xffb080,hemiSky:0xffd8c0,hemiGround:0x8a5a5a,glowCol:0xff8a40,sunGlow:1,sunDir:[-0.65,0.42,0.5],
@@ -194,7 +206,7 @@ THEMES.scrap={ music:'scrap', air:'hum',
     /* inside the compactor: smoke, furnace light from below, and the walls of crushed cars going up and up */
     {sky:['#1a0a0a','#6a2a1a','#ff7a2e'],skyMid:0.6,fog:0x6a2a1e,fogNear:12,fogFar:110,hemiSky:0xffb080,hemiGround:0xff6a2a,hemiI:0.66,sunI:0.5,sunCol:0xffa060,glowCol:0xff7a2e,
       sunGlow:0.5,stars:0,cloud:0.55,cloudCol:'#8a3a2a',cloudShade:'#2a0a0a',cloudY:0.78,disc:null,rays:0,haze:0.0012,lit:true,furnace:true,
-      liquid:{kind:'oil',a:'#120a0a',b:'#ff7a2e',op:1,far:60,mirror:0.5,glint:'#ffb02e',flow:0.3},grade:{shadow:[1.04,0.94,0.98],high:[1.08,1.0,0.9]}}],
+      liquid:{kind:'slag',a:'#ff5a1f',b:'#ffd23e',op:1,mask:0.7,glint:'#fff2c0',flow:0.35},grade:{shadow:[1.04,0.94,0.98],high:[1.08,1.0,0.9]}}],
   /* the far view: heaps on the skyline and pylons striding across it, the compactor plant and its chimneys smoking,
      cranes swinging cars on their magnets, car stacks along the yard, gulls, and sparks
      flying from welders at work somewhere behind */
@@ -249,6 +261,9 @@ THEMES.scrap={ music:'scrap', air:'hum',
     if(!night&&!furnace) for(let i=0;i<Math.ceil(W/60);i++){ const g=new T.Group(), wl=new T.Mesh(geo('w33GullL',()=>w33GullWingM(-1)),MAT.vox), wr=new T.Mesh(geo('w33GullR',()=>w33GullWingM(1)),MAT.vox);
       g.add(new T.Mesh(geo('w33Gull',w33GullM),MAT.vox),wl,wr); const x0=R()*W, y0=11+R()*5, z=-14-R()*14, ph=R()*9, rr=4+R()*5; g.position.set(x0,y0,z); world.add(g);
       critters.push({tick(dt,time){ const a=time*0.4+ph; g.position.x=x0+Math.cos(a)*rr; g.position.y=y0+Math.sin(a*2)*0.6; g.rotation.y=Math.sin(a)>0?Math.PI:0; const f=Math.sin(time*7+ph)*0.6; wl.rotation.z=f; wr.rotation.z=-f; }}); }
+    /* every ledge that slides, rises or circles hangs from a crane's magnet: the rig follows its ledge */
+    for(const d of LV.plats||[]) if(d.axis==='x'||d.axis==='y'||d.axis==='c'){ const m=new T.Mesh(geo('w33Rig'+d.w,()=>w33RigM(d.w),1),MAT.vox); m.position.set(d.x,d.y,0); world.add(m); let pl=null;
+      critters.push({tick(){ if(!pl) pl=plats.find(q=>q.ox===d.x&&q.oy===d.y&&q.w===d.w)||null; if(pl) m.position.set(pl.x,pl.y,0); }}); }
     if(TH.disc) skyDisc(TH.disc,null,13.5);
     for(let x=-50;x<W+50;x+=16+R()*16) S.addCloud(x,12+R()*7,-40-R()*40,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.3));
     /* dust in the air, and sparks */
@@ -455,7 +470,47 @@ function w33l4(){
   B.goal(30,48);
   return B.L;
 }
-function w33l5(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 33-5: Meltdown. Inside the furnace, and its doors have shut: molten scrap wells up out of the pits behind, flooding
+   the furnace floor, then the first shelf, then the second, so the first half is a race up shelf after shelf, past a
+   crusher over a belt running backward and a Torchbot's torch. Over the halfway flag the melt has stopped rising, and
+   the furnace is all embers leaping from the pits, a chute rolling drums down a heap of slag, belt islands that run
+   back toward the melt, and a crane ledge over the last pit. Drops: over the first shelf; high over a tyre on the heap;
+   in the cooling room down the pipe. For Pogo, a girder seven up; for Rocko, coins on spikes; for Pip, coins far out
+   over the last pit. */
+function w33l5(){
+  const B=LevelBuilder(266,'scrap',26);
+  B.room(0,240,0,25).room(242,265,0,25,true).rise(0.3,9,5);
+  B.ground(0,26).ground(30,58,5).ground(62,84,8).ground(88,103,11).ground(110,143,11).ground(144,152,15).ground(175,185,12).ground(200,240,12);
+  B.sign(4,'The furnace is filling up! Climb, and keep climbing!');
+  B.row(8,5,'?M?').enemy('scrapRat',17);
+  /* the first shelf: a crusher over a belt that runs back toward the melt */
+  B.conveyor(36,48,4,-1).fill(39,12,45,12,HARD).enemy('clonk',42,9).coins(38,6,3).drop(50,8).enemy('scrapRat',54,5);
+  /* the second shelf: a Torchbot and a flame jet */
+  B.enemy('scrapWelder',70,8).jet(78,8,3,3).coins(75,9,2);
+  B.checkpoint(93,11).row(97,14,'?M?');
+  /* for Pogo: a girder seven up */
+  B.row(100,17,'===').coins(100,18,3);
+  /* an ember leaping from the pit */
+  B.enemy('ember',106,2,{rise:11,gap:1.8}).arc(103,13,7);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(113,115,11).coins(113,12,3);
+  B.enemy('scrapWelder',118,11);
+  B.warp(122,2,'in',false,11).row(127,14,'B?B').warp(132,2,'out',true,11);
+  /* a heap of slag with a chute at the top rolling drums down it, and a tyre on the top */
+  B.ground(138,143,13).chute(146,15,3.4,-1).fill(150,14,150,14,BOUNCE).coinCol(150,17,3).drop(150,22);
+  /* belt islands, every one running back toward the melt */
+  B.row(156,13,'<<<').row(162,14,'<<<<').row(169,13,'<<<').coins(162,16,4).enemy('ember',159,2,{rise:12,gap:2.2,phase:1});
+  B.enemy('scrapRat',181,12);
+  /* the crane ledge over the last pit; for Pip, coins far out over it */
+  B.plat(187,12,3,'x',9,1).coins(188,18,8);
+  B.enemy('scrapMagnet',208,12.5,{len:7,amp:0.6,sp:1.2}).row(214,16,'?B?');
+  B.goal(220,12);
+  /* the cooling room down the pipe */
+  B.fill(241,0,265,11,GROUND).fill(241,12,242,25,HARD).fill(265,12,265,25,HARD);
+  B.warp(245,2,'in',true,12).warp(261,2,'out',false,12);
+  B.fill(250,12,255,14,HARD).fill(251,15,254,18,HARD).drop(252,20).coinBox(256,12,258,13).row(247,16,'?L?').enemy('scrapRat',258,12);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the great crane: a lattice mast on a plinth, its cab and jib, a counterweight, and a chimney beside it */

@@ -322,7 +322,7 @@ function w35l1(){
   /* the second awning, up to the tallest roof */
   B.fill(170,4,172,4,HARD).row(170,5,'JJ').enemy('fizzle',180,10).row(183,14,'?B?').enemy('neonPigeon',190,14,{rx:2});
   /* the second line, down off the tallest roof */
-  B.vine(201,17,6).coins(198,16,8);
+  B.vine(201,15,5).coins(198,14,8);
   B.enemy('shellby',215,7).row(218,11,'?');
   B.warp(213,2,'in',false,7).warp(228,2,'out',true);
   B.goal(234);
@@ -332,11 +332,160 @@ function w35l1(){
   B.wind(272,2,273,9,0,125).coinCol(272,4,5).row(274,8,'====').coins(274,9,2).drop(276,9);
   return B.L;
 }
-function w35l2(){ const B=LevelBuilder(64,'neon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w35l3(){ const B=LevelBuilder(64,'neon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w35l4(){ const B=LevelBuilder(64,'neon'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w35l5(){ const B=LevelBuilder(80,'neon'); B.liquid(0.7); B.ground(0,79).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?');
-  B.fill(44,5,44,15,HARD).fill(75,2,79,15,HARD); B.boss(68,46,74,15,'wokbot'); return B.L; }
+/* 35-2: The Lift Shaft. Deep night. In at the foot of a tower and up its empty lift shaft: a lift, a steam vent that
+   blows in turns across an alarm beam, a second lift to the roof. Up there the wind and a cracked skylight over the
+   tower's strongroom; then down over the canal by old signs that crumble underfoot, with a storm cloud overhead, and
+   across the next street on steam vents standing in the water. Beams shine up out of the last roof. */
+function w35l2(){
+  const B=LevelBuilder(250,'neon',26);
+  B.liquid(0.7);
+  B.ground(0,40).ground(46,76).ground(77,112,21).ground(138,160,6).fill(165,0,166,2,HARD).ground(171,190,10).ground(197,249);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('neonBun',18);
+  /* for Blorp: a lone aerial mast with coins on top */
+  B.fill(26,2,26,10,HARD).coinCol(26,11,3);
+  B.enemy('drone',35,5,{ry:2}).arc(40,4,6);
+  B.row(50,5,'B?B').enemy('fizzle',55);
+  /* the shaft: in at the foot, up by a lift to the landing, by the vent past the beam, and by the second lift to the roof */
+  B.sign(58,'The lift shaft. Ride up, and mind the alarm beam across the middle.');
+  B.fill(62,6,62,25,HARD);
+  B.plat(63,2,3,'y',8,0.9).fill(67,8,76,8,HARD).coins(68,3,8).enemy('neonBun',72).drop(70,10);
+  B.geyser(73,9,7,4.5).coinCol(73,11,3);
+  B.laser(76,12,'l',13,3.2,0,{duty:0.4});
+  B.fill(63,15,70,15,HARD).coins(64,16,3);
+  B.plat(74,16,3,'y',6,0.8);
+  /* for Pogo: a ledge high in the shaft */
+  B.row(63,22,'==').coins(63,23,2);
+  /* the roof: the checkpoint, and a cracked skylight over the strongroom (a pipe takes you out again) */
+  B.checkpoint(82,21).row(86,24,'?M?').enemy('drone',95,23,{ry:1.5});
+  B.clear(96,15,104,19).cracked(98,20,100,20).coins(97,15,2).drop(100,16).warp(102,2,'up',false,15).warp(107,2,'up',true,21);
+  B.enemy('neonPigeon',110,24,{rx:2});
+  /* down over the canal by crumbling signs, a storm cloud overhead; for Pip, coins far out over it */
+  B.sign(110,'These old signs crumble underfoot. Keep moving!',21);
+  B.row(115,18,'KKK').row(120,15,'KKK').row(125,12,'KKK').row(130,9,'KKK').coins(115,19,3).coins(120,16,3).coins(125,13,3).coins(130,10,3);
+  B.enemy('zappy',124,22,{rx:6}).coins(118,22,12);
+  B.row(143,9,'?B?').enemy('neonBun',148,6).enemy('neonPigeon',154,11,{rx:2.5});
+  /* steam vents in the canal: wait on the post for the steam, ride it up, jump for the roof (or for the drop) */
+  B.sign(157,'Steam vents! Stand on the spout and ride the steam.',6);
+  B.geyser(165,3,8,4).drop(165,14);
+  B.row(174,13,'?L?').enemy('drone',181,12.5,{ry:1.5}).enemy('fizzle',186,10);
+  /* for Pogo: a ledge seven up */
+  B.row(188,16,'==').coins(188,17,2);
+  B.arc(191,11,6);
+  B.row(201,5,'B?B').enemy('neonBun',205);
+  /* beams up out of the last roof, out of step in pairs */
+  B.laser(210,2,'u',6,3.2,0).laser(214,2,'u',6,3.2,1.6).laser(218,2,'u',6,3.2,0).coins(211,3,3).coins(215,3,3);
+  B.goal(226);
+  return B.L;
+}
+/* 35-3: The Sign District. Magenta haze. Every sign in the district flickers to one beat, the red ones lit while the
+   blue ones are dark and then the other way about, and the alarm beams keep the same time: the signs are the only way
+   over the canal, so cross by hopping from colour to colour as they change. A grid of red and blue beams, a stack of
+   signs to climb on the beat for a drop, a long crossing of eight signs in a row, and a pipe down to a sign-maker's
+   workshop. */
+function w35l3(){
+  const B=LevelBuilder(256,'neon');
+  B.liquid(0.7).beat(2.4).room(0,225).room(230,255,0,15,true);
+  B.ground(0,31).ground(58,95).ground(110,150).ground(186,229);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('neonPigeon',18,7,{rx:2.5}).enemy('neonBun',24);
+  /* the first crossing: up and down by signs of both colours; the drop over the middle one */
+  B.sign(27,'The signs flicker to a beat: red, then blue. Three ticks warn of each change. Hop to the colour coming on!');
+  B.row(33,3,'RRR').row(37,4,'UUU').row(41,5,'RRR').row(45,6,'UUU').row(49,5,'RRR').row(53,4,'UUU').drop(46,9);
+  B.row(62,5,'B?B').enemy('drone',67,4.5,{ry:2});
+  /* a grid of beams under a gantry, red and blue by turns: wait between them */
+  B.sign(68,'Red beams fire while the red signs are lit, blue ones while the blue are.');
+  B.fill(70,7,84,7,HARD).laser(72,7,'d',5,0,0,{sw:'red'}).laser(75,7,'d',5,0,0,{sw:'blue'}).laser(78,7,'d',5,0,0,{sw:'red'}).laser(81,7,'d',5,0,0,{sw:'blue'});
+  B.coins(73,2,2).coins(76,2,2).coins(79,2,2);
+  /* for Tumble: a cracked door in a shed */
+  B.fill(87,2,91,4,HARD).clear(88,2,90,3).cracked(87,2,87,3).coinBox(88,2,90,3);
+  B.enemy('neonBun',93,5);
+  /* the second crossing, a pigeon in the way */
+  B.row(98,3,'UU').row(102,5,'RR').row(106,3,'UU').enemy('neonPigeon',103,9,{rx:2});
+  B.checkpoint(114);
+  B.row(118,5,'?M?').enemy('shellby',124);
+  /* for Pogo: a ledge seven up */
+  B.row(128,8,'==').coins(128,9,2);
+  /* a stack of signs to climb on the beat, to the drop at the top */
+  B.row(136,4,'RRR').row(140,7,'UUU').row(136,10,'RRR').row(140,13,'UUU').drop(141,14).coins(137,5,3).coins(137,11,3);
+  /* for Nutmeg: a Spikit pacing a ledge of coins */
+  B.row(144,6,'HHHHH').enemy('spikit',146,7).coins(144,7,5);
+  /* the long crossing: eight signs in a row, red and blue by turns; for Pip, coins far up over the canal */
+  B.sign(148,'A long way over. Keep hopping on the beat!');
+  ['RRR','UUU','RRR','UUU','RRR','UUU','RRR','UUU'].forEach((s,i)=>B.row(153+i*4,i<2||i>5?3:4,s));
+  B.coins(156,11,24).enemy('zappy',168,12,{rx:6});
+  B.row(190,5,'B?B').enemy('drone',196,4.5,{ry:2});
+  B.warp(199,2,'in').enemy('neonBun',204).warp(208,3,'out',true);
+  B.goal(211);
+  /* the workshop: coins, a life, and a stair of signs on the beat to the third drop */
+  B.fill(226,2,229,15,GROUND).ground(230,255).fill(230,2,230,15,HARD).fill(255,2,255,15,HARD);
+  B.warp(232,2,'in',true).warp(251,2,'out').coinBox(236,3,239,4).row(237,6,'?L?');
+  B.row(241,4,'RR').row(244,7,'UU').row(241,10,'RR').row(245,10,'===').drop(247,11);
+  return B.L;
+}
+/* 35-4: The Noodle Express. A storm over the city, and the noodle-delivery carts still running on their cables from
+   roof to roof. Ride three of them: over the canal under a storm cloud, down through a dip and up again past pigeons,
+   and last of all up a long climb to the highest roofs. Between rides, a washing line to swing on, cannons on the
+   roofs, steam vents, and a gantry with a drop on it for whoever rides the steam high enough. */
+function w35l4(){
+  const B=LevelBuilder(262,'neon');
+  B.liquid(0.7);
+  B.ground(0,28).ground(66,83).ground(84,90,5).ground(104,125,6).ground(167,200).ground(226,261,10);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('neonBun',20);
+  /* the first cart: over the canal, a storm cloud dropping bolts overhead */
+  B.sign(23,'A noodle cart! Step aboard and it runs along its cable.');
+  B.cart(29,2,3,[[6,0],[6,4],[10,0],[6,-4],[6,0]]).coins(40,9,3).drop(48,10).coins(55,9,3);
+  B.enemy('zappy',45,13,{rx:7});
+  B.row(70,5,'B?B').enemy('drone',76,4.5,{ry:2}).enemy('neonBun',80);
+  /* the washing line between the roofs; for Pip, coins far out over it */
+  B.vine(96,13,6).coins(93,13,8);
+  B.checkpoint(108,6);
+  B.row(112,9,'?M?').enemy('shellby',117,6).cannon(124,6,3.4);
+  /* for Pogo: a ledge seven up */
+  B.row(120,12,'==').coins(120,13,2);
+  /* the second cart: down through a dip and up again, pigeons along the way; a drop over the dip for a well-timed jump */
+  B.cart(126,6,3,[[8,0],[8,-4],[8,0],[8,4],[6,0]]).enemy('neonPigeon',138,9,{rx:2}).enemy('neonPigeon',152,11,{rx:2.5}).drop(147,8).coins(143,6,3);
+  B.ground(164,166,6).row(172,5,'?L?').enemy('neonBun',176).cannon(182,2,3.2,1);
+  /* a steam vent on the roof rides up to a gantry, and a drop, high over the way */
+  B.geyser(184,2,9,4.5).row(186,11,'====').drop(188,12).coins(186,12,2);
+  /* the last cart: up the long climb to the highest roofs */
+  B.cart(201,2,3,[[6,0],[8,8],[8,0]]).enemy('drone',214,13,{ry:1.5}).coins(208,6,3);
+  B.enemy('neonBun',230,10).row(228,13,'B?B');
+  B.goal(234,10);
+  return B.L;
+}
+/* 35-5: Wokbot's Kitchen. The roof of the noodle tower, lit orange by the burners. The way in is the kitchen's own:
+   burners that flare in turn, the long belt of the noodle line running the wrong way with steambuns riding it, a
+   serving hatch that slides over the canal, a steam vent up to the pass, a pantry with a cracked lid, and the alarm
+   beams over the cold store. Then the kitchen itself, walled to the sky, with a gate at floor level: Wokbot 3000 is
+   cooking. */
+function w35l5(){
+  const B=LevelBuilder(186,'neon');
+  B.liquid(0.7);
+  B.ground(0,34).ground(40,68).ground(81,98).ground(99,116,6).ground(117,185);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('neonBun',16);
+  /* burners in turn */
+  B.sign(19,'The burners flare in turn. Wait for each flame to drop.');
+  B.jet(23,2,3,3).jet(27,2,3,3,1).jet(31,2,3,3,2).coins(24,3,3).coins(28,3,3);
+  /* the noodle line: a belt the wrong way, buns riding it, burners in it, a drop over the middle */
+  B.conveyor(41,64,1,-1).enemy('neonBun',50).enemy('neonBun',60).jet(46,2,3,3.2).jet(55,2,3,3.2,1.6).row(50,6,'B?B').drop(51,9);
+  /* for Pogo: a shelf high over the line */
+  B.row(58,10,'==').coins(58,11,2);
+  /* the serving hatch over the canal */
+  B.plat(70,2,3,'x',6,1.2).coins(72,5,3).enemy('neonPigeon',76,8,{rx:2});
+  B.row(85,5,'?L?').enemy('drone',90,4.5,{ry:2});
+  /* the steam vent up to the pass; ride it higher for the drop */
+  B.geyser(96,2,9,4).drop(96,13);
+  B.checkpoint(103,6).row(107,9,'?M?').enemy('neonBun',111,6);
+  /* the pantry: pound its cracked lid for the drop inside */
+  B.fill(119,2,123,4,HARD).clear(120,2,122,3).cracked(120,4,122,4).coins(120,2,2).drop(122,2);
+  /* the cold store's alarm beams, in a wave */
+  B.fill(126,7,140,7,HARD).laser(128,7,'d',5,3.6,0,{duty:0.4}).laser(132,7,'d',5,3.6,2.4,{duty:0.4}).laser(136,7,'d',5,3.6,1.2,{duty:0.4}).coins(129,3,2).coins(133,3,2);
+  B.row(142,5,'?M?');
+  B.sign(145,'Wokbot 3000! Jump his beam. When he stops to let off steam, stomp his head!');
+  /* the kitchen: a gate in the wall at floor level, the far wall up to the sky */
+  B.fill(150,5,150,15,HARD).fill(180,2,185,15,HARD);
+  B.boss(172,152,179,15,'wokbot');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 function w35MapTowerM(h,c){ const d=shade(c,0.78); return [[-2.6,0,-2.6,5.2,h,5.2,c],[-3,h,-3,6,0.6,6,d],[-0.3,h+0.6,-0.3,0.6,3,0.6,'#6f7bb0'],[0.8,h+0.6,-1.8,1.6,1.1,1.6,d]]; }

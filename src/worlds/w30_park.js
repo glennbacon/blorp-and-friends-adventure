@@ -271,6 +271,14 @@ THEMES.park={ music:'park', air:'crowd',
           if(G.state==='play'&&quiet<=0&&Math.random()<0.5){ quiet=4; sfx.firework(); } }
         for(let i=pend.length-1;i>=0;i--){ const p=pend[i]; p.t-=dt; if(p.t>0) continue; pend.splice(i,1);
           for(let k=0;k<22;k++){ const a=k/22*6.2832, v=5+Math.random()*2; spawnPart(p.x,p.y,p.z,k%5?p.c:'#ffffff',Math.cos(a)*v,Math.sin(a)*v,(Math.random()-0.5)*2,1.1+Math.random()*0.5,0.75,2.5,true,{drag:1.3,spin:0}); } } }}); }
+    /* inside the hall of mirrors: a wall of tall mirrors in gilt frames close behind the lane, each pane showing a
+       little of the light, with bulbs along the frames' tops and a lamp here and there */
+    if(S.L.hall){ const h0=S.L.hall[0], h1=S.L.hall[1]+1, z=-3.2;
+      far.push([h0,sea-1,z-0.6,h1-h0,19,0.6,'#3a2350'],[h0,14.6,z,h1-h0,1.4,0.8,'#c98a00'],[h0,sea-1,z,h1-h0,2.2,0.8,'#5a3a6a']);
+      for(let x=h0+0.6;x<h1-2.4;x+=3.2){ far.push([x,3.2,z,2.6,0.3,0.5,'#ffc928'],[x,12,z,2.6,0.35,0.5,'#ffc928'],[x,3.2,z,0.3,9.1,0.5,'#ffc928'],[x+2.3,3.2,z,0.3,9.1,0.5,'#ffc928'],[x+1,12.3,z,0.6,0.7,0.5,'#ffe14d']);
+        const t=pick(R,['#b8c8f0','#c9b8f0','#a8d8e8','#d8c0e0']); gf.push([x+0.3,3.5,z+0.1,2,8.5,0.1,mixc(t,'#2a2050',0.55)],[x+0.5+R()*0.6,5+R()*4,z+0.22,0.35,2.2,0.05,mixc(t,'#ffffff',0.5)]);
+        gf.push([x+1.15,13.2,z+0.4,0.3,0.3,0.2,w30BulbCols[((x|0))%5]]); }
+      for(let x=h0+6;x<h1;x+=12) lamps.push({x,y:9,z:-1.6,col:0xd9c8ff,power:1.1,reach:9}); }
     /* inside the big top: a striped wall close behind the ring, king poles, benches full of people, spotlights */
     if(tx<1e8){
       for(let x=tx;x<W+16;x+=2) far.push([x,sea-1,-8.4,2,27,0.6,((x-tx)/2)%2?'#f4e9dc':'#c93d3d']);
@@ -288,6 +296,7 @@ THEMES.park={ music:'park', air:'crowd',
   decor(S,D,R){
     const r=R(), y=D.ty*8;
     if(D.wet) return;
+    if(S.L.hall&&D.x>=S.L.hall[0]&&D.x<=S.L.hall[1]){ if(r<0.08) put(S.near,w30Bucket(),D.jx(),y,D.zb(1.3,2.6)); if(R()<0.15) put(S.near,w30Spill(),D.jx(),y,D.zf()); return; }
     if(TH.tent&&S.L.tentX&&D.x>=S.L.tentX-1){
       if(r<0.12) put(S.near,w30Bucket(),D.jx(),y,D.zb(1.3,2.6)); else if(r<0.2) put(S.near,w30Barrel(pick(R,['#e8384f','#3a7ad8','#ffc928'])),D.jx(),y,D.zb(1.4,2.6));
       if(R()<0.3) put(S.near,w30Spill(),D.jx(),y,D.zf());
@@ -407,7 +416,7 @@ function w30l2(){
    above the other, and only the one the coins point to leads out. */
 function w30l3(){
   const B=LevelBuilder(246,'park');
-  B.set('hall',[40,226]);
+  B.set('hall',[40,192]);
   B.room(0,41).room(42,78).room(79,114).room(115,151).room(152,191).room(192,226).room(227,245,0,15,true);
   B.ground(0,245);
   /* outside on the boards */
@@ -490,7 +499,39 @@ function w30l4(){
   B.goal(216,6);
   return B.L;
 }
-function w30l5(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 30-5: The Big Top. The last night of the fair: a walk through the sideshows to the big top, one act after another.
+   The trapeze, two bars swinging over the water; the human cannonball, fired from one cannon into the next and onto
+   the high pier; the clowns' alley of Totters, Mimics and a Catherine wheel, with a pipe down to the clowns' dressing
+   room; then the tent, and Ringmaster Razzle in his ring, which has a gate at floor level and walls to the sky. */
+function w30l5(){
+  const B=LevelBuilder(210,'park');
+  B.set('tentX',140);
+  B.room(0,184).room(185,209,0,15,true);
+  B.ground(0,30);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('parkToy',16).enemy('balloon',21,2.6);
+  /* the trapeze: two bars over the water, from a stand to the high pier; the first drop hangs between them */
+  B.stairs(24,3).fill(27,2,30,4,HARD);
+  B.vine(35,13,6).vine(45,13,6).drop(40,10).coins(35,6,1).coins(45,6,1);
+  B.ground(52,68,7).row(56,11,'?B?').enemy('stack',62,7);
+  /* the human cannonball: into the first cannon, and it fires you into the second */
+  B.sign(64,'Into the cannon! It fires you across to the next.',7);
+  w30Cannons(B,68,7,[[40,20,0.95],[25,22]]);
+  B.drop(86,14);
+  B.ground(92,128,8).enemy('mimic',100,8).row(97,12,'?B?');
+  B.ground(129,130,6).ground(131,132,4).ground(133,184);
+  /* the clowns' alley */
+  B.checkpoint(108,8).row(112,12,'?M?').enemy('stack',118,8).enemy('saw',123,11,{ry:-2.5,sp:1.3});
+  B.warp(126,2,'clown',false,8);
+  B.enemy('parkToy',137).warp(142,2,'back',true).enemy('fizzle',146);
+  /* the ring: a gate at floor level, walls to the sky */
+  B.sign(147,'Ringmaster Razzle! Jump what he throws. When he falls off his ball, stomp him!');
+  B.fill(151,5,151,15,HARD).fill(181,2,184,15,HARD);
+  B.boss(172,152,180,15,'razzle');
+  /* the clowns' dressing room: a trampoline, a life, and the third drop on the top shelf */
+  B.fill(185,2,185,15,HARD).ground(185,209).fill(209,2,209,15,HARD);
+  B.warp(187,2,'clown',true).coinBox(191,3,194,4).row(197,2,'JJ').row(199,10,'====').drop(201,11).row(193,12,'?L?').warp(205,2,'back');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 function w30MapTop(){ const r='#d83a4a',w='#f4e9dc', b=[[-9.6,0,-7.6,19.2,0.6,15.2,'#c9a0e8'],[-1.6,0.6,7,3.2,5,0.3,'#2c2447'],[-0.3,19.6,-0.3,0.6,6,0.6,w],[0.3,23,-0.15,4.4,2.4,0.3,'#ffe14d'],[4.7,23.6,-0.15,1.6,1.2,0.3,'#ffe14d']];

@@ -429,7 +429,7 @@ function w28l3(){
 function w28l4(){
   const B=LevelBuilder(262,'pinball');
   B.room(0,227).room(232,261,0,15,true);
-  B.ground(0,45).ground(72,140).ground(172,227);B.start(130);/*TMP*/
+  B.ground(0,45).ground(72,140).ground(152,156,5).ground(172,227);
   B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
   /* the bumper stack: bounce from one to the next, up and over the wall; the first drop at the top */
   B.sign(17,'Bounce up the bumpers and over the wall!');
@@ -443,9 +443,10 @@ function w28l4(){
   B.fill(99,2,99,6,HARD).fill(119,2,119,6,HARD).water(100,2,118,6).enemy('puffer',109,4,{rx:5}).drop(110,2).coins(101,2,2).coins(116,2,2);
   /* for Tumble: a bank of targets with coins behind it */
   B.fill(125,2,129,4,HARD).clear(126,2,128,3).cracked(125,2,125,3).coinBox(126,2,128,3);
-  /* a rope over the drain, a bumper to catch you, and a second rope on; for Pip, coins far out above */
+  /* a rope over the drain to a post, then off the post onto a bumper that throws you up to the next rope; for Pip,
+     coins far out above */
   B.sign(133,'Rope, bumper, rope!');
-  B.vine(145,9,6).bumper(156,3).vine(163,10,6,0.9,1.7,1.2).coins(148,14,16);
+  B.vine(145,9,6).bumper(159,3).vine(164,12,6,0.9,1.7,1.2).coins(148,14,16);
   B.enemy('pinMagnet',180,7).enemy('blob',184);
   /* for Pogo: a rail too high to jump to */
   B.row(176,9,'==').coins(176,10,2);

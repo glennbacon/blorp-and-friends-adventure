@@ -419,11 +419,11 @@ function w14l5(){
   /* gas up to the high walk and the second drop */
   B.geyser(81,2,8,4.5).coinCol(81,4,4).row(83,9,'=====').coins(83,10,2).drop(87,10).enemy('buzz',92,7);
   B.enemy('ribbit',96).checkpoint(100).row(104,5,'?M?');
-  /* two frogs across a gap */
-  B.enemy('ribbit',105).enemy('ribbit',114);
+  /* two frogs glaring at each other, and steps up the bank */
+  B.enemy('ribbit',106).enemy('ribbit',115);
   /* a bank with a cracked lid; down in the hollow, the third drop and a pipe out */
   B.ground(122,135,7).clear(124,2,133,5).cracked(128,6,129,6).drop(125,2).coins(126,2,2).warp(131,2,'w14h');
-  B.sign(119,'A cracked lid! Press {down} in the air to pound through it.');
+  B.sign(112.5,'A cracked lid! Press {down} in the air to pound through it.').stairs(117,5);
   /* for Blorp: a lone post on a block */
   B.row(140,5,'BHB').fill(141,6,141,13,HARD).coinCol(141,14,2);
   B.warp(144,3,'w14h',true).enemy('gloop',149).row(152,5,'?L?').row(155,5,'?M?');

@@ -275,6 +275,14 @@ THEMES.glitch={ music:'glitch', air:'hum',
     for(let x=-80;x<W+80;x+=8) far.push([x,-8,-60,8.05,9.75,47.9,'#060a14'],[x,-8,-12.2,8.05,9.75,0.1,'#0a1020']);
     for(let z=-13;z>-60;z-=3) gf.push([-80,1.755,z,W+160,0.02,0.05,z<-36?shade(line,0.45):shade(line,0.8)]);
     for(let x=-80;x<W+80;x+=3) gf.push([x,1.755,-60,0.05,0.02,47.8,shade(line,0.6)]);
+    /* the bodies of windows whose title bars are ledges, and the frames download bars run in */
+    for(const q of (S.L.wins||[])){ const x=q[0]*8, y=q[1]*8, w=q[2]*8, bar=pick(R,['#2a5aff','#ff3dd6','#1aa07a']), body=pick(R,['#0a1020','#e8eef8']);
+      S.near.push([x-1,y-24,-15,w+2,32,3,'#c8d0e0'],[x,y-23,-12,w,22,0.3,body],[x+w-5,y+1.5,-11.8,3,2.5,0.3,'#ff4a4a']);
+      S.glow.push([x,y,-11.9,w,3.6,0.2,bar]);
+      for(let i=0;i<3;i++) S.glow.push([x+3,y-6-i*5,-11.6,(w-6)*(0.4+R()*0.6),1.4,0.1,body==='#0a1020'?shade(line,0.8):'#5a6a8a']); }
+    for(const q of (S.L.bars||[])){ const x=q[0]*8, y=q[1]*8, w=q[2]*8, n=q[4]*8, hz=q[3]==='x', fw=hz?n+w:w, fh=hz?8:n+8, y0=hz?y-8:y-8;
+      S.near.push([x-2,y0-2,-13,fw+4,fh+4,2,'#c8d0e0'],[x,y0,-11,fw,fh,0.3,'#0a1020']);
+      for(let i=0;i<(hz?fw:fh);i+=8) S.glow.push(hz?[x+i+3,y0+1,-10.6,2,1,0.2,shade(line,0.7)]:[x+1,y0+i+3,-10.6,1,2,0.2,shade(line,0.7)]); }
     /* chips and towers of chips, with traces out to the lane */
     for(let x=-60;x<W+60;){ const w=3+R()*6, d=2+R()*4, z=-18-R()*20, h=0.4+R()*1.2;
       w34Block(S,x,1.75,z,w,d,h,R,null);
@@ -327,14 +335,195 @@ THEMES.glitch={ music:'glitch', air:'hum',
 /* ---------- level helpers ---------- */
 /* a secret room past the hut: walled in to the top */
 function w34Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0,2,x0,H-1,HARD).fill(x1,2,x1,H-1,HARD); return B; }
+/* a window whose title bar is a one-way ledge; its body hangs behind the lane */
+function w34Win(B,x,y,w){ B.row(x,y,'='.repeat(w)); (B.L.wins=B.L.wins||[]).push([x,y,w]); return B; }
+/* a download bar: a moving ledge in a frame that shows where it runs ('x' along, 'y' up) */
+function w34Bar(B,x,y,w,axis,range,speed,phase){ B.plat(x,y,w,axis,range,speed,phase); (B.L.bars=B.L.bars||[]).push([x,y,w,axis,range]); return B; }
 function w34Stub(){ const B=LevelBuilder(64,'glitch'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the levels ---------- */
-function w34l1(){ return w34Stub(); }
-function w34l2(){ return w34Stub(); }
-function w34l3(){ return w34Stub(); }
-function w34l4(){ return w34Stub(); }
-function w34l5(){ return w34Stub(); }
+/* 34-1: Boot Sequence. The grid powers up, clean and bright: Pop-ups springing open in the way, Bugs running round
+   their perches, memory that flickers red and blue on the beat (stepping stones over the data, then a staircase up a
+   wall), capacitors to bounce across on, a data bus that throws you over a long gap, and a pipe down to the cache. */
+function w34l1(){
+  const B=LevelBuilder(268,'glitch');
+  B.room(0,233).room(238,267,0,15,true).beat(2.4);
+  B.ground(0,40).ground(45,51).ground(73,91).ground(102,135).ground(146,233);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('blob',17);
+  B.sign(19,'Pop-ups open in your way. Stomp them shut!').enemy('glitchPopup',25);
+  /* a Bug runs round its perch */
+  B.row(31,5,'HHH').enemy('skitter',32,6).coins(31,3,3).arc(39,4,7);
+  /* memory on the beat: stepping stones over the data, red and blue by turns */
+  B.sign(47,'Memory flickers! Red and blue come and go on the beat.');
+  B.row(53,3,'RRR').row(58,4,'UUU').row(63,3,'RRR').row(68,4,'UUU').drop(64,5).coins(58,6,3).coins(68,6,3);
+  /* for Pip: coins far out over the data */
+  B.coins(53,10,9);
+  B.enemy('gloop',80).row(83,5,'B?B?B');
+  /* capacitors over the next gap */
+  B.sign(88,'Capacitors! Land on them to bounce.').bumper(94,3).bumper(98,3).coins(94,7,1).coins(98,7,1);
+  /* a capacitor on the floor throws you up to a bus bar and the second drop */
+  B.bumper(107,2).row(109,7,'===').drop(110,8).coins(111,8,1);
+  B.enemy('glitchPopup',114);
+  B.checkpoint(119).row(123,5,'?M?').enemy('gloop',128);
+  /* the data bus: it throws you along; jump at its end */
+  B.sign(126,'A data bus! Run onto it and jump at the end.').boost(130,134,1).coins(137,6,8);
+  B.enemy('glitchPopup',152).row(156,6,'HH').enemy('skitter',156,7);
+  /* a staircase of memory up a wall */
+  B.sign(159,'Up on the beat!').row(162,4,'RR').row(165,7,'UU').fill(168,2,170,9,HARD).coins(168,10,3);
+  B.enemy('blob',176);
+  /* for Pogo: a bus bar too high to jump to */
+  B.row(178,9,'==').coins(178,10,2);
+  /* for Blorp: a pillar with nothing to kick off */
+  B.row(184,5,'?H?').fill(185,6,185,12,HARD).coinCol(185,13,2);
+  /* for Tumble: a corrupted door with coins behind it */
+  B.fill(189,2,193,4,HARD).clear(190,2,192,3).cracked(189,2,189,3).coinBox(190,2,192,3);
+  B.warp(198,2,'in').enemy('skitter',203,5).row(202,4,'HH').warp(207,3,'out',true);
+  B.goal(214);
+  /* the cache: memory steps up to a bus bar for the third drop */
+  w34Hut(B,238,267,16);
+  B.warp(240,2,'in',true).coinBox(243,3,245,4).row(247,4,'UU').row(250,6,'RR').row(253,8,'====').drop(255,9).coins(253,9,2).row(259,5,'?L?').warp(263,2,'out');
+  return B.L;
+}
+/* 34-2: Drag and Drop. The desktop, windows floating everywhere: Cursors that drag blocks over your head and drop
+   them, window title bars to climb across the data, Copycats copying every jump, a download bar to ride over the
+   widest gap and another that climbs a wall, and the Recycle Bin, to be pounded into from above. */
+function w34l2(){
+  const B=LevelBuilder(250,'glitch');
+  B.ground(0,44).ground(70,100).ground(122,170).ground(176,249);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('copycat',15);
+  B.sign(19,'A Cursor! It drops blocks on you. Stomp it!').enemy('glitchCursor',29,5.5,{rx:5});
+  /* windows over the data, a Cursor above them, and the first drop on the middle one */
+  w34Win(B,47,4,5); w34Win(B,54,6,5); w34Win(B,61,4,5);
+  B.drop(56,8).enemy('glitchCursor',56,10,{rx:6}).coins(48,5,3).coins(62,5,3);
+  B.enemy('gloop',77).row(80,5,'B?B').enemy('copycat',88);
+  /* for Nutmeg: a Spikit pacing a shelf of coins */
+  B.row(91,6,'HHHH').coins(91,7,2).enemy('spikit',93,7);
+  /* the download bar across the widest gap, with a Cursor riding along over it */
+  B.sign(97,'Downloading! Ride the bar across.');
+  w34Bar(B,102,2,4,'x',16,0.5).enemy('glitchCursor',112,8,{rx:8});
+  /* for Pip: coins far up over the gap */
+  B.coins(104,11,14);
+  B.checkpoint(127).row(131,5,'?M?').enemy('copycat',138).enemy('copycat',142);
+  /* a bar that climbs the wall; from its top, a leap back to a window and the second drop */
+  B.sign(146,'This one goes up!');
+  w34Bar(B,150,2,3,'y',10,0.6).fill(153,2,156,12,HARD).coins(153,13,4);
+  w34Win(B,143,12,4); B.drop(144,13).coins(146,13,1);
+  B.enemy('glitchPopup',163).enemy('gloop',167);
+  /* for Rocko: coins over a bed of spikes */
+  B.spikes(180,183).coins(180,3,4);
+  B.enemy('glitchCursor',189,5.5,{rx:4});
+  /* the Recycle Bin: pound through its lid; the third drop is inside, and a door lets you out */
+  B.sign(195,'The Recycle Bin. Pound your way in! ({down} in the air)');
+  B.fill(199,2,207,6,HARD).clear(200,2,206,5).cracked(202,6,204,6).coinBox(200,2,201,3).drop(203,2).row(204,5,'I').door(206,2,'r').door(211,2,'r',true);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(216,9,'==').coins(216,10,2).enemy('blob',220);
+  B.goal(228);
+  return B.L;
+}
+/* 34-3: Port to Port. The network, packets streaming everywhere: every node is walled off to the sky, and the only
+   way on is through its ports, which jump you across. Bus belts over the data, one running against you; a packet pod
+   that fires you up to a high node; a bus that throws you over a gap; a string of packet pods over the widest stretch
+   of data; and a port by the wayside into the server room. */
+function w34l3(){
+  const B=LevelBuilder(280,'glitch');
+  B.room(0,245).room(250,279,0,15,true);
+  const wall=x=>B.fill(x,2,x+1,15,HARD);
+  /* node A */
+  B.ground(0,39).coins(5,3,3).row(9,5,'?M?').enemy('gloop',17);
+  B.sign(24,'A port! Stand in front of it and press {down}.').door(33,2,'a'); wall(38);
+  /* node B: bus belts over the data, the second against you; a packet pod up to a high ledge */
+  B.ground(40,49).door(42,2,'a').ground(70,89);
+  B.sign(46,'Bus belts! The second runs against you.').conveyor(50,58,1,1).conveyor(62,69,1,-1).drop(60,5).coins(51,3,3).coins(64,3,3);
+  B.enemy('gloop',74).row(77,5,'HH').enemy('skitter',77,6);
+  B.pod(81,2,8,24).row(78,10,'=====').drop(80,11).coins(78,11,2);
+  B.door(85,2,'c'); wall(88);
+  /* node C */
+  B.ground(90,115).ground(126,150).door(92,2,'c');
+  B.checkpoint(99).row(103,5,'?M?').enemy('copycat',108);
+  B.sign(109,'A bus! Run onto it and jump at its end.').boost(111,114,1).coins(117,6,8);
+  B.enemy('glitchPopup',131).row(134,5,'HHH').enemy('skitter',135,6);
+  /* for Tumble: a corrupted wall with coins behind it */
+  B.fill(137,2,140,4,HARD).clear(138,2,140,3).cracked(137,2,137,3).coinBox(138,2,140,3);
+  B.door(143,2,'h').door(147,2,'e'); wall(150);
+  /* node D: packets over the widest stretch of data */
+  B.ground(152,160).door(154,2,'e').ground(192,205);
+  B.sign(157,'Packets! Jump in and you are sent.').pod(160,3,38,21).row(169,6,'HHHH').pod(172,7,38,21).row(181,8,'HHHH').coins(169,7,4).coins(181,9,4);
+  /* for Pip: coins far out over the data */
+  B.coins(163,12,12);
+  B.enemy('gloop',196).door(201,2,'g'); wall(204);
+  /* node E */
+  B.ground(206,245).door(208,2,'g').row(212,5,'?L?').enemy('copycat',216);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(218,9,'==').coins(218,10,2);
+  B.goal(226);
+  /* the server room, through the port by the wayside: belts up to a shelf and the third drop */
+  w34Hut(B,250,279,16);
+  B.door(252,2,'h').coinBox(255,3,257,4).conveyor(259,262,4,1).conveyor(265,268,7,1).row(271,10,'===').drop(272,11).row(275,5,'?B?');
+  return B.L;
+}
+/* 34-4: Corrupted Sector. Everything tearing and fizzing with static, in red: the firewall, whose beams a button puts
+   out while it opens the red gate and lays a blue bridge; a Smudge copying your every step across ledges that drop
+   away; the logic gate, where the same button that opens the red turns on a blue beam over your head; a sealed
+   block of corrupted data that only the storm bolt opens; and ledges that drop away over the data. */
+function w34l4(){
+  const B=LevelBuilder(262,'glitch');
+  B.ground(0,40).ground(49,57).ground(62,68).ground(79,90).ground(96,134).ground(145,184).ground(200,261);
+  B.coins(5,3,3).row(9,5,'?T?').enemy('gloop',16);
+  /* the firewall: beams down from the roof and a red gate; the button puts them out and lays a blue bridge */
+  B.sign(20,'Firewall! The button puts it out, opens the red and lays the blue. Run!').button(25,2,6);
+  B.fill(29,11,38,15,HARD).laser(31,10,'d',8,0,0,{sw:'red'}).laser(35,10,'d',8,0,0,{sw:'red'}).fill(39,2,39,15,RED);
+  B.row(41,2,'UUUUUUUU').drop(44,4).coins(32,3,2).coins(36,3,2);
+  /* the Smudge comes after you, over ledges that drop away */
+  B.sign(51,'A Smudge is copying you! Keep moving!').enemy('shade',50,2,{until:112});
+  B.coins(58,5,4).fall(70,3,3).fall(74,4,3).enemy('copycat',84).row(87,6,'HH').enemy('skitter',87,7);
+  B.arc(90,4,6).stairs(101,3).fill(104,2,107,4,HARD).stairs(108,3,-1).enemy('gloop',112);
+  /* for Blorp: a pillar with nothing to kick off */
+  B.row(113,5,'?H?').fill(114,6,114,12,HARD).coinCol(114,13,2);
+  B.checkpoint(118).row(122,5,'?T?');
+  /* the logic gate: the button opens the red and lays the blue, and lights a blue beam over the bridge */
+  B.sign(125,'Red opens, blue closes. Keep your head down!').button(128,2,7);
+  B.fill(131,9,150,15,HARD).laser(132,8,'d',6,0,0,{sw:'red'}).laser(134,6,'r',13,0,0,{sw:'blue'}).row(135,2,'UUUUUUUUUU').fill(148,2,148,8,RED).coins(136,4,8);
+  /* a sealed block of corrupted data: a bolt from the ledge opens it, and the third drop is inside */
+  B.stairs(155,4).row(159,8,'HHHH').fill(168,8,174,12,HARD).clear(169,9,173,11).cracked(168,9,168,11).drop(171,9,'storm').coinBox(172,9,173,10);
+  /* for Rocko: coins over a bed of spikes */
+  B.spikes(177,179).coins(177,3,3);
+  /* ledges that drop away over the data; the second drop over a higher one off to the side */
+  B.sign(181,'Corrupted ledges. Do not stop!').fall(186,3,2).fall(191,4,2).fall(196,3,2).fall(191,8,2).drop(192,10).coins(186,12,12);
+  B.enemy('glitchPopup',206).row(209,5,'?L?');
+  /* for Nutmeg: a Spikit pacing a shelf of coins */
+  B.row(214,6,'HHHH').coins(214,7,2).enemy('spikit',216,7).enemy('skitter',222,6).row(222,5,'H');
+  B.goal(234);
+  return B.L;
+}
+/* 34-5: The Kernel. The white-gold core of it all: memory on the beat over the data, Cursors and Pop-ups, capacitors
+   over a gap, firewalls flicking on and off with the beat (stand between them and wait), a packet pod up to a
+   ledge, a pipe down to the core cache, and the gate into Captain Crash's arena. */
+function w34l5(){
+  const B=LevelBuilder(196,'glitch');
+  B.room(0,163).room(168,195,0,15,true).beat(2.2);
+  B.ground(0,30).ground(48,70).ground(84,163);
+  B.sign(3,'The kernel! Captain Crash is near.').coins(6,3,3).row(10,5,'?M?').enemy('blob',17).enemy('glitchPopup',25);
+  /* memory over the data */
+  B.row(33,3,'RRR').row(38,4,'UUU').row(43,4,'RRR').coins(38,6,3).enemy('glitchCursor',40,9,{rx:5});
+  B.enemy('gloop',54).row(57,5,'B?B').enemy('glitchCursor',62,5.5,{rx:4}).enemy('glitchPopup',67);
+  /* capacitors over the gap; for Pip, coins far up */
+  B.bumper(73,3).bumper(77,4).bumper(81,3).coins(72,11,11);
+  B.checkpoint(88).row(92,5,'?M?');
+  /* firewalls on the beat: red and blue by turns, so wait between them */
+  B.sign(95,'Firewalls on the beat. Wait between them!');
+  B.fill(98,9,112,15,HARD).laser(100,8,'d',7,0,0,{sw:'red'}).laser(105,8,'d',7,0,0,{sw:'blue'}).laser(110,8,'d',7,0,0,{sw:'red'}).drop(103,3).coins(107,3,2);
+  /* a packet pod up to a ledge and the second drop */
+  B.row(115,3,'H').pod(115,4,22,22).row(121,9,'====').drop(122,10).coins(124,10,1);
+  B.warp(126,2,'e').warp(119,2,'f',true);
+  B.sign(124,'Jump his streak. Stomp him while he hangs!');
+  /* the arena: a gate at floor level, and walls to the sky */
+  B.fill(132,5,132,15,HARD).fill(162,2,163,15,HARD);
+  B.boss(154,134,160,12,'crash');
+  /* the core cache: memory steps up to a bus bar and the third drop */
+  w34Hut(B,168,195,16);
+  B.warp(170,2,'e',true).coinBox(173,3,175,4).row(177,4,'UU').row(180,6,'RR').row(183,8,'====').drop(185,9).row(189,5,'L').warp(191,2,'f');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the great chip: a black slab on legs, a lid with its maker's mark, and a window in the middle onto the core */

@@ -131,10 +131,10 @@ defEnemy('worksWindy',{w:0.8,h:0.8,stomp:true,
 /* ---------- the Cuckoo, who lives in the walls ---------- */
 /* A clock hangs on the face of a wall. When a hero comes within six tiles in front of it, at about its height, its
    door rattles and it calls; half a second later the Cuckoo shoots out on its spring, two and a half tiles, and pecks
-   there for a second before it goes back in. Out, it can be stomped; in, it cannot be touched. Put it in the wall
-   tile itself, at the height its beak should go, with `dir` the way out of the wall. */
+   there for a second before it goes back in. Out, it can be stomped; in, it cannot be touched. Put it in the open
+   tile in front of the wall's face, at the height its beak should go, with `dir` the way out of the wall. */
 defEnemy('worksCuckoo',{w:0.8,h:0.7,stomp:true,fly:true,solo:true,
-  init(e,d){ e.ox=d.x; e.dir=d.dir||-1; e.st=0; e.stT=0.5; e.ext=0; },
+  init(e,d){ e.dir=d.dir||-1; e.ox=d.x-e.dir; e.st=0; e.stT=0.5; e.ext=0; },
   mesh(e){ const g=new T.Group(), u=g.userData, l=e.dir<0;
     u.bird=vmesh(l?'w31CuckooL':'w31Cuckoo',l?()=>mirrored(w31mCuckoo()):w31mCuckoo); u.spring=vmesh(l?'w31CuckooSprL':'w31CuckooSpr',l?()=>mirrored(w31mCuckooSpring()):w31mCuckooSpring);
     u.dial=vmesh('w31CuckooDial',w31mCuckooDial); u.dial.castShadow=false; g.add(u.bird,u.spring,u.dial); return g; },
@@ -271,12 +271,14 @@ THEMES.works={ music:'works', air:'hum',
   decor(S,D,R){
     const r=R(), y=D.ty*8;
     if(TH.roof){
-      if(r<0.07&&D.free(3)&&D.open) put(S.near,w31dChimney(),D.jx(),y,D.zb(1.5,2.1));
+      if(!D.open) return;
+      if(r<0.07&&D.free(3)) put(S.near,w31dChimney(),D.jx(),y,D.zb(1.5,2.1));
       else if(r<0.12&&D.free(3)&&D.open) put(S.flora,w31dVane(),D.jx(),y,D.zb(1.4,2.1),0.25);
       else if(r<0.2) put(S.near,w31dCrate(pick(R,['#8fa0e6','#d99a5b'])),D.jx(),y,D.zb(1.4,2));
       else if(r<0.26) put(S.near,w31dBarrel('#b85a2a'),D.jx(),y,D.zb(1.4,2));
       return;
     }
+    if(!D.open) return;
     if(r<0.07) put(S.near,w31dCrate(pick(R,['#d99a5b','#c98848','#8fa0e6'])),D.jx(),y,D.zb(1.4,2));
     else if(r<0.11) put(S.near,w31dBarrel(pick(R,['#b85a2a','#3f8f9c'])),D.jx(),y,D.zb(1.4,2));
     else if(r<0.15) put(S.near,w31dRobot(pick(R,['#ff8fc7','#5fd0ff','#ffd23e','#7ee0a8'])),D.jx(),y,D.zb(1.4,2.1));
@@ -315,8 +317,7 @@ function w31l1(){
   /* the press line: three presses over a belt that hurries you under them */
   B.sign(87,'Presses drop when you pass under. Their tops are safe.');
   B.conveyor(89,104,1,1).enemy('clonk',93,8).enemy('clonk',97.5,8).enemy('clonk',102,8).coins(91,3,12);
-  /* for Blorp: a lone pillar with coins on top */
-  B.fill(110,2,110,10,HARD).coins(110,11,1).coins(110,12,1).row(107,5,'i?');
+  B.row(107,5,'i?');
   B.checkpoint(116);
   B.row(120,5,'?M?').enemy('worksGnasher',127);
   /* a steam spout up the face of a wall; on top, the second drop in plain sight */
@@ -328,7 +329,7 @@ function w31l1(){
   B.coins(147,10,11);
   /* the pipe to the stock room, a Cuckoo in a wall, and for Pogo a ledge seven up */
   B.warp(164,2,'s').row(170,5,'B?B');
-  B.fill(176,2,177,4,HARD).enemy('worksCuckoo',176,2.2,{dir:-1}).enemy('worksGnasher',182);
+  B.fill(176,2,177,4,HARD).enemy('worksCuckoo',175,2.2,{dir:-1}).enemy('worksGnasher',182);
   B.row(171,9,'===').coins(171,10,3);
   B.warp(184,2,'t',true);
   B.goal(187);
@@ -350,7 +351,7 @@ function w31l2(){
   B.sign(26,'Ride the pendulum across.');
   B.plat(32,3,3,'s',5,1.5).coins(32,9,3);
   /* a chimney stack with a Cuckoo in it, and a cannon on its top */
-  B.fill(47,2,48,5,HARD).enemy('worksCuckoo',47,2.2,{dir:-1}).coins(47,6,2);
+  B.fill(47,2,48,5,HARD).enemy('worksCuckoo',46,2.2,{dir:-1}).coins(47,6,2);
   B.row(53,5,'B?B').enemy('worksWindy',58).cannon(66,2,3.2).fill(66,3,66,3,HARD);
   /* the crane's cable over the next gap; the first drop hangs where the swing carries you */
   B.sign(68,'Jump to the ring, then jump to let go.');
@@ -363,7 +364,7 @@ function w31l2(){
   B.checkpoint(122);
   B.row(126,5,'?M?').enemy('worksGnasher',134);
   /* two chimneys, a cannon between them */
-  B.fill(138,2,139,6,HARD).enemy('worksCuckoo',138,2.2,{dir:-1}).cannon(143,2,3.1).fill(145,2,146,4,HARD).coins(138,7,2).drop(142,7);
+  B.fill(138,2,139,6,HARD).enemy('worksCuckoo',137,2.2,{dir:-1}).cannon(143,2,3.1).fill(145,2,146,4,HARD).coins(138,7,2).coins(142,7,1);
   /* two pendulums over a long gap, swinging by turns; for Zig, coins across the narrow end */
   B.plat(151,3,3,'s',5,1.4,0).plat(159,3,3,'s',5,1.4,Math.PI).coins(155,12,4);
   /* the second drop on a girder that only the far pendulum, at the top of its swing, comes near */
@@ -397,11 +398,11 @@ function w31l3(){
   /* the beat: red and blue girders over the brass, changing places as the tune ticks */
   B.sign(61,'Red and blue tick over in time. Count the ticks!');
   B.row(65,3,'RRRRRR').row(69,6,'UUUUUU').row(75,3,'RRRRR').coins(70,7,4);
-  /* for Tumble: a low tunnel with coins; for Blorp, a pillar */
+  /* for Tumble: a low tunnel with coins */
   B.fill(86,3,92,5,HARD).coins(86,2,7).enemy('worksGnasher',97);
-  B.row(100,5,'B?B?B').enemy('worksWindy',106).fill(110,2,110,11,HARD).coins(110,12,2);
+  B.row(100,5,'B?B?B').enemy('worksWindy',106);
   /* a Cuckoo, a red gate that only lets you by on the blue beat, and the checkpoint behind it */
-  B.fill(114,2,115,4,HARD).enemy('worksCuckoo',114,2.2,{dir:-1}).coins(114,5,2);
+  B.fill(114,2,115,4,HARD).enemy('worksCuckoo',113,2.2,{dir:-1}).coins(114,5,2);
   B.row(121,2,'R').row(121,3,'R').row(121,4,'R').fill(121,5,121,13,HARD);
   B.checkpoint(126);
   B.row(129,5,'?M?').enemy('worksGnasher',135);
@@ -439,7 +440,7 @@ function w31l4(){
   /* for Pogo: coins seven up over the first floor */
   B.coins(23,18,2);
   /* a cog with a ledge on its rim, up to the second floor; the first drop there, with a Cuckoo in the wall */
-  B.plat(35,14,2,'c',3,0.9).fill(40,16,45,16,HARD).drop(43,17).enemy('worksCuckoo',46,17.2,{dir:-1});
+  B.plat(35,14,2,'c',3,0.9).fill(40,16,45,16,HARD).drop(43,17).enemy('worksCuckoo',45,17.2,{dir:-1});
   /* the pendulum back across the shaft to the third floor, and the checkpoint */
   B.plat(30,18,3,'s',5,1.3).fill(2,22,22,22,HARD);
   B.checkpoint(6,23).row(12,27,'?M?').enemy('worksGnasher',19,23);
@@ -472,11 +473,9 @@ function w31l5(){
   B.fill(52,2,55,4,HARD).chute(55,5,3.6,-1).coins(52,5,3).cracked(52,2,52,3).clear(53,2,54,3).coins(53,2,2);
   /* pistons out of the brass, and a cannon on the far side; the first drop over the second piston */
   B.plat(65,2,2,'y',5,1.4,0).plat(70,2,2,'y',5,1.4,Math.PI).drop(70,10).fill(80,2,80,2,HARD).cannon(80,3,3.4);
-  B.enemy('worksGnasher',86).fill(91,2,92,4,HARD).enemy('worksCuckoo',91,2.2,{dir:-1}).coins(91,5,2);
+  B.enemy('worksGnasher',86).fill(91,2,92,4,HARD).enemy('worksCuckoo',90,2.2,{dir:-1}).coins(91,5,2);
   /* a cog-saw rising and falling, to slip under */
   B.row(95,5,'B?B').enemy('saw',100,2.6,{ry:6,sp:1.2}).enemy('clonk',104,8);
-  /* for Blorp: a lone pillar */
-  B.fill(108,2,108,10,HARD).coins(108,11,2);
   /* belts for a bridge, a drone over them; for Pip, coins far out */
   B.conveyor(113,116,3,-1).conveyor(119,121,5,1).enemy('drone',117,9,{ry:2}).coins(112,11,10);
   B.checkpoint(128);
@@ -489,7 +488,7 @@ function w31l5(){
   B.plat(174,5,2,'c',3,1.0,0).plat(182,5,2,'c',3,1.0,Math.PI).coins(175,11,2).coins(183,11,2);
   /* the last press line over a belt that hurries you, then a cannon and a Cuckoo, and the pipe into the boiler */
   B.row(190,5,'?L?').conveyor(194,212,1,1).enemy('clonk',198,8).enemy('clonk',202,8).enemy('clonk',206,8).enemy('clonk',210,8).coins(195,3,16);
-  B.warp(216,2,'b').fill(221,2,222,4,HARD).enemy('worksCuckoo',221,2.2,{dir:-1}).cannon(226,2,3).fill(226,3,226,3,HARD).warp(229,2,'e',true).enemy('worksGnasher',233);
+  B.warp(216,2,'b').fill(221,2,222,4,HARD).enemy('worksCuckoo',220,2.2,{dir:-1}).cannon(226,2,3).fill(226,3,226,3,HARD).warp(229,2,'e',true).enemy('worksGnasher',233);
   B.goal(236);
   /* inside the boiler: steam to ride up to the third drop, and a heap of coins */
   B.fill(256,2,257,15,GROUND).ground(256,279).fill(258,2,258,15,HARD).fill(279,2,279,15,HARD).fill(258,13,279,15,HARD);
