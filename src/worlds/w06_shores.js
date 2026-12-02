@@ -84,7 +84,7 @@ function w06dBuoy(){ const r='#ff4f4f'; return [[-0.5,0,-0.5,1,10,1,'#c9975a'],[
 /* a lamp post with a round globe, for the night */
 function w06dLamp(){ const k='#4a5a8a'; return [[-0.5,0,-0.5,1,13,1,k],[-1.4,0,-1.4,2.8,1,2.8,k],[-1.2,12.6,-1.2,2.4,0.5,2.4,k],[-1.1,16.4,-1.1,2.2,0.5,2.2,k]]; }
 /* the wooden posts under a pier, in tiles: one leg from the sea bed to a deck */
-function w06dPiling(h){ return [[-0.2,0,-0.2,0.4,h,0.4,'#9a7448'],[-0.22,h-0.5,-0.22,0.44,0.15,0.44,'#7a5a38'],[-0.22,0.5,-0.22,0.44,0.5,0.44,'#5a7a6a']]; }
+function w06dPiling(h,wet){ const b=[[-0.2,0,-0.2,0.4,h,0.4,'#9a7448'],[-0.22,h-0.5,-0.22,0.44,0.15,0.44,'#7a5a38']]; if(wet) b.push([-0.22,0.5,-0.22,0.44,0.5,0.44,'#5a7a6a']); return b; }
 /* a rock with a hole in it that blows bubbles: sits round the foot of a bubble lift */
 function w06dBlowhole(){ const r='#b8a890',d='#8f8068',l='#d8ccb4'; return [[-12,0,-6,6,5,10,r],[6,0,-6,6,5,10,r],[-12,0,-6,24,2.4,10,d],[-10,5,-4,4,2,7,l],[7,5,-4,4,1.6,7,l],[-6,2,-6,12,1,3,r],[-13,0,3,5,3,1,d],[8,0,3,5,3.4,1,d]]; }
 /* the scalloped edge that hangs under a parasol block, and its pole: x is the block's left edge */
@@ -257,13 +257,15 @@ THEMES.shores={ music:'shores', air:'birds',
     /* what the level asked for: huts behind its doors, poles under its parasols, rocks round its blowholes, pilings
        under its piers */
     let hi=0;
-    for(const w of Lv.warps) if(w.door){ const c=w06HutCols[(hi++)%w06HutCols.length]; put(S.near,w06dHutFace(c[0],c[1]),w.x*8,w.y*8,-7.7); }
+    for(const w of Lv.warps) if(w.door){ const c=w06HutCols[(hi++)%w06HutCols.length], fx=Math.floor(w.x); if([2,3].some(k=>SOLID[tileAt(fx,w.y+k)])) continue; put(S.near,w06dHutFace(c[0],c[1]),w.x*8,w.y*8,-7.7); }
     for(const q of (Lv.poles||[])){ const x=q[0], y=q[1], w=q[2], f=w06Floor(Math.floor(x+w/2),y), c=TH.bounce.cols[0];
       S.near.push([(x+w/2)*8-0.5,f*8,-0.5,1,(y-f)*8,1,'#fff2c2']); put(S.near,w06dValance(w,c),x*8,y*8,0); }
     for(const q of (Lv.holes||[])) put(S.near,w06dBlowhole(),(q[0]+1)*8,q[1]*8,-1.5);
-    for(const q of (Lv.piers||[])){ const x0=q[0], x1=q[1], y=q[2]; for(let x=x0+0.5;x<=x1+0.6;x+=3){ const f=w06Floor(Math.floor(x),y); put(far,w06dPiling(y-f+(f<1.5?1.3:0)),x,f<1.5?0:f,-1.35); }
+    for(const q of (Lv.piers||[])){ const x0=q[0], x1=q[1], y=q[2]; for(let x=x0+0.5;x<=x1+0.6;x+=3){ const f=w06Floor(Math.floor(x),y); put(far,w06dPiling(y-f+(f<1.5?1.3:0),f<1.5),x,f<1.5?0:f,-1.35); }
       far.push([x0,y-0.55,-1.45,x1-x0+1,0.3,0.25,'#7a5a38']);
-      if(lit) for(let x=x0+1;x<=x1;x+=7){ put(S.near,w06dLamp(),x*8,(y+1)*8,-11); S.glow.push([x*8-1,(y+1)*8+13.1,-12,2,3.3,2,'#fff0c0']); lamps.push({x,y:y+2.9,z:-1.4,col:0xffe0a0,power:1.5,reach:7.5}); } }
+      if(lit&&x1-x0>=7) for(let x=x0+1;x<=x1;x+=7){ put(S.near,w06dLamp(),x*8,(y+1)*8,-11); S.glow.push([x*8-1,(y+1)*8+13.1,-12,2,3.3,2,'#fff0c0']); lamps.push({x,y:y+2.9,z:-1.4,col:0xffe0a0,power:1.5,reach:7.5}); } }
+    /* the pavilion at the end of the pier, behind the flag */
+    if(Lv.pavilion){ const x=Lv.pavilion, y=Lv.goal?Lv.goal.y-1:2; put(far,w06fPavilion(),x,y,-9); if(lit) put(S.glowFar,w06fPavGlow(),x,y,-9); far.push([x-8,y-0.3,-14,16,0.35,9,'#c9a878']); }
     /* sand on the breeze, spray off the sea, and at night only a few motes of light */
     if(lit) S.addWeather('firefly',{n:30,cols:['#fff0c0','#c8d8ff']});
     else if(TH.air==='wind') S.addWeather('sand',{n:70,vel:[-3.2,0.1,0],cols:['#fff0c4','#ffe6a8','#ffffff']});
@@ -330,7 +332,7 @@ function w06l1(){
   B.checkpoint(120);
   B.row(123,5,'?M?').enemy('snippy',130);
   /* for Blorp: a lone pillar */
-  B.fill(134,2,134,9,HARD).coinCol(134,10,3);
+  B.row(133,5,'?H?').fill(134,6,134,13,HARD).coinCol(134,14,2);
   B.enemy('snapper',143.5,2,{rise:4});
   /* the first parasol, and Gully on his post */
   B.sign(148,'A parasol! Land on it to bounce. Hold {jump} to bounce high.');
@@ -357,7 +359,7 @@ function w06l2(){
   B.coins(6,3,3).row(10,5,'?M?').enemy('snippy',16);
   B.stairs(19,3);
   /* the first pool: the first drop on the bottom; for Splosh, coins high over it */
-  B.clear(26,1,37,4).water(26,1,37,4).coins(28,1,3).enemy('jelly',31,2.8,{ry:0.8}).drop(35,1).coins(30,12,3);
+  B.clear(26,1,37,4).water(26,1,37,4).coins(28,2,3).enemy('jelly',31,2.8,{ry:0.8}).drop(35,1).coins(30,12,3);
   /* a blowhole up to a high shelf */
   B.sign(40,'A blowhole! Ride a bubble up, and step off before it pops.',5);
   w06Blow(B,42,5,9).row(45,12,'HHHH').coins(45,13,4).row(45,9,'?L?');
@@ -368,7 +370,7 @@ function w06l2(){
   B.enemy('jelly',63,4.3,{ry:1,sp:0.9}).enemy('jelly',59,2.4,{ry:0.6,sp:1.3}).enemy('puffer',67,2,{rx:2});
   B.fill(77,5,77,7,HARD).enemy('shoresGull',77,8).enemy('shoresSandy',84,5).row(88,9,'B?B');
   /* the big pool */
-  B.clear(94,1,110,4).water(94,1,110,4).coins(96,2,4).coins(103,1,4).enemy('puffer',100,2.5,{rx:4}).enemy('jelly',106,3,{ry:1});
+  B.clear(94,1,110,4).water(94,1,110,4).coins(96,2,4).coins(103,2,4).enemy('puffer',100,2.5,{rx:4}).enemy('jelly',106,3,{ry:1});
   /* for Rocko: coins on a bed of urchins */
   B.spikes(113,115,5).coins(113,6,3);
   B.checkpoint(119,5);
@@ -450,7 +452,7 @@ function w06l4(){
   B.fill(130,2,130,15,HARD).fill(160,2,160,15,HARD).fill(131,6,159,6,HARD).fill(131,11,159,11,HARD).clear(140,11,141,11);
   B.door(127,2,'p').door(133,2,'p').coins(137,2,4).enemy('shoresSandy',146).row(149,5,'?B?').door(157,2,'q');
   B.door(133,7,'q').enemy('snippy',146,7); w06Parasol(B,140,7,2); B.door(150,7,'s').door(157,7,'r');
-  B.coins(134,12,4).drop(152,12).row(155,12,'L').coins(144,12,6);
+  B.coins(134,12,4).drop(152,12).row(155,14,'L').coins(144,12,6);
   B.door(163,2,'r');
   /* beach balls over the last of the water, Gully on a post */
   B.bumper(177,4).bumper(181,5).bumper(185,4).coins(177,9,9);
@@ -462,7 +464,38 @@ function w06l4(){
   return B.L;
 }
 
-function w06l5(){ const B=LevelBuilder(64,'shores'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 6-5: Moonlit Pier. Night, and every lamp on the pier is lit. Along the beach in the moonlight, then up the pier's
+   pilings from plank to plank, by a blowhole's bubbles and past Gully on the tallest post, while the tide comes in
+   below and floods the beach; then along the deck, past a hut with a secret under the pier, to the pavilion at the end. */
+function w06l5(){
+  const B=LevelBuilder(234,'shores',46);
+  B.room(0,204).room(209,233,0,15,true);
+  B.ground(0,40).ground(48,72).ground(79,124).rise(0.2,27,40).set('pavilion',201);
+  B.sign(3,'The tide is coming in tonight! Up the pier, and keep ahead of it.');
+  B.coins(7,3,3).row(10,5,'?M?').enemy('snippy',16).row(22,5,'B?B').enemy('shoresSandy',30);
+  B.enemy('snapper',44.5,2,{rise:4}).arc(41,4,7);
+  B.fill(55,2,55,4,HARD).enemy('shoresGull',55,5).bumper(61,3).coins(61,8,3).enemy('shoresSandy',67);
+  w06Pier(B,73,78,3); B.enemy('jelly',75.5,0.4,{ry:0.4});
+  B.checkpoint(86);
+  B.row(90,5,'?M?').enemy('snippy',94);
+  /* up the pilings: plank, plank, plank, a blowhole's bubbles, and on up to the deck. The first drop on the way, the
+     second on a plank off the bubbles' way */
+  B.sign(97,'Climb the planks to the top of the pier!');
+  w06Pier(B,100,103,4); w06Pier(B,106,108,7); w06Pier(B,101,104,10);
+  w06Blow(B,107,11,10); w06Pier(B,103,104,18); B.drop(103,19);
+  w06Pier(B,111,114,19); w06Pier(B,117,119,22); B.drop(118,23); w06Pier(B,111,113,25); w06Pier(B,116,118,28);
+  /* for Blorp: the tallest post, with Gully on top */
+  B.fill(122,2,122,24,HARD).enemy('shoresGull',122,25).coinCol(122,26,2);
+  /* the deck: planks over the climb, then boards all the way to the pavilion */
+  w06Pier(B,98,124,30); B.fill(125,30,204,30,HARD); (B.L.piers=B.L.piers||[]).push([125,204,31]);
+  B.coins(127,32,3).enemy('snippy',132,31).row(136,35,'?F?').fill(141,31,141,32,HARD).enemy('shoresGull',141,33);
+  B.door(147,31,'x').bumper(154,32).coins(154,37,2).enemy('shoresSandy',160,31).row(165,35,'B?B');
+  B.goal(184,31);
+  /* under the pier: a flooded room with the third drop */
+  B.fill(205,2,208,45,GROUND).ground(205,233).fill(209,2,209,15,HARD).fill(233,2,233,15,HARD).fill(209,16,233,16,HARD);
+  B.door(212,2,'x').stairs(215,3).ground(218,228,5).clear(220,1,226,4).water(220,1,226,4).coins(221,2,3).drop(225,1).row(222,9,'?L?');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* a giant sandcastle for the landmark, its flags separate so they can flutter */
