@@ -1,10 +1,11 @@
 /* ================= World 26: Toybox Tumble ================= */
 /* The playroom, seen from toy height: a felt play-mat for a floor, alphabet blocks for steps, building bricks to bump,
    a wooden railway, a ball pit where the floor runs out, and the window going from afternoon sun to lamplight to the
-   night-light. The world that brings in the toy box's machinery: toy trains (rail carts), cracked blocks, Springles
-   (jack-in-the-boxes), marble chutes, conveyor belts and card bridges (crumbling blocks), with drums, springs and toy
-   cannons besides. Its own creatures are the Tin Tommies, who march their beat, and the Whizzers, clockwork mice that
-   wind up and dash. Major Windup, a tin soldier three heroes tall, holds the toy fort at the end. */
+   night-light. The world that opens Playland, and the toy box's machinery all at once: marbles rolling out of hatches,
+   toy trains (rail carts) with signals worked by timed buttons, a bookcase to climb, toy cannons and bumpers, and
+   Springles (jacks-in-the-box) throughout. Its own creatures are the Tin Tommies, who march their beat, and the
+   Whizzers, clockwork mice that wind up and dash. Major Windup, a tin soldier three heroes tall, holds the toy fort at
+   the end, and takes four stomps now, the last round quicker than the rest. */
 
 /* ---------- the tune ---------- */
 /* @song */
@@ -170,17 +171,17 @@ defBoss('windup','Major Windup','Major Windup runs down for good. When his key s
     lL.position.set(-1.4*k,4.6*k,0); lR.position.set(1.4*k,4.6*k,0); arm.position.set(-4*k,8.2*k,0); gun.position.set(4*k,8.2*k,0); key.position.set(0,6.8*k,-2*k);
     body.add(torso,lL,lR,arm,gun,key); tip.add(body); g.add(tip); Object.assign(g.userData,{tip,body,lL,lR,arm,gun,key}); return g; },
   box:e=>e.st==='down'||e.st==='tip'?[e.y,1.5]:[e.y,e.h],
-  tick(e,dt){ const p=player, rage=(e.hp0-e.hp)/e.hp0, pace=1.9+rage*1.5; e.inv=Math.max(0,e.inv-dt); e.stT-=dt;
+  tick(e,dt){ const p=player, rage=(e.hp0-e.hp)/e.hp0, last=e.hp<=3, pace=1.9+rage*1.5+(last?0.7:0); e.inv=Math.max(0,e.inv-dt); e.stT-=dt;
     if(e.st==='walk') e.st='wait';
     e.spiky=!(e.st==='down'||e.st==='tip');
     const far=Math.abs(p.x-e.x)>4.4;
     if(e.st==='wait'){ e.vx=0; e.dir=p.x<e.x?-1:1; if(e.stT<=0){ e.st='march'; e.stT=2.4; } }
     else if(e.st==='march'||e.st==='slow'){ e.dir=p.x<e.x?-1:1; const k=e.st==='slow'?Math.max(0,e.stT/1.5):1; e.wind=k; e.vx=far?e.dir*pace*k:0; e.legs+=dt*(4+rage*3)*k;
-      e.step-=dt*(0.4+0.6*k); if(e.step<=0){ e.step=0.45-rage*0.1; e.stamps++; if(e.onGround){ dust(e.x+(e.stamps%2?-0.5:0.5),e.y,2,e.stamps%2?-1:1); if(onScreen(e)){ soundAt(e.x); sfx.clonk(); } if(rage>0.3&&e.stamps%3===0&&e.st==='march'){ shockwave(e.x,e.y); shake(0.12); } } }
+      e.step-=dt*(0.4+0.6*k); if(e.step<=0){ e.step=0.45-rage*0.1-(last?0.06:0); e.stamps++; if(e.onGround){ dust(e.x+(e.stamps%2?-0.5:0.5),e.y,2,e.stamps%2?-1:1); if(onScreen(e)){ soundAt(e.x); sfx.clonk(); } if(rage>0.3&&e.stamps%(last?2:3)===0&&e.st==='march'){ shockwave(e.x,e.y); shake(0.12); } } }
       if(e.stT<=0){ if(e.st==='slow'){ e.st='tip'; e.stT=0.4; e.vx=0; sfx.gate(); } else { e.st='aim'; e.stT=0.8-rage*0.2; e.vx=0; soundAt(e.x); sfx.key(); } } }
     else if(e.st==='aim'){ e.vx=0; e.aim=Math.min(1,e.aim+dt*4); if(e.stT<=0){ e.st='fire'; e.stT=0; e.shots=0; } }
-    else if(e.st==='fire'){ e.vx=0; const want=1+Math.round(rage*2.4);
-      if(e.stT<=0&&e.shots<want&&!p.dead){ e.shots++; e.stT=0.5; e.aim=0.4; throwAt(e.x+e.dir*1.5,e.y+0.62,e.dir*8,0,w26mCork,'w26cork',{g:0,r:0.34,flat:true,life:4,col:'#d9a864'}); soundAt(e.x); sfx.pop(); }
+    else if(e.st==='fire'){ e.vx=0; const want=last?3:1+Math.round(rage*2.4);
+      if(e.stT<=0&&e.shots<want&&!p.dead){ e.shots++; e.stT=last?0.42:0.5; e.aim=0.4; throwAt(e.x+e.dir*1.5,e.y+0.62,e.dir*(last?9.5:8),0,w26mCork,'w26cork',{g:0,r:0.34,flat:true,life:4,col:'#d9a864'}); soundAt(e.x); sfx.pop(); }
       else if(e.stT<=0){ e.aim=0; e.n++; if(e.n%2===0){ e.st='slow'; e.stT=1.5; } else { e.st='march'; e.stT=2.2-rage*0.6; } } }
     else if(e.st==='tip'){ e.wind=0; e.tip=Math.min(1,1-e.stT/0.4); if(e.stT<=0){ e.st='down'; e.tip=1; e.stT=2.7-rage*0.8; shake(0.25); sfx.thud(); dust(e.x+e.dir*1.5,e.y,4,e.dir); } }
     else if(e.st==='down'){ e.vx=0; if(e.stT<=0){ e.st='rise'; e.stT=0.7; } }
@@ -205,7 +206,7 @@ THEMES.toybox={ music:'toybox', air:'bells',
   semi:'toyboxRuler', plat:['#ffc928','#c98a00'], dust:'#fff2d6', back:-6,
   liquid:{kind:'balls',a:'#ff5fa2',b:'#ffe14d',op:1,glint:'#7fd0ff',flow:0.25},
   bounce:{kind:'drum',cols:['#3a7ae8','#ffd23e','#1f3f8a']}, bounceCol:'#fff2d6',
-  crack:['#c8a8e8','#ecdcff','#8a6ab0'], cart:['#2f6fe0','#ffd23e','#2c2447'], rail:['#e8c888','#a8743e'],
+  crack:['#c8a8e8','#ecdcff','#8a6ab0'], bumper:['#e8443a','#fff2d6','#ffc928'], rope:['#ff5fa2','#c0407a','#ffc928'], door:['#3a7ae8','#ffc928','#e8443a'], cart:['#2f6fe0','#ffd23e','#2c2447'], rail:['#e8c888','#a8743e'],
   stackCols:['#e8443a','#ffc928','#4cc35a'], rollerCol:'#9fd6ff', bloom:0.9, hi:0.16, ao:0.75, sat:1.1,
   grade:{shadow:[0.97,0.96,1.04],high:[1.04,1.01,0.96]},
   skins:{copycat:w26mRobot, drone:w26mHeli, springle:w26mJack, roller:w26mMarble},
@@ -484,7 +485,45 @@ function w26l4(){
   B.warp(247,2,'in',true).coinBox(250,3,251,4).pod(254,2,0,24).row(256,10,'====').drop(258,12).coins(256,11,1).coins(259,11,1).row(262,5,'?L?').warp(265,2,'out');
   return B.L;
 }
-function w26l5(){ const B=LevelBuilder(64,'toybox'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 26-5: Fort Windup. Bedtime, only the night-light on, and the Major's toy fort at the end of the room. Along the
+   rampart under the fire of a toy cannon; a button that lifts the red portcullis and lays the blue drawbridge over
+   the moat, for five seconds; the courtyard, where a jack-in-the-box reaches the key to the armoury (the third drop is
+   locked in it) and a bumper throws you onto the battlement (the second); a toy train over the inner moat to the
+   keep, and a pipe down into it, where Major Windup is waiting. */
+function w26l5(){
+  const B=LevelBuilder(200,'toybox');
+  B.room(0,150).room(155,199);
+  B.ground(0,65).ground(76,126).ground(146,150,6);
+  B.set('fortX0',155).set('fortX1',199);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('toyboxTommy',15,2,{beat:2}).enemy('toyboxTommy',21,2,{beat:2});
+  /* the rampart, a cannon at its far end; the first drop over the walk */
+  B.stairs(27,3).ground(30,50,5).cannon(50,5,3.4).stairs(51,3,-1).coins(32,6,4).drop(40,9).enemy('copycat',44,5);
+  /* the portcullis and the drawbridge */
+  B.sign(55,'A button lifts the portcullis and lowers the drawbridge, for five seconds. Run!');
+  B.button(58,2,5).fill(63,2,63,15,RED).row(66,2,'UUUUUUUUUU').coins(66,4,10);
+  /* for Tumble: a guard hut with a cracked wall; for Blorp, a lone post */
+  B.fill(80,2,83,4,HARD).clear(81,2,82,3).cracked(80,2,80,3).coinBox(81,2,82,3).enemy('toyboxMouse',86);
+  B.row(88,5,'?H?').fill(89,6,89,13,HARD).coinCol(89,14,2);
+  B.checkpoint(93);
+  B.row(96,5,'?M?');
+  /* the armoury, locked; a jack-in-the-box up to the ruler where its key hangs */
+  B.fill(100,2,104,4,HARD).clear(101,2,103,3).locks(100,2,100,3).drop(102,2).coins(103,2,1);
+  B.enemy('springle',108).row(107,12,'===').key(108,13).coins(107,13,1);
+  /* for Pogo: a ruler too high to jump to */
+  B.row(113,9,'==').coins(113,10,2);
+  /* a bumper onto the battlement, and the second drop on it */
+  B.bumper(117,3).row(119,9,'====').drop(121,10).coins(119,10,2).enemy('toyboxTommy',123,2,{beat:1.5});
+  /* the toy train over the inner moat, a helicopter on guard, and up to the keep */
+  B.cart(127,2,3,[[8,0],[4,4],[4,0]]).coins(130,5,5).enemy('drone',137,9,{ry:2});
+  B.sign(146,'Major Windup! Hop his corks. When he runs down and topples, stomp him!',6);
+  B.warp(148,2,'w26fort',false,6);
+  /* the fort */
+  B.fill(151,2,154,15,GROUND).ground(155,199).fill(155,2,156,15,HARD).fill(196,2,199,15,HARD);
+  B.warp(158,2,'w26fort',true);
+  B.boss(184,163,193,12,'windup');
+  return B.L;
+}
+
 /* ---------- the island on the map ---------- */
 function w26mpCastle(){ const cs=['#e8443a','#3a7ae8','#ffc928','#4cc35a'], b=[[-14,0,-12,28,1.2,24,'#fff2d6']];
   /* the walls, in coloured bricks with studs on top */

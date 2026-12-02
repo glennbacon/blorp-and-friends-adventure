@@ -347,7 +347,7 @@ function w24l1(){
   B.enemy('fossilPiranha',79,2,{rise:3.5}).enemy('fossilPiranha',85,2,{rise:4,phase:0.8});
   B.drop(85,13);
   B.enemy('bones',99,9).warp(104,2,'h',false,9);
-  B.checkpoint(116).row(120,5,'?M?').enemy('fossilRaptor',124,3);
+  B.checkpoint(116).row(120,5,'?M?').enemy('fossilRaptor',124);
   /* the rib bridge: three spans that crumble, two gaps for the piranhas */
   B.sign(128,'Rib bridges crumble under you. Keep moving!',3);
   B.row(132,2,'KKKKKK').row(140,2,'KKKKKK').row(148,2,'KKKKK').coins(133,5,4).coins(141,5,4).coins(148,5,4);
@@ -356,7 +356,7 @@ function w24l1(){
   B.coins(134,10,14);
   B.sign(156,'Little raptors jump whenever you do.').enemy('fossilRaptor',162).enemy('fossilRaptor',165);
   /* for Blorp: a lone post */
-  B.fill(169,2,169,10,HARD).coinCol(169,11,3);
+  B.row(168,5,'?H?').fill(169,6,169,12,HARD).coinCol(169,13,2);
   /* an ammonite creeping round a rock over the path: it cannot be stomped */
   B.row(174,5,'HHH').enemy('fossilAmmo',175,6).coins(174,2,3);
   B.enemy('fossilTrike',181).stairs(184,5).fill(189,2,189,6,HARD);
@@ -404,7 +404,7 @@ function w24l2(){
   B.ground(141,146,10).ground(147,152,8).ground(153,158,6).ground(159,164,4).ground(165,184);
   B.coins(143,11,3).coins(149,9,3).coins(155,7,3).coins(161,5,3).fill(180,2,180,2,HARD);
   /* for Blorp: a lone post; for Pip: coins far out over the river */
-  B.fill(170,2,170,11,HARD).coinCol(170,12,3);
+  B.row(169,5,'?H?').fill(170,6,170,13,HARD).coinCol(170,14,3);
   B.row(174,5,'?B?').enemy('fossilRaptor',176);
   /* ribs on chains over the river, piranhas leaping between */
   B.sign(181,'Ribs on chains: step on at the near end of the swing.');
@@ -417,9 +417,119 @@ function w24l2(){
   B.door(231,2,'s',true).coinBox(234,3,236,4).geyser(239,2,8,4).coinCol(239,4,5).row(241,11,'====').drop(243,12).coins(241,12,2).row(237,15,'?L?').door(246,2,'t');
   return B.L;
 }
-function w24l3(){ const B=LevelBuilder(64,'fossil'); B.set('dig',1); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w24l4(){ const B=LevelBuilder(64,'fossil'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w24l5(){ const B=LevelBuilder(64,'fossil'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 24-3: The Dig Site. Noon among the diggers' tents, on a shelf of fossil stone with the quarry cut deep below it (a
+   fall there is a long one). The thunderplum and its bolt; a cracked floor to pound through into the dig, where the key
+   lies; Duggs in their spoil heaps, and a carved stone that drops into the trench; the locked gate; a cart over the
+   quarry; a tunnel under the cliff, with a drop in the cliff face that only a bolt opens; and a cache under a cracked
+   floor near the end. */
+function w24l3(){
+  const B=LevelBuilder(250,'fossil');
+  B.set('dig',1).liquid(0).start(3,6);
+  B.ground(0,90,6);
+  B.coins(7,7,3).row(11,9,'?T?').sign(16,'A thunderplum! In storm form {run} throws a bolt. It breaks fossil stone from afar.',6).enemy('fossilRaptor',22,6);
+  /* the dig: a cracked floor over a chamber with the key in it, and a trench to climb out of */
+  B.sign(26,'Fossil stone cracks. Pound it from above: {down} in mid-air.',6);
+  B.clear(30,2,45,4).cracked(30,5,34,5).key(40,2).coins(35,2,4).drop(43,2);
+  B.clear(46,2,57,5).stairs(54,4).enemy('fossilBlock',49.5,4);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(60,13,'==').coins(60,14,2);
+  B.enemy('dugg',63,6).row(66,9,'?B?').enemy('dugg',71,6).enemy('fossilTrike',75,6);
+  B.sign(77,'Locked! The key is back in the dig.',6).locks(80,6,80,9).fill(80,10,80,15,HARD);
+  /* the cart over the quarry */
+  B.sign(85,'Step onto the cart, and it runs along its rail.',6);
+  B.cart(91,6,3,[[12,0],[6,3],[13,0]]).arc(95,8,7).coins(110,12,4).enemy('swoop',112,13,{span:8});
+  B.ground(125,150,9).checkpoint(129,9).row(133,12,'?T?').enemy('fossilRaptor',140,9).row(146,13,'I');
+  /* the cliff: a tunnel under it for the way on, and high in its face an alcove that only a bolt opens */
+  B.ground(151,185).fill(155,5,185,15,GROUND).cracked(155,9,155,10).clear(156,9,158,10).drop(157,9,'storm');
+  B.sign(152,'A bolt reaches the stone up there. Then jump in!');
+  B.enemy('dugg',166).enemy('fossilAmmo',176,4,{leash:3}).coins(160,2,4).coins(170,3,4);
+  B.ground(186,249).row(188,5,'B?B').enemy('fossilTrike',194);
+  /* a shelf with a cache under a cracked floor */
+  B.stairs(196,4).ground(200,212,6).clear(201,3,207,4).cracked(202,5,205,5).drop(206,3).coins(201,3,4).row(203,9,'?L?');
+  B.enemy('dugg',210,6);
+  /* for Rocko: coins over spikes in a dip; for Blorp: a lone post */
+  B.spikes(215,218).coins(215,3,4).row(221,5,'?H?').fill(222,6,222,12,HARD).coinCol(222,13,2);
+  B.goal(228);
+  return B.L;
+}
+/* 24-4: Behind the Falls. A cave behind the water, dim, lit by amber and by the daylight that comes through the falls.
+   Stalactites that shiver and drop; a creeper to swing over the underground river; the spray behind the falls,
+   rising in bubbles to a high road over a flooded gallery where piranhas patrol (fall in, and swim to a gap to leap
+   back up); bone scales over the river; a chimney up into the light with a geyser in it; and a tar wall to kick up. */
+function w24l4(){
+  const B=LevelBuilder(244,'fossil');
+  B.room(0,225).room(230,243,0,15,true);
+  B.fill(0,12,225,15,GROUND).clear(140,12,160,15);
+  B.ground(0,36).ground(50,55).ground(56,90).ground(91,104).ground(116,117).ground(130,177).ground(178,205,9).ground(206,225);
+  B.sign(4,'Behind the falls. Mind the roof!').coins(8,3,3).row(11,5,'?M?').enemy('bones',16);
+  B.sign(19,'Stalactites shiver, then drop. Tease them down, or run under.');
+  B.enemy('fossilStal',23,11).enemy('fossilStal',26,11).enemy('fossilStal',29,11).coins(22,3,9);
+  /* a creeper over the underground river */
+  B.vine(43,11,8,0.9,1.7).enemy('fossilPiranha',40,2,{rise:3}).enemy('fossilPiranha',46,2,{rise:3,phase:0.9});
+  /* the spray behind the falls rises in bubbles to the high road; under it, a flooded gallery */
+  B.sign(50,'Ride the bubbles up to the high road.');
+  B.bubbles(52,2,9,1.7).water(56,2,90,5).fill(56,7,90,7,GROUND).clear(66,7,67,7).clear(79,7,80,7);
+  B.enemy('fossilShoal',62,3,{rx:4}).enemy('fossilShoal',73,3,{rx:4,sp:1}).enemy('fossilShoal',85,3,{rx:3}).coins(68,2,10);
+  B.enemy('bones',61,8).enemy('fossilStal',71,11).enemy('fossilStal',75,11).drop(73,8).enemy('bones',86,8).coins(58,8,3).coins(82,8,3);
+  B.checkpoint(96).row(100,5,'?M?');
+  /* bone scales over the river: the pan stood on sinks, the other rises */
+  B.sign(103,'Bone scales! Jump from the sinking pan to the rising one.');
+  B.scales(106,3,111,3,3,3).scales(119,3,124,3,3,3).enemy('fossilPiranha',114,2,{rise:4}).enemy('fossilPiranha',127.5,2,{rise:4,phase:0.7});
+  /* for Tumble: a cracked door into a cache of coins */
+  B.fill(133,2,137,4,HARD).clear(134,2,136,3).cracked(133,2,133,3).coinBox(134,2,136,3);
+  /* the chimney into the light: a geyser to a ledge with the second drop, and a pipe */
+  B.geyser(146,2,9,4.5).coinCol(146,4,6).row(150,12,'========').drop(151,13).warp(155,1,'b',false,13).enemy('fossilRaptor',138);
+  /* for Blorp: a lone post up the chimney */
+  B.row(141,5,'?H?').fill(142,6,142,13,HARD).coins(142,14,1);
+  B.warp(163,2,'c',true).enemy('fossilAmmo',168,5,{leash:2}).row(167,4,'HHH').coins(167,2,3);
+  /* a tar wall and a shelf, to kick up between */
+  B.sign(172,'Tar holds you while you kick your way up.').sticky(174,3,174,8).fill(174,2,174,2,HARD);
+  B.coinCol(176,4,4).enemy('fossilStal',186,11).enemy('fossilStal',192,11).enemy('bones',198,9).row(190,9,'I');
+  B.goal(209);
+  /* an amber pocket off the pipe: a geyser, a shelf, the third drop */
+  w24Hut(B,230,243,16);
+  B.warp(232,2,'b',true).coinBox(235,3,236,4).geyser(238,2,6,4).coinCol(238,4,4).row(239,9,'===').drop(240,10).row(234,7,'L').warp(241,2,'c');
+  return B.L;
+}
+/* 24-5: The Great Skeleton. Sunset, and the climb up the bones of the biggest giant of all, from the river to the top
+   of its skull. Slabs that drop away over the river; then geysers in step up the shins; ribs that crumble, zigzagging up
+   to the hips (the checkpoint); a creeper swung from the hips out to a ledge on the canyon wall, and spine bones up
+   from it to the shoulders; the neck, with raptors on it; and the flag on the skull. A fall lands on the bones below.
+   A pipe on the hips goes down to a hollow bone with the third drop in it. */
+function w24l5(){
+  const B=LevelBuilder(124,'fossil',60);
+  B.set('rim',50).room(0,99,0,59).room(104,123,0,15,true);
+  B.ground(0,19).ground(35,99).fill(96,2,99,59,GROUND).fill(100,16,123,59,GROUND);
+  /* the river at the giant's feet: slabs that drop a moment after they are stood on */
+  B.coins(6,3,3).row(9,5,'?M?').enemy('bones',15);
+  B.sign(17,'These slabs drop a moment after you land. Do not hang about!');
+  B.fall(21,4,3).fall(26,5,3).fall(31,4,3).enemy('fossilPiranha',24.5,2,{rise:4}).enemy('fossilPiranha',29.5,2,{rise:4.5,phase:0.8}).coins(21,11,13);
+  B.enemy('fossilTrike',40);
+  /* the spine, from the hips to the neck */
+  B.fill(46,6,47,44,HARD);
+  /* the shins: two geysers in step, up onto the first ribs */
+  B.sign(50,'Climb the great skeleton! Start with the geysers.');
+  B.geyser(52,2,5,4,0).row(55,7,'====').geyser(58,8,5,4,3).row(61,13,'=====').coinCol(52,4,3).coinCol(58,10,3).drop(63,15);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(89,9,'==').coins(89,10,2).enemy('fossilRaptor',80);
+  /* ribs that crumble, zigzagging up to the hips */
+  B.row(68,16,'KKK').row(73,19,'KKK').row(78,22,'KKK').coins(68,18,3).coins(73,21,3);
+  B.fill(48,25,75,25,HARD).checkpoint(56,26).row(62,29,'?M?').enemy('fossilRaptor',66,26).row(59,30,'I');
+  B.warp(70,2,'s',false,26).warp(50,2,'t',true,26);
+  /* the creeper from the hips to a ledge on the canyon wall, and spine bones up to the shoulders */
+  B.sign(73,'Swing out on the creeper to the ledge on the wall.',26);
+  B.vine(79,35,8,0.9,1.7).fill(88,29,95,29,HARD).row(89,32,'====').row(84,35,'====').coins(90,31,4).enemy('swoop',93,42,{span:10});
+  B.fill(62,37,82,37,HARD).enemy('fossilRaptor',70,38).row(66,41,'?B?');
+  /* the neck, with an ammonite creeping round a bone */
+  B.row(56,40,'====').row(50,43,'====').row(55,46,'===').row(63,43,'H').enemy('fossilAmmo',63,44);
+  /* the skull, the flag, and a spring up to a ledge over it with the second drop */
+  B.fill(48,49,95,49,HARD).row(54,49,'=====').spring(62,50).row(52,56,'====').drop(53,57).coins(57,52,3);
+  B.enemy('swoop',70,55,{span:9}).goal(74,50);
+  /* the hollow bone */
+  w24Hut(B,104,123,16);
+  B.warp(106,2,'s',true).coinBox(109,3,111,4).geyser(114,2,6,4).coinCol(114,4,4).row(115,9,'====').drop(117,10).row(109,7,'L').warp(120,2,'t');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the great skeleton: a giant on two legs, tail out behind, jaws open to the east */

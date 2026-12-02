@@ -422,6 +422,8 @@ function w11l3(){
   B.fill(23,9,27,11,HARD).clear(24,9,26,10).cracked(27,9,27,10).coinBox(24,9,26,10);
   B.enemy('copycat',34,9).drop(42,11).coins(40,10,5).enemy('ribbit',52,9);
   B.pod(66,9,-20,24).coinCol(64,11,3);
+  /* past the cannon, a pipe down to the drum room */
+  B.warp(69,2,'in',false,9).warp(58,2,'out',true,9);
   /* tier two: a crumbling bridge, then the shaft at the far end */
   B.fill(0,15,30,16,GROUND).row(31,16,'KKKKKKK').fill(38,15,61,16,GROUND);
   B.enemy('jungleToucan',34,22,{rx:4}).enemy('boing',46,17).coins(32,18,5);
@@ -434,9 +436,8 @@ function w11l3(){
   B.fill(33,26,34,27,HARD).enemy('prickle',33,28);
   B.vine(46,32,5).coins(44,30,5).drop(46,30);
   B.row(67,29,'KK').row(64,32,'KK');
-  /* tier four: a pipe to the drum room, and a cannon up over the lip */
+  /* tier four: a cannon up over the lip */
   B.fill(20,33,62,34,GROUND);
-  B.warp(55,2,'in',false,35).warp(50,3,'out',true,35);
   B.enemy('jungleToucan',40,40,{rx:5}).enemy('copycat',36,35).row(28,38,'?B?');
   B.pod(21,35,25,26).coinCol(24,40,3);
   /* the top */

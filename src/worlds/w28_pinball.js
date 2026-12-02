@@ -309,9 +309,120 @@ THEMES.pinball={ music:'pinball', air:'hum',
 /* a secret room past the hut: walled in to the top, a pipe in at the left and a pipe out at the right */
 function w28Vault(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0,2,x0,H-1,HARD).fill(x1,2,x1,H-1,HARD); return B; }
 
-function w28l1(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w28l2(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w28l3(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 28-1: Plunger Lane. The space table, and the first ball in play: a field of bumpers over the drain to bounce from one
+   to the next, a Steelie on the playfield, Pop-ups in their slots, a cage of drop targets to pound through, the
+   plunger that shoots the hero up onto the top lane, a rope out over the drain, and a pipe down to the bonus vault. */
+function w28l1(){
+  const B=LevelBuilder(262,'pinball');
+  B.room(0,227).room(232,261,0,15,true);
+  B.ground(0,30).ground(48,140).ground(154,159,6).ground(175,227);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('blob',17);
+  /* the bumper field over the drain; the first drop over the second bumper */
+  B.sign(21,'Bumpers! Land on one to bounce. Hold {jump} to bounce higher.');
+  B.bumper(33,3).bumper(37,4).bumper(41,3).bumper(45,4).drop(37,8).coins(33,6,1).coins(41,6,1).coins(45,7,1);
+  /* the first Steelie, rolling to and fro over the open playfield */
+  B.sign(51,'A Steelie! Too hard to stomp. Jump over it.').enemy('pinSteelie',64).row(58,5,'B?B');
+  B.sign(70,'Pop-ups! Stomp them when they stand up.').enemy('pinTarget',76).enemy('pinTarget',81);
+  /* the cage of drop targets: pound through the top for the second drop; the thunderplum above it */
+  B.sign(83,'Drop targets! Pound them from above: {down} in the air.');
+  B.fill(85,2,85,3,HARD).fill(87,2,93,6,HARD).clear(88,2,92,5).cracked(89,6,91,6).drop(90,2).coins(88,2,2).coins(91,2,2).row(90,10,'T');
+  /* for Tumble, or a storm bolt: a bank of targets with coins behind it */
+  B.fill(97,2,101,5,HARD).clear(98,2,100,4).cracked(97,2,97,4).coinBox(98,2,100,4);
+  B.checkpoint(106).row(109,5,'?M?');
+  /* the plunger, and the top lane over the wall; underneath it, a hidden life */
+  B.sign(114,'The plunger! Step in and hold on tight.').pod(119,2,6,24);
+  B.fill(122,2,124,11,HARD).fill(122,10,136,11,HARD).coins(126,12,8).coinBox(128,3,134,3).row(131,6,'I');
+  /* a rope out over the drain to a post, then bumpers on to the far side; for Pip, coins far out above */
+  B.vine(143,15,6).coins(146,14,8);
+  B.bumper(163,4).bumper(167,5).bumper(171,4).coins(167,9,1);
+  B.enemy('pinSteelie',188).enemy('blob',184);
+  /* for Pogo: a rail too high to jump to */
+  B.row(180,9,'==').coins(180,10,2);
+  /* for Blorp: a chrome post on a block */
+  B.row(192,5,'?H?').fill(193,6,193,13,HARD).coinCol(193,14,2);
+  B.warp(197,2,'in').warp(201,3,'out',true);
+  /* for Rocko: coins over a pair of spikes */
+  B.spikes(204,205).coins(204,3,2);
+  B.goal(208);
+  /* the bonus vault: a bumper up to a wireform rail and the third drop */
+  w28Vault(B,232,261,16);
+  B.warp(234,2,'in',true).coinBox(238,3,240,5).bumper(244,3).row(246,10,'====').drop(248,11).coins(246,11,1).coins(249,11,1).row(252,5,'?L?').warp(256,2,'out');
+  return B.L;
+}
+/* 28-2: Jungle Ramps. The jungle table is all ramps and kickers: flippers that kick whoever lands on them, boost
+   pads up a ramp and a long leap over the drain, the first Magnet, a cart in a wireform loop, swinging ledges, a
+   chain of kickers across the widest drain, and a cellar under the target lane to pound into. */
+function w28l2(){
+  const B=LevelBuilder(250,'pinball');
+  B.ground(0,34).ground(38,50).ground(62,80).ground(111,124).ground(151,168).ground(189,249);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',15);
+  /* the first flipper: it kicks you up onto the rail over the wall */
+  B.sign(17,'A flipper! Land on it and it kicks you on.').enemy('pinFlipper',21,2,{dir:1});
+  B.fill(27,2,28,5,HARD).row(25,10,'=====').coins(25,11,5);
+  /* a ramp of boost pads and a long leap over the drain; the first drop over the middle of it */
+  B.sign(39,'A ramp! Run up the pads and jump at the end.').boost(44,50,1).drop(56,7).arc(52,6,8);
+  B.sign(64,'A Magnet! It tugs you toward it. Stomp it.').enemy('pinMagnet',72,6).enemy('blob',76);
+  /* the wireform: a cart loops up and over the drain */
+  B.cart(81,2,3,[[6,0],[6,4],[6,0],[6,-4],[3,0]],4.5).coins(88,6,3).coins(94,10,6).coins(104,6,2);
+  B.checkpoint(114).row(117,5,'?M?');
+  /* for Nutmeg: a Spikit pacing a shelf of coins */
+  B.row(120,6,'HHHH').coins(120,7,2).enemy('spikit',122,7);
+  /* swinging ledges over the drain; for Pip, coins far up between them */
+  B.plat(130,4,3,'s',6,1.2).plat(141,4,3,'s',6,1.2,1.4).coins(133,13,10);
+  B.enemy('pinMagnet',158,7).enemy('pinSteelie',163);
+  /* for Pogo: a rail too high to jump to */
+  B.row(154,9,'==').coins(154,10,2);
+  /* the kickers: a chain of launch pods across the widest drain */
+  B.sign(166,'Kickers! Jump in.').pod(172,3,40,22).pod(180,7,45,20).coins(175,9,3).coins(183,12,3);
+  /* a second flipper by the wall, kicking up to the rail and the second drop */
+  B.enemy('pinFlipper',191,2,{dir:1}).row(196,8,'====').drop(198,9).coins(196,9,1).coins(199,9,1);
+  /* the target lane, with a cellar under it: a hatch of drop targets to pound through, the third drop below, and a
+     hole at the far end to climb out by */
+  B.stairs(201,4).ground(205,219,6).clear(208,2,217,4).cracked(209,5,210,5).coinBox(208,2,210,3).drop(215,2).clear(216,5,217,5).fill(218,2,218,3,HARD);
+  B.enemy('pinTarget',212,6).stairs(220,4,-1);
+  /* for Tumble: a low tunnel through a bank of targets, coins inside */
+  B.fill(226,3,231,4,HARD).coins(226,2,6);
+  B.goal(234);
+  return B.L;
+}
+/* 28-3: Multiball Manor. The haunted table lets the steel balls loose: hatches at the tops of the lanes send them
+   rolling down the steps at you, to be hopped on or jumped. Under the top rail the Tilt-bobs swing, and a kicker
+   shoots the bold up onto the rail itself; up the tiers of the multiball lane against the flow of balls, over the
+   drain, and through a door into the crypt. */
+function w28l3(){
+  const B=LevelBuilder(262,'pinball');
+  B.room(0,227).room(232,261,0,15,true);
+  B.ground(0,108).ground(109,120,5).ground(121,132,8).ground(133,146,11).ground(157,227);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
+  /* the first hatch, at the top of a flight of steps */
+  B.sign(17,'Multiball! Hop on the balls, or jump them.');
+  B.stairs(24,6).fill(30,2,41,7,HARD).chute(41,8,3.2,-1).coins(32,9,6);
+  /* the Tilt-bobs under the top rail; a kicker up to the rail itself, and the second drop along it */
+  B.sign(52,'Tilt-bobs! Wait for the swing, then run under.');
+  B.fill(60,12,86,12,HARD).enemy('pinTilt',67,11.5,{len:8.5,amp:1,sp:1.6}).enemy('pinTilt',79,11.5,{len:8.5,amp:1,sp:1.6,phase:1.8});
+  B.pod(57,6,12,22).coins(57,9,1).coins(62,13,4).drop(76,13).coins(80,13,4);
+  B.checkpoint(92).row(95,5,'?M?');
+  /* for Tumble: a bank of targets with coins behind it */
+  B.fill(101,2,105,4,HARD).clear(102,2,104,3).cracked(101,2,101,3).coinBox(102,2,104,3);
+  /* the multiball lane: three tiers, a hatch at the top of each, and the first drop over the lowest */
+  B.chute(132,8,3.4,-1).chute(146,11,3.4,-1,1.7).drop(115,8).coins(112,7,2).coins(117,7,2);
+  /* for Pogo: a rail too high to jump to */
+  B.row(125,14,'==').coins(125,15,2);
+  /* over the drain from the top tier; for Pip, coins far out */
+  B.arc(148,12,8).coins(149,15,8);
+  B.enemy('pinSteelie',166).enemy('pinMagnet',172,7).enemy('pinTarget',180);
+  /* for Blorp: a chrome post on a block */
+  B.row(184,5,'?H?').fill(185,6,185,13,HARD).coinCol(185,14,2);
+  /* for Rocko: coins over a pair of spikes */
+  B.spikes(189,190).coins(189,3,2);
+  B.sign(193,'A door. What is behind it?').door(196,2,'a').door(201,2,'b',true);
+  B.goal(208);
+  /* the crypt: a Tilt-bob over the floor, a bumper up to the rail and the third drop, and a life */
+  w28Vault(B,232,261,16);
+  B.door(234,2,'a',true).coinBox(237,3,239,4).fill(232,12,261,12,HARD).enemy('pinTilt',243,11.5,{len:7.6,amp:0.9,sp:1.5});
+  B.bumper(249,3).row(251,8,'===').drop(252,9).row(254,5,'?L?').door(258,2,'b');
+  return B.L;
+}
 function w28l4(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w28l5(){ const B=LevelBuilder(64,'pinball'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 

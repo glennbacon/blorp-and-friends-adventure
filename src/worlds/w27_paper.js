@@ -487,8 +487,43 @@ function w27l3(){
   B.door(47,46,'w27d',true).coinBox(50,46,51,47).fill(54,46,56,49,HARD).drop(55,51).coins(54,50,3).row(59,50,'?L?').enemy('paperFortune',62,46).door(66,46,'w27e');
   return B.L;
 }
-function w27stub(){ const B=LevelBuilder(64,'paper'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-const w27l4=w27stub;
+/* 27-4: The Pop-Up Book, drawn on blueprint. The level is a book of five pages, each a room of its own, walled to the
+   top and joined by doors. A switch folds the red card flat and the blue card up; a bridge over the ink is half of
+   each, with the switch on an island halfway. The thunderplum's bolt breaks cracked card and flips switches from afar:
+   a pocket in the binding hides a drop behind cracked card over the ink. Then a crane flies the fourth page under red
+   posts, and a door on the last page leads up to the attic. */
+function w27l4(){
+  const B=LevelBuilder(295,'paper');
+  B.room(0,43).room(47,99).room(103,155).room(159,215).room(219,264).room(268,293,0,15,true);
+  for(const x of [44,100,156,216,265]) B.fill(x,0,x+2,15,GROUND);
+  /* page one: the thunderplum, and a switch that opens the red gate */
+  B.ground(0,43).coins(4,3,3).row(9,5,'?T?');
+  B.sign(13,'A thunderplum! Its bolt ({run}) breaks cracked card and flips switches from afar.');
+  B.enemy('paperFortune',19);
+  /* for Tumble: a card box with a cracked door */
+  B.cracked(23,2,23,3).fill(23,4,27,4,HARD).fill(27,2,27,3,HARD).coinBox(24,2,26,3);
+  B.sign(29,'Hit the switch: the red card folds flat and the blue folds up.');
+  B.row(32,5,'X').row(31,9,'UUU').coins(31,10,3).fill(37,2,37,15,RED).door(41,2,'p1');
+  /* page two: a bridge half blue and half red, with a switch on an island halfway */
+  B.ground(47,55).ground(76,99).door(49,2,'p1').row(53,6,'X');
+  B.sign(51,'Flip the switch halfway across!');
+  B.row(56,4,'UUUUUUUUU').fill(65,0,66,4,HARD).row(65,8,'X').row(67,4,'RRRRRRRRR').drop(60,7).coins(69,6,5);
+  B.enemy('gloop',82).row(86,5,'B?B').enemy('paperHopper',91).door(96,2,'p2');
+  /* page three: the halfway flag; a stamp over the way; and past the door on, a pocket of cracked card over the ink */
+  B.ground(103,139).door(105,2,'p2').checkpoint(109).row(113,5,'?T?').enemy('paperStamp',120,9).enemy('paperHopper',125);
+  B.door(130,2,'p3').enemy('paperFortune',135).row(135,9,'==').coins(135,10,2);
+  B.fill(143,2,155,15,HARD).clear(144,2,146,4).cracked(143,2,143,4).drop(145,2,'storm').coins(146,2,1);
+  /* page four: a crane over the ink, red posts to hop, and a drop for a hop from the crane; for Pip, coins high */
+  B.ground(159,170).door(161,2,'p3').row(164,5,'B?B');
+  B.sign(166,'Hop the posts as the crane flies!');
+  B.cart(171,2,3,[[31,0]],4.5).fill(180,2,180,2,RED).fill(194,2,194,2,RED).drop(187,6).coins(182,4,3).coins(196,4,3).coins(176,10,4);
+  B.ground(205,215).enemy('paperFortune',209).door(213,2,'p4');
+  /* page five: the flag, and a door up to the attic */
+  B.ground(219,264).door(221,2,'p4').row(225,5,'?L?').door(229,2,'att').enemy('paperHopper',233).goal(238);
+  /* the attic: a springshroom up to a ruler with the third drop */
+  B.ground(268,294).fill(268,2,268,15,HARD).fill(293,2,294,15,HARD).door(271,2,'att').coinBox(274,2,275,3).spring(278,2).row(280,8,'===').drop(281,9).coins(285,3,4);
+  return B.L;
+}
 function w27l5(){ const B=LevelBuilder(80,'paper'); B.ground(0,79).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?');
   B.fill(40,2,41,15,HARD).fill(78,2,79,15,HARD).warp(36,2,'bx').warp(42,2,'bx',true).boss(62,46,76,12,'crumple'); return B.L; }
 
