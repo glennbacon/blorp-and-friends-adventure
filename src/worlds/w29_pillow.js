@@ -359,9 +359,9 @@ function w29l2(){
   B.row(48,5,'B?B').row(52,5,'I').enemy('pillowSock',55);
   /* up onto the chest of drawers; balls of wool roll off the top of it */
   B.stairs(57,3).ground(60,92,5).chute(84,10,3.4,-1).enemy('pillowBunny',70,5);
-  B.coins(63,7,3).coins(74,8,3);
+  B.coins(63,7,3).coins(72,8,3).drop(77,8);
   /* three ropes from the top of the drawers; far out over them, coins for a hero who can hang in the air */
-  B.vine(98,14,6).vine(106,14,6,0.9,1.7,1.2).vine(114,14,6,0.9,1.7,2.4).coins(102,12,3).coins(110,12,3);
+  B.vine(98,12,6).vine(106,12,6,0.9,1.7,1.2).vine(114,12,6,0.9,1.7,2.4).coins(102,11,3).coins(110,11,3);
   B.checkpoint(125).row(129,5,'?M?').row(134,5,'?').enemy('mimic',136).row(138,5,'?').enemy('pillowSock',145);
   /* a rope whose swing carries a hero who lets go at the bottom up to the second drop */
   B.vine(156,13,7,0.9,1.5).drop(157,11);

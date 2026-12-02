@@ -400,7 +400,60 @@ function w30l2(){
   B.warp(231,2,'tent',true).coinBox(234,3,237,4).bumper(240,3).bumper(244,6).bumper(248,9).row(250,12,'====').drop(252,13).row(237,12,'====').coins(237,13,4).warp(251,2,'out');
   return B.L;
 }
-function w30l3(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 30-3: The Hall of Mirrors. Full night, and inside the hall a row of mirrored rooms joined by doors in their
+   frames. Every room is a reflection of itself, and the Copycats in it are reflections that got loose: they jump when
+   you jump. A mirror on the first room's high shelf leads to a dressing room; in the second a switch swaps the red
+   mirrors for the blue; the third is a low corridor over holes in the floor; and in the last three doors stand one
+   above the other, and only the one the coins point to leads out. */
+function w30l3(){
+  const B=LevelBuilder(246,'park');
+  B.set('hall',[40,226]);
+  B.room(0,41).room(42,78).room(79,114).room(115,151).room(152,191).room(192,226).room(227,245,0,15,true);
+  B.ground(0,245);
+  /* outside on the boards */
+  B.coins(5,3,3).row(9,5,'?M?').enemy('parkToy',17).enemy('swoop',27,9,{span:8});
+  /* for Blorp: a lone flagpole with coins on its top */
+  B.fill(31,2,31,10,HARD).coinCol(31,11,3);
+  B.sign(34,'The hall of mirrors! Press {down} at a mirror to step through it.');
+  B.fill(40,2,41,15,HARD).door(38,2,'a');
+  /* room 1: shelves either side of a stack of prize blocks, two Copycats, and a drop on top of the stack */
+  B.fill(42,2,42,15,HARD).fill(78,2,78,15,HARD).door(44,2,'a');
+  B.row(49,6,'===').row(69,6,'===').row(57,9,'B?B?B').drop(59,11).coins(57,10,1).coins(61,10,1);
+  B.enemy('copycat',53).enemy('copycat',66);
+  /* for Pogo: a shelf high over the stack */
+  B.row(58,14,'===').coins(58,15,3);
+  /* the high mirror on the right-hand shelf, to the dressing room */
+  B.row(72,10,'====').door(74,11,'x');
+  B.door(76,2,'b');
+  /* room 2: a switch swaps the red mirrors for the blue; a red one stands in the way to the floor's far end */
+  B.fill(79,2,79,15,HARD).fill(114,2,114,15,HARD).door(81,2,'b');
+  B.sign(84,'Bump the switch from below to swap the red mirrors for the blue.');
+  B.row(87,5,'===').row(88,9,'X').fill(103,2,104,15,RED);
+  B.row(93,6,'UU').row(97,9,'UU').row(100,12,'UUU').drop(101,13).enemy('copycat',96);
+  B.row(108,5,'?B?').door(111,2,'c');
+  /* room 3: a low corridor over holes in the floor, a Copycat on every island */
+  B.fill(115,2,115,15,HARD).fill(151,2,151,15,HARD).door(117,2,'c');
+  B.checkpoint(120).row(124,5,'?M?');
+  B.fill(127,8,150,15,HARD).clear(127,0,129,1).clear(133,0,135,1).clear(139,0,141,1);
+  B.enemy('copycat',131).enemy('copycat',137).door(143,2,'d');
+  /* for Tumble: a tunnel one tile high at the corridor's end, full of coins */
+  B.fill(145,3,150,7,HARD).coins(145,2,6);
+  /* room 4: three mirrors one above the other; only the middle one leads out, and the coins point to it */
+  B.fill(152,2,152,15,HARD).fill(191,2,191,15,HARD).door(154,2,'d');
+  B.sign(157,'Only one of these mirrors is a way out. Follow the coins!');
+  B.enemy('copycat',163).enemy('saw',170,5.5,{ry:3,sp:1.2}).enemy('copycat',176);
+  B.row(180,5,'===').row(184,5,'HHHHHH').row(184,9,'HHHHHH');
+  B.door(188,2,'w1').door(188,6,'e').door(188,10,'w2');
+  B.coins(181,7,3).coins(184,7,2).door(155,2,'w1',true).door(156,2,'w2',true);
+  /* back out on the boards, and the flag */
+  B.fill(192,2,192,15,HARD).door(195,2,'e');
+  B.enemy('parkToy',199).goal(204);
+  B.fill(223,2,226,15,HARD);
+  /* the dressing room: a trampoline to the top shelf, a life, and the third drop */
+  B.fill(227,2,227,15,HARD).fill(245,2,245,15,HARD).door(229,2,'x');
+  B.coinBox(232,3,235,4).row(238,2,'J').row(239,10,'====').drop(241,11).row(234,12,'?L?');
+  return B.L;
+}
 function w30l4(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w30l5(){ const B=LevelBuilder(64,'park'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 

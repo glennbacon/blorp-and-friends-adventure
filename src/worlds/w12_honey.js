@@ -362,6 +362,8 @@ function w12l3(){
   B.room(0,233).room(240,263,0,17,true);
   B.ground(0,40).ground(45,140).ground(171,233);
   B.coins(5,3,3).row(9,5,'?M?').enemy('gloop',15);
+  /* for Blorp, a lone post of wax by the gate with coins on top */
+  B.fill(0,2,0,9,HARD).coins(0,10,1);
   /* a belt that helps, and the first drop over the gap at its end */
   B.sign(18,'Belts of wax carry you along. Go with them and you fly; go against them and you crawl.');
   B.conveyor(22,40,1,1).coins(26,3,4).arc(39,3,7).drop(42,6);
@@ -374,8 +376,8 @@ function w12l3(){
   B.fill(87,4,87,14,HARD).sticky(87,6,87,9).fill(91,2,140,9,GROUND).sticky(91,2,91,4).sticky(91,7,91,9).coinCol(89,4,6);
   B.checkpoint(96,10);
   B.row(99,13,'?M?');
-  /* a belt against you on the high floor; for Blorp, a lone pillar with coins on top */
-  B.conveyor(104,114,9,-1).coins(106,11,6).fill(118,10,118,15,HARD).coins(118,16,1);
+  /* a belt against you on the high floor */
+  B.conveyor(104,114,9,-1).coins(106,11,6);
   B.enemy('honeyGuard',126,10,{rx:3}).fill(130,15,140,17,GROUND).enemy('honeygrub',135,14,{rx:3});
   /* belts over the honey, running for the edge, and royal jelly in the middle: a held bounce reaches the second drop */
   B.sign(138,'These belts carry you to the edge. Jump before they tip you in!',10);

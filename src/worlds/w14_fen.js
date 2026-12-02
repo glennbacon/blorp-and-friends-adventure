@@ -377,7 +377,7 @@ function w14l3(){
 function w14l4(){
   const B=LevelBuilder(250,'fen'); B.liquid(1.5).set('dark',0.6);
   B.ground(0,26).ground(52,80).ground(95,122).ground(158,186).ground(214,249);
-  w14Lamps(B,[4,12,21,[33,1.2],[45,1.2],55,66,77,[88,1.2],98,108,118,[127,1.2],[150,1.2],161,170,183,[193,1.2],[203,1.2],217,226,236]);
+  w14Lamps(B,[4,12,21,[33,1.2],[45,1.2],55,66,77,[88,1.2],98,108,118,[127,1.2],[150,1.2],161,170,183,[193,1.2],[203,1.2],217,226]);
   B.set('shrooms',[[136,3],[143,3]]);
   B.coins(5,3,3).row(9,5,'?M?').enemy('gloop',17);
   B.sign(21,'Step into a punt, and it poles itself along. Mind what leaps from the water!');

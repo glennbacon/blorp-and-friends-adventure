@@ -297,8 +297,8 @@ THEMES.foghorn={ music:'foghorn', air:'wind',
     for(let i=0;i<Math.max(2,Math.round(W/60));i++){ const m=new T.Mesh(geo('w10BuoyFar',w10fBuoy,1),MAT.vox), x=R()*W, z=-14-R()*14, ph=R()*7; m.position.set(x,1.1,z); world.add(m);
       critters.push({tick(dt,time){ m.position.y=1.05+Math.sin(time*1.4+ph)*0.15; m.rotation.z=Math.sin(time*1.1+ph)*0.25; }}); }
     /* fog banks drifting along the water */
-    const fb=TH.fogBank||0;
-    for(let i=0;i<Math.round(W/12*fb);i++){ const m=new T.Mesh(geo('w10FogBank',()=>[[-8,0,-2,16,2.4,4,'#e8ecee'],[-5,2.2,-1.5,10,1.6,3,'#eef2f4'],[-11,0,-1,5,1.4,2,'#e0e6e8']],1),MAT.soft), x0=R()*W, z=-12-R()*30, y=1.3+R()*2.5, sp=0.25+R()*0.35;
+    const fb=TH.fogBank||0, fc='#'+(TH.fog||0xc8ccd0).toString(16).padStart(6,'0'); /* unlit, so drawn in the look's own fog grey, never white */
+    for(let i=0;i<Math.round(W/12*fb);i++){ const m=new T.Mesh(geo('w10FogBank'+fc,()=>[[-8,0,-2,16,2.4,4,shade(fc,0.92)],[-5,2.2,-1.5,10,1.6,3,shade(fc,1)],[-11,0,-1,5,1.4,2,shade(fc,0.86)]],1),MAT.soft), x0=R()*W, z=-12-R()*30, y=1.3+R()*2.5, sp=0.25+R()*0.35;
       world.add(m); critters.push({tick(dt,time){ m.position.set(((x0-time*sp)%(W+60)+W+60)%(W+60)-30,y,z); }}); }
     for(let x=-50;x<W+50;x+=10+R()*12) S.addCloud(x,9+R()*Math.max(7,(Lv.H||16)-9),-36-R()*44,R,TH.cloudCol,TH.gale?1.4+R()*0.8:0.4+R()*0.3);
     if(TH.disc) skyDisc(TH.disc,null,TH.stars?13:9.5);
@@ -492,9 +492,9 @@ function w10l3(){
   B.fill(6,29,12,30,GROUND).enemy('foghornLobster',9,31);
   B.row(2,33,'====').row(8,36,'=====').coins(3,34,2);
   /* the clifftop, with a cracked patch over a little cave and the last drop inside it */
-  B.fill(15,38,61,40,GROUND).fill(50,37,56,37,GROUND).clear(50,38,56,39).cracked(53,40).drop(55,38).coins(50,38,3);
+  B.fill(15,38,61,40,GROUND).fill(21,37,29,37,GROUND).clear(21,38,29,39).cracked(24,40,25,40).drop(28,38).coins(21,38,3);
   B.sign(18,'Nearly there! The lighthouse is just along the road.',41);
-  B.enemy('foghornLobster',28,41);
+  B.enemy('foghornLobster',31,41);
   B.goal(36,41);
   return B.L;
 }
