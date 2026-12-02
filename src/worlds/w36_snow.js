@@ -365,7 +365,52 @@ function w36l1(){
   B.warp(243,2,'in',true).coinBox(247,3,250,4).row(253,2,'J').row(255,10,'====').drop(257,11).coins(255,11,2).row(260,5,'?L?').warp(263,2,'out');
   return B.L;
 }
-function w36l2(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 36-2: Chairlift Ridge. Noon, and the wind is up: a chair to ride over the first chasm, then the gondolas, one
+   after another, to hop between as they climb to the ridge; along the ridge a headwind that pushes you back, pits to
+   jump against it and a chair over the widest gap; a gondola down the far side; two chairs in a row over the last
+   chasm; and a pipe into the lift hut. */
+function w36l2(){
+  const B=LevelBuilder(272,'snow');
+  B.room(0,240).room(245,271,0,15,true).set('lift',1);
+  B.ground(0,31).ground(48,60).ground(96,150,10).ground(166,176).ground(200,240);
+  B.sign(4,'The ski lift! Chairs and gondolas carry you over the chasms.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('blob',18).enemy('snowPelter',25);
+  /* the first chair, and the first drop above its run */
+  B.sign(28,'Hop on a chair, and hop off at the far side.');
+  B.plat(33,4,3,'x',11,0.9).coins(36,7,3).drop(41,8);
+  B.enemy('snowCub',55);
+  /* the gondolas: ride one to the end of its line and hop to the next, up to the ridge */
+  B.sign(57,'A gondola goes when you step on. Hop to the next at the top!');
+  B.cart(61,2,3,[[6,0],[8,4]]).cart(80,6,3,[[8,4],[4,0]]);
+  B.coins(66,5,3).coins(84,10,3);
+  /* the ridge, in a headwind */
+  B.sign(99,'The wind on the ridge pushes you back. Lean into it!',10);
+  B.wind(96,10,150,15,-20,0);
+  B.checkpoint(104,10);
+  B.row(108,13,'?M?');
+  B.clear(113,0,116,9).coins(113,12,4).enemy('snowTobog',122,10);
+  /* the widest gap on the ridge, with a chair across; the second drop is high over its run */
+  B.clear(127,0,140,9).plat(128,12,3,'x',9,1).drop(134,14);
+  B.enemy('snowPelter',146,10);
+  /* for Pip: coins far out over the valley */
+  B.coins(152,14,10);
+  /* the gondola down the far side */
+  B.cart(151,10,3,[[3,0],[8,-8]]);
+  B.enemy('blob',172);
+  /* for Pogo: a shelf too high to jump to */
+  B.row(169,9,'==').coins(169,10,2);
+  /* two chairs in a row over the last chasm */
+  B.plat(178,4,3,'x',7,1.1).plat(190,6,3,'x',6,1.1,Math.PI).coins(194,9,3);
+  B.enemy('snowTobog',210);
+  /* for Tumble: a lift hut with a cracked door */
+  B.fill(204,2,208,4,HARD).clear(205,2,207,3).cracked(204,2,204,3).coinBox(205,2,207,3);
+  B.warp(213,2,'in').enemy('snowCub',216).warp(219,3,'out',true);
+  B.goal(222);
+  /* the lift hut: a chair going round to the third drop */
+  w36Hut(B,245,271,16);
+  B.warp(247,2,'in',true).coinBox(250,3,252,4).plat(254,4,3,'x',5,1).row(258,10,'===').drop(259,11).row(264,5,'?L?').warp(267,2,'out');
+  return B.L;
+}
 function w36l3(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w36l4(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w36l5(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
