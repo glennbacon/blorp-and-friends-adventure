@@ -370,7 +370,39 @@ function w14l3(){
   B.goal(214);
   return B.L;
 }
-function w14l4(){ const B=LevelBuilder(64,'fen'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 14-4: The Punt Way. Deeper night, and mist on the water. Punts that pole themselves along hidden rails carry the
+   hero over the open water: the first past leaping Gulpers, the second up over a jam of sunken logs (and a perch above
+   it, with a drop, for whoever hops off at the top), the last through a lane of Wisps. Between them, rotten logs that
+   crumble, a Dozy, and an old stump with a cracked lid. */
+function w14l4(){
+  const B=LevelBuilder(250,'fen'); B.liquid(1.5).set('dark',0.6);
+  B.ground(0,26).ground(52,80).ground(95,122).ground(158,186).ground(214,249);
+  w14Lamps(B,[4,12,21,[33,1.2],[45,1.2],55,66,77,[88,1.2],98,108,118,[127,1.2],[150,1.2],161,170,183,[193,1.2],[203,1.2],217,226,236]);
+  B.set('shrooms',[[136,3],[143,3]]);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('gloop',17);
+  B.sign(21,'Step into a punt, and it poles itself along. Mind what leaps from the water!');
+  /* the first punt, past two Gulpers */
+  B.cart(27,2,3,[[22,0]]).enemy('fenGulper',34,2,{rise:4,gap:2.2}).enemy('fenGulper',43,2,{rise:4,gap:2.2,phase:1}).drop(38,5);
+  B.row(56,5,'B?B').row(63,6,'?').enemy('wisp',63,6.4,{rx:2.3,ry:2.3,sp:1.1}).enemy('ribbit',72);
+  /* for Pogo: a shelf too high to jump to */
+  B.row(59,10,'==').coins(59,11,2);
+  /* rotten logs and a pad over the water */
+  B.row(82,1,'KKKK').fall(88,2,2).row(92,1,'KKK').enemy('fenGulper',86,2,{rise:3,phase:0.5}).coins(82,3,4).coins(92,3,3);
+  B.checkpoint(99).row(103,5,'?M?').enemy('fenDozy',110,2,{rx:2}).enemy('buzz',116,7);
+  /* the second punt, up over the log jam; a perch over the top for whoever hops off */
+  B.cart(123,2,3,[[6,0],[6,4],[10,0],[6,-4],[4,0]]).fill(134,0,146,2,GROUND).row(138,8,'===').drop(139,9).coins(130,9,3);
+  B.enemy('ribbit',163).row(166,5,'?B?').row(167,9,'I');
+  /* an old stump with a cracked lid: pound in for the third drop */
+  B.fill(170,2,175,5,HARD).clear(171,2,174,4).cracked(171,5,174,5).drop(173,2).coins(171,2,2);
+  /* for Tumble: a stump with a cracked side */
+  B.fill(178,2,181,4,HARD).clear(179,2,180,3).cracked(178,2,178,3).coinBox(179,2,180,3);
+  /* the last punt, through a lane of Wisps; for Pip, coins far out over the water */
+  B.cart(187,2,3,[[24,0]]).enemy('wisp',195,6,{rx:2,ry:1.2}).enemy('wisp',205,6.5,{rx:2,ry:1.2,phase:2}).enemy('fenGulper',200,2,{rise:3.5,gap:2}).coins(190,10,12);
+  B.row(218,5,'?B?').enemy('gloop',222);
+  B.stairs(225,4).fill(229,2,229,5,HARD);
+  B.goal(231);
+  return B.L;
+}
 function w14l5(){ const B=LevelBuilder(64,'fen'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */

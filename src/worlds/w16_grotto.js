@@ -147,7 +147,7 @@ THEMES.grotto={ music:'grotto', air:'drips',
   top:'#35c9a8', topS:['#52e0bf','#27a88c','#6ff0d0','#3fd4b0'], dirt:'#5a4ea3', dirtS:['#6c60b8','#4a3f8f','#7a6fc8'], cap:'#35c9a8', capL:'#6ff0d0', capD:'#1f8a74',
   brick:['#7a6ff0','#4336b0','#aaa2ff'], hard:['#5fb7c9','#a4e8f2','#357f91'], pipe:['#c15cf0','#e3a6ff','#8b36b8','#4c1670'],
   semi:'grottoShelf', plat:['#7ef0d0','#2f9c82'], dust:'#d8ccff', back:-6, fringe:['#52e0bf','#35c9a8','#6ff0d0','#b6ff6a','#27a88c'],
-  liquid:{kind:'goo',a:'#8fdc2a',b:'#e6ff9a',op:1,mask:0.75,mirror:0.12,glint:'#f4ffc0',flow:0.35}, pool:{kind:'water',a:'#2a7ab8',b:'#a8f0ff',op:0.66},
+  liquid:{kind:'goo',a:'#78c424',b:'#d8ff8a',op:1,mask:0.7,mirror:0.12,glint:'#f4ffc0',flow:0.35}, pool:{kind:'water',a:'#2a7ab8',b:'#a8f0ff',op:0.66},
   bounce:w16Cap('#ff5fa8','#ffb0d8','#b8306a'), bounceCol:'#ffd0ea', crack:['#8a7ad0','#b0a4ec','#5a4ea3'],
   rope:['#e8fff4','#a8d8c8','#b6ff6a'], bumper:['#c86cf0','#f4e0ff','#b6ff6a'], door:['#4a3a7a','#8a5a3a','#ffe14d'],
   dark:0.45, darkAmb:0x2a2458, bloom:1.0, hi:0.14, rays:0, vig:0.5, sat:1.1, grade:{shadow:[0.94,0.93,1.1],high:[1.04,1.0,1.0]},
@@ -310,7 +310,39 @@ function w16l1(){
   B.warp(238,2,'a',true).coinBox(241,3,243,4).row(246,2,'J').coinCol(246,5,3).row(248,8,'====').drop(250,9).coins(248,9,2).row(253,5,'?L?').warp(257,2,'b');
   return B.L;
 }
-function w16l2(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 16-2: Goo Ferry. The teal grotto by moonlight, and a chain of goo lakes: a ferry ledge and caps over the first, a
+   lift and a rope of glow-worm silk over the second, caps and puffball bumpers over the third. Between them, a high
+   chamber with a deep pool, a Spikit on a shelf, a mound with a crawlway through it, and a door to a flooded grotto. */
+function w16l2(){
+  const B=LevelBuilder(270,'grotto');
+  B.room(0,237); w16Hut(B,242,269);
+  B.ground(0,30).ground(53,98).ground(127,153).ground(177,237);
+  w16Roof(B,0,72); w16Roof(B,73,96,15); w16Roof(B,97,205);
+  B.set('grottoOpen',206);
+  B.coins(6,3,3).row(10,5,'?M?').enemy('grottoToddle',17).enemy('grottoSporeling',25);
+  /* the first lake: a ferry, then caps; the first drop over the ferry's way */
+  B.plat(33,2,3,'x',6,1.2).drop(37,6).row(45,2,'J').row(49,3,'J').coins(45,5,1).coins(49,6,1).enemy('batty',43,8,{rx:3,ry:0.6});
+  B.enemy('grottoSporeling',59).row(62,5,'B?B').enemy('grottoWorm',67,11);
+  /* a high chamber with a deep pool; for Splosh, coins deep down and a shelf high over the water */
+  B.stairs(70,4).ground(74,94,6).clear(77,2,91,5).water(77,2,91,5).coins(79,2,4).coins(86,2,4).row(83,12,'===').coins(83,13,3).stairs(95,4,-1);
+  /* the second lake: a lift, a rope of silk, ledges that fall; for Pip, coins far out */
+  B.plat(101,2,3,'y',4,1.1).vine(110,11,7).fall(118,4,2).fall(122,4,2).coins(103,10,14).coins(109,4,2);
+  B.checkpoint(133);
+  B.row(137,5,'?M?').enemy('grottoToddle',143);
+  /* for Nutmeg: a Spikit pacing a shelf of coins */
+  B.row(146,6,'H=====H').coins(147,7,5).enemy('spikit',149,7);
+  /* the third lake: caps and puffball bumpers by turns; the second drop hangs over the middle bumper */
+  B.row(157,2,'J').bumper(162,4).row(167,3,'J').bumper(172,4).drop(162,9).coins(157,5,1).coins(167,6,1);
+  /* for Rocko: coins on spikes */
+  B.spikes(182,185).coins(182,3,4).enemy('grottoWorm',189,11);
+  /* for Tumble (or anyone small): a crawlway through the mound */
+  B.ground(192,198,5).clear(192,2,198,2).coins(193,2,5).enemy('grottoToddle',195,5).enemy('icicle',199,11);
+  B.door(203,2,'d').enemy('grottoSporeling',210);
+  B.goal(220);
+  /* the flooded grotto: the third drop lies at the bottom of the pool, and a life hangs over it */
+  B.fill(243,2,245,6,HARD).door(244,7,'d').water(246,2,268,6).coins(248,3,4).coins(254,4,4).drop(256,2).row(251,10,'L').coins(260,2,3).coins(264,5,3);
+  return B.L;
+}
 function w16l3(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w16l4(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 function w16l5(){ const B=LevelBuilder(64,'grotto'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }

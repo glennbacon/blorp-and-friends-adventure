@@ -231,6 +231,11 @@ THEMES.suds={ music:'suds', air:'bubbles',
       critters.push({tick(dt,time){ const u=(time*sp+ph)%1; m.position.set(x+jx+Math.sin(time*1.3+ph*9)*0.3,y0+u*(y1-y0),-0.6-ph*0.8); m.scale.setScalar((0.5+u*1.4)*Math.min(1,(1-u)*4)); }}); } };
     for(const g of L.geysers) steam(g.x,g.y+g.h*0.6,g.y+g.h+3,4);
     for(const w of L.winds) if(w.ay>0) steam((w.x0+w.x1)/2,w.y0,w.y1+2,7);
+    /* a plughole: a chrome drain on the floor under every downward pull, and flecks of foam spiralling down into it */
+    for(const w of L.winds) if(w.ay<0){ const cx=(w.x0+w.x1)/2, hw=(w.x1-w.x0)/2, top=w.y1+1, bot=w.y0;
+      S.near.push([(cx-1.4)*8,bot*8,-10,22.4,0.6,20,'#c9d2e2'],[(cx-1)*8,bot*8+0.6,-7,16,0.1,14,'#3a4a5a'],[(cx-0.15)*8,bot*8+0.6,-7,2.4,0.15,14,'#c9d2e2'],[(cx-1)*8,bot*8+0.6,-1.2,16,0.15,2.4,'#c9d2e2']);
+      for(let i=0;i<14;i++){ const m=new T.Mesh(geo('w08fleck',()=>[[-1,-0.5,-1,2,1,2,WHITE],[-0.6,0.5,-0.6,1.2,0.6,1.2,'#eaf8ff']]),MAT.vox), ph=i/14, sp=0.32+R()*0.12; world.add(m);
+        critters.push({tick(dt,time){ const u=(time*sp+ph)%1, r=hw*(1-u*0.85), a=time*3.2+ph*40; m.position.set(cx+Math.cos(a)*r,top-u*(top-bot-0.3),Math.sin(a)*r*0.6); m.scale.setScalar(1-u*0.5); }}); } }
     /* soap bubbles the size of houses, drifting up */
     for(let i=0;i<Math.ceil(W/26);i++){ const m=new T.Mesh(geo('w08skyBub',w08mSkyBubble),MAT.soft), x0=R()*W, z=-30-R()*45, s=1+R()*1.4, sp=0.5+R()*0.6, ph=R()*40, top=H+14;
       m.renderOrder=4; m.scale.setScalar(s); world.add(m);
@@ -483,8 +488,8 @@ function w08l4(){
    squeaks the hero up to a chimney that goes down into a bubble room with the third drop. Coins along the tops of the
    lifts for Pip. */
 function w08l5(){
-  const B=LevelBuilder(270,'suds');
-  B.room(0,243).room(248,269,0,15,true);
+  const B=LevelBuilder(272,'suds');
+  B.room(0,243).room(248,271,0,15,true);
   B.ground(0,24).ground(29,38,4).ground(43,60,6).fill(61,0,61,3,HARD).ground(75,84,12).ground(85,88,9).ground(89,92,6).ground(93,111)
    .ground(148,172,10).ground(173,176,7).ground(177,180,4).ground(181,243);
   B.coins(6,3,3).row(10,5,'?M?').enemy('sudsSlick',19);
@@ -505,7 +510,7 @@ function w08l5(){
   B.enemy('sudsTap',203).warp(208,3,'out',true).row(212,5,'?L?');
   B.goal(220);
   /* the bubble room under the chimney */
-  w08Hut(B,248,269,16);
+  w08Hut(B,248,271,16);
   B.warp(250,2,'ch',true).coinBox(254,3,256,5).bubbles(258,2,7).row(261,9,'===').drop(262,11).coins(261,10,1).coins(263,10,1).row(254,9,'?L?').warp(265,2,'out');
   return B.L;
 }

@@ -285,6 +285,9 @@ THEMES.deep={ music:'deep', air:'bubbles',
     if(!dark) w09Whale(W,(surf!==undefined?surf:H)-5,-72,R);
     /* walls behind the indoor parts */
     for(const w of Lv.walls||[]) w09Wall(S,w[0],w[1],w[2],w[3],w[4],R);
+    /* clusters of glowing crystal on the rock where a level wants a light to see by */
+    for(const q of Lv.lights||[]){ const c=pick(R,w09Glows), z=back-0.04, x=q[0]+0.3, y=q[1]+0.6;
+      S.glowFar.push([x,y,z,0.4,1.2,0.4,c],[x+0.5,y,z,0.35,0.7,0.35,c],[x-0.4,y+0.1,z,0.3,0.5,0.3,c],[x+0.15,y+1.2,z,0.15,0.3,0.15,WHITE]); lamps.push({x:x+0.2,y:y+0.6,z:z+2,col:c,power:1.2,reach:9}); }
     /* where there is a surface: the water's top seen from below, the sun or the moon above it, and clouds */
     if(surf!==undefined){
       const sm=new T.Mesh(tmpGeo(new T.PlaneGeometry(W+200,150,1,1)),liquidMat(night?{a:'#2a4ab0',b:'#d8e4ff',op:0.5}:{a:'#43b8ee',b:'#ecfdff',op:0.5},0)); sm.geometry.rotateX(-Math.PI/2); sm.material.side=T.DoubleSide; sm.position.set(W/2,surf,back-75.02); sm.renderOrder=1; world.add(sm);
@@ -490,8 +493,82 @@ function w09l3(){
   B.door(186,2,'x').fill(190,2,193,3,HARD).coinBox(190,4,193,5).fill(195,2,199,4,HARD).drop(197,6).coins(195,5,5).row(201,6,'?L?').fill(203,2,206,3,HARD).coinBox(203,4,206,5);
   return B.L;
 }
-function w09l4(){ return w09stub(); }
-function w09l5(){ return w09stub(); }
+/* 9-4: The Glowing Trench. The first dark level, and a kind one: down a long shaft past drifting Jellies, along the
+   bottom where Lanternjaws patrol with their lures lit and urchins carpet the floor, up into a little cave of air
+   for the checkpoint, then up the far side on a rising current with lanternfish circling, and out through a gap in
+   the rock to a dry ledge and the flag. Glowing crystals on the walls mark the way. A pipe in the cave of air leads
+   to a grotto. */
+function w09l4(){
+  const B=LevelBuilder(180,'deep',44);
+  B.room(0,149).room(154,179,0,15,true).start(5,34);
+  B.set('dark',0.6).set('lightR',5.2).set('walls',[[0,104,0,34,'rock'],[102,150,34,44,'rock'],[154,180,0,44,'rock']]);
+  B.set('lights',[[16,36],[30,26],[21,14],[34,5],[48,5],[62,11],[78,5],[88,5],[98,12],[89,24],[98,30],[110,37],[128,37]]);
+  B.fill(0,0,149,33,GROUND).water(0,0,53,47).water(54,0,59,8).water(71,0,103,47); w09Lid(B,0,101,41);
+  B.sign(8,'The trench is dark. Lanternjaws and lanternfish carry lights: follow them, and mind their teeth.',34);
+  B.coins(12,35,3).row(15,37,'?M?').coins(4,42,8);
+  /* nothing gets across the top */
+  B.fill(40,34,45,43,GROUND);
+  /* the way down: Jellies drifting, a lanternfish, and the first drop half way */
+  B.clear(22,2,29,33).coinCol(25,26,6).enemy('jelly',24,28,{ry:1.2,rx:1.5}).drop(26,20).enemy('wisp',25.5,15,{rx:2,ry:1,sp:0.9});
+  B.coinCol(26,8,5).enemy('jelly',27,11,{ry:1.5});
+  /* the bottom: urchins (and Rocko's coins among them), and two Lanternjaws on patrol */
+  B.clear(22,2,97,6).spikes(36,40,2).coins(36,3,5).enemy('deepAngler',46,4,{rx:4}).coins(44,5,5);
+  B.spikes(74,77,2).coins(74,3,4).enemy('deepAngler',82,4.5,{rx:4,sp:1.3}).enemy('inky',88,4);
+  /* a cave of air off the bottom: the checkpoint, a power-up and a pipe */
+  B.clear(54,7,70,13).fill(60,7,70,8,GROUND).coins(55,4,4);
+  B.checkpoint(61,9).row(63,12,'M').warp(65,2,'in',false,9).warp(68,2,'out',true,9);
+  /* the way up: a rising current, lanternfish circling, and a nook off to one side with the second drop */
+  B.clear(90,7,97,33).sign(86,'A rising current. Stop swimming and ride it.').wind(92,5,95,32,0,26);
+  for(let y=8;y<=30;y+=3) B.coins(93,y,2);
+  B.enemy('wisp',91,16,{rx:1,ry:1.5,sp:1}).enemy('wisp',96,24,{rx:1,ry:1.5,sp:1.2,phase:2}).clear(98,18,101,20).drop(100,19).coins(98,18,2);
+  /* out through the gap in the rock to a dry ledge: a cracked door for Tumble and a Spikit for Nutmeg */
+  B.fill(102,34,103,43,GROUND).clear(102,34,103,36).fill(102,41,117,43,GROUND).coins(98,35,3);
+  B.fill(107,34,110,36,HARD).clear(108,34,110,35).cracked(107,34,107,35).coinBox(108,34,110,35);
+  B.row(113,37,'====').coins(113,38,4).enemy('spikit',115,38);
+  B.goal(122,34);
+  /* the grotto: a lanternfish lights a pile of coins and the third drop */
+  w09Hut(B,154,179,44).fill(155,16,178,43,GROUND).water(155,0,178,8);
+  B.warp(156,2,'in',true).enemy('wisp',166,7,{rx:2.5,ry:1,sp:0.8}).coinBox(161,2,171,3).drop(166,4).row(165,11,'?L?').warp(175,2,'out');
+  return B.L;
+}
+/* 9-5: Moonlight Bay. Back up at the surface, at night under the moon, and everything the deep has taught: Bobbins
+   to bounce across open water, a reef to swim with a current and a Lanternjaw, a Snapclam up to a rock and a rope off
+   it to a higher one, stepping stones with Snappers leaping between, and at the end a sea cliff too high to jump,
+   climbed by bubble or by clam, to a lantern-lit clifftop and the flag. A pipe on an islet leads down to a grotto. */
+function w09l5(){
+  const B=LevelBuilder(254,'deep',24);
+  B.room(0,223).room(228,253,0,23,true).start(3,12);
+  B.set('surf',10.86).set('floor',[[-90,15,12,-30],[181,340,18,-70]]);
+  B.ground(0,223).ground(0,14,12).water(15,0,180,10);
+  B.sign(3,'Back up to the surface, under the moon. One last swim!',12).row(7,15,'?M?');
+  /* Bobbins to bounce across the water */
+  B.sign(11,'A Bobbin! Land on him and bounce on to the next.',12);
+  B.enemy('deepHorse',19,11.6,{ry:0.5}).enemy('deepHorse',24,11.8,{ry:0.5,phase:1}).enemy('deepHorse',29,11.6,{ry:0.5,phase:2}).arc(18,15,13);
+  /* an islet with a pipe on it */
+  B.ground(34,41,13).warp(37,2,'in',false,13);
+  /* the reef: a current, a Lanternjaw, the first drop on the bed */
+  B.ground(48,52,5).ground(64,67,4).wind(43,6,62,8,9,0).coins(44,7,8).enemy('deepAngler',56,4,{rx:3}).drop(58,3).enemy('jelly',71,6,{ry:2});
+  /* for Splosh: a ledge high over open water */
+  B.row(72,18,'===').coins(72,19,3);
+  /* a Snapclam up onto a high rock, a rope from it across to a higher one, and the second drop */
+  B.ground(80,83,13).enemy('deepClam',81,13).ground(84,87,16).vine(91,20,5).ground(98,101,16).drop(100,17).coins(98,17,2);
+  B.ground(104,114,12).checkpoint(107,12).row(110,15,'?M?').enemy('snippy',113,12);
+  /* stepping stones, with Snappers leaping between, a Puffer and an Inky below; for Pip, coins far out */
+  B.ground(120,121,12).ground(128,129,12).ground(136,137,12).ground(144,145,12);
+  B.enemy('snapper',124,11,{rise:4}).enemy('snapper',132,11,{rise:4,phase:0.6}).enemy('snapper',140,11,{rise:4,phase:1.1});
+  B.enemy('puffer',132,5,{rx:4}).enemy('inky',142,6).coins(149,17,5).row(126,8,'I');
+  /* open water, Bobbins and a Jelly, and the cliff: a rock with a clam, or a bubble from the deep */
+  B.enemy('deepHorse',153,11.6,{ry:0.6}).enemy('deepHorse',159,11.8,{ry:0.6,phase:1.5}).enemy('jelly',163,6,{ry:2.5}).enemy('deepHorse',166,11.6,{ry:0.6,phase:0.7});
+  B.ground(171,174,13).enemy('deepClam',172,13,{phase:2}).bubbles(177,9,11,1.7,4.5).ground(181,223,18).coins(176,20,4);
+  /* the clifftop: a cracked door for Tumble, a Spikit on a ledge of coins for Nutmeg, the way out of the pipe, the flag */
+  B.warp(184,2,'out',true,18).fill(188,18,191,20,HARD).clear(189,18,191,19).cracked(188,18,188,19).coinBox(189,18,191,19);
+  B.row(194,21,'====').coins(194,22,4).enemy('spikit',196,22);
+  B.goal(204,18);
+  /* the grotto: a Lanternjaw keeps watch over the third drop */
+  w09Hut(B,228,253,24).fill(229,13,252,23,GROUND).water(229,0,252,8);
+  B.warp(231,2,'in',true).coinBox(236,3,240,4).enemy('deepAngler',242,5,{rx:4}).drop(245,3).row(237,9,'?L?').warp(249,2,'out');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:9,name:'Fizzy Deep',theme:'deep',levels:[w09l1,w09l2,w09l3,w09l4,w09l5],

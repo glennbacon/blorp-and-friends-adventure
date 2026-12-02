@@ -406,7 +406,48 @@ function w13l2(){
   B.warp(262,2,'in',true).coinBox(266,3,268,4).row(271,2,'JJ').coinCol(271,6,3).row(273,10,'====').coins(273,11,2).drop(275,11).row(279,5,'?L?').warp(284,2,'out');
   return B.L;
 }
-function w13l3(){ return w13Stub(); }
+/* 13-3: Big Bronto. A thunderstorm, and the whole level is one enormous brontosaurus standing in the tar: up its
+   tail, along its back past raptors and hatchlings, a flock of pterosaurs over the shoulders, then up the long neck,
+   step by step, while eggs from a nest on its head come bouncing down, to the flag on top of its head. Its ground
+   is the brontosaur's hide (the look of this level paints it so); its head and eye are drawn beside the top. */
+function w13l3(){
+  const B=LevelBuilder(216,'dino',44);
+  B.room(0,181).room(186,215,0,15,true).set('bronto',[176,34]);
+  /* the tail, lying along the ground and rising to the hips */
+  B.ground(0,20).ground(21,26,3).ground(27,31,4).ground(32,35,5).ground(36,39,6).ground(40,43,7).ground(44,47,8);
+  /* the body, a band from the belly to the back, on four legs; then the neck in great steps, and the head */
+  for(const q of [[48,53,9],[54,60,10],[61,100,11],[101,108,12],[109,116,13]]) B.fill(q[0],7,q[1],q[2]-1,GROUND);
+  for(const x of [50,58,98,108]) B.fill(x,0,x+3,6,GROUND);
+  for(const q of [[117,121,16],[122,126,19],[127,131,22],[132,136,25],[137,141,28],[142,146,31],[147,180,34]]) B.fill(q[0],q[2]-3,q[1],q[2]-1,GROUND);
+  B.fill(151,29,180,30,GROUND);
+  B.sign(4,'Thunder over the valley! Climb the big brontosaurus, tail to head.');
+  B.coins(8,3,3).row(10,5,'?M?').enemy('dinoHatch',17);
+  /* up the tail; the first drop over it */
+  B.coins(22,4,3).coins(28,5,3).drop(33,7).enemy('dinoTrike',41,7);
+  B.enemy('copycat',56,10);
+  /* for Pogo: a ledge too high to jump to; for Blorp, a lone post on a block */
+  B.row(56,16,'==').coins(56,17,2);
+  B.row(60,14,'?H?').fill(61,15,61,21,HARD).coinCol(61,22,2);
+  /* for Nutmeg: a baby stegosaur on a fenced ledge of coins */
+  B.row(66,14,'H=====H').row(66,15,'H').row(72,15,'H').enemy('spikit',69,15).coins(67,16,5);
+  B.enemy('dinoHatch',76,11).checkpoint(81,11).row(85,14,'?M?');
+  /* a flock over the shoulders: a bounce reaches the second drop */
+  B.flock(89,107,14,2,-1,0.4).drop(97,18).coins(91,19,3);
+  B.enemy('dinoHatch',94,11).enemy('copycat',104,12);
+  /* a ridge on the shoulders, where the eggs from the head break */
+  B.fill(112,13,112,13,HARD);
+  /* up the neck, step by step; eggs come bouncing down */
+  B.sign(114,'Eggs are rolling down the neck! Hop them as you climb.',13);
+  B.coins(118,17,3).row(119,20,'I').coins(123,20,3).coins(128,23,3).coins(133,26,3).coins(138,29,3).coins(143,32,3);
+  /* the head: the nest that lets the eggs go, a pipe into the nest-hollow, and the flag */
+  B.chute(149,34,3.4,-1);
+  B.warp(152,2,'in',false,34).warp(155,2,'out',true,34);
+  B.goal(159,34);
+  /* the hollow: eggs to bounce on, and the third drop */
+  w13Hut(B,186,215,44);
+  B.warp(188,2,'in',true).coinBox(192,3,194,4).row(197,2,'JJ').coinCol(197,6,3).row(199,10,'====').coins(199,11,2).drop(201,11).row(205,5,'?L?').warp(210,2,'out');
+  return B.L;
+}
 function w13l4(){ return w13Stub(); }
 function w13l5(){ return w13Stub(); }
 

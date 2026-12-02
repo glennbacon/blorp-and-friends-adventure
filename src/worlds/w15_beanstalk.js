@@ -1,13 +1,13 @@
 /* ================= World 15: Beanstalk Heights ================= */
-/* A giant's kitchen garden, and the beanstalk that grows out of it. The first level is the garden at hero height:
-   cabbages like cottages, flowerpots like towers, a watering can the size of a barn, bean canes, seed packets on
-   sticks. Then the beanstalk itself: leaves for ledges, branches of stalk, sap that sticks, leaves that let go, all
-   the way up through the clouds to a cabbage patch on the top, where Colonel Munch the caterpillar is eating it.
-   The world is the first in the game to climb for most of a level (6-2 and 6-4), and the first with Dugg the mole,
-   Buzzby the bumblebee and Gloop (here a blob of strawberry jam). Its own creatures are Trudge the snail, whose shell
-   is a step once he is in it; the greenfly, a swarm that scatters when stomped and gathers again; and Podge the
-   pea-pod, who spits peas along the ground. Also: mushroom caps to bounce on, pairs of hanging pots on one rope, sap
-   walls to kick up between, a hose to ride, whirls, dandelion clocks, ladybirds walking round blocks. */
+/* A giant's kitchen garden, and the beanstalk that grows out of it, at the end of the Wildwood. The first two levels
+   are the garden at hero height: cabbages like cottages, flowerpots like towers, watering cans the size of barns, bean
+   canes, seed packets on sticks. Then the beanstalk itself: leaves for ledges, branches of stalk, sap that sticks,
+   leaves that let go, tendrils to swing on and pea-pods that fire you upward, up through the clouds to a cabbage patch
+   on the top, where Colonel Munch the caterpillar is eating it, and where somebody has been locked away in the
+   giant's rockery. Dugg the mole, Buzzby the bumblebee, Gloop (here a blob of strawberry jam), a garden toad and
+   ladybirds share the garden with its own creatures: Trudge the snail, whose shell is a step once he is in it; the
+   greenfly, a swarm that scatters when stomped and gathers again; and Podge the pea-pod, who spits peas along the
+   ground. The seeds of dandelion clocks ride the wind high up, to bounce across. */
 
 /* ---------- the tune ---------- */
 /* @song */
@@ -178,7 +178,7 @@ const W15_SEGS=7;
 function w15MunchSeg(e,i){ const k=i<3?[0.7,0.4,0.14][i]:0; return [e.x+1.55+i*1.15,e.y+e.lift*3.2*k]; }
 function w15Spit(e){ const p=player, x=e.x-1.3, y=e.y+e.lift*3.2+1, T=0.8, tx=p.x+(Math.random()-0.5)*0.8, ty=p.y+0.4;
   throwAt(x,y,clamp((tx-x)/T,-11,1),(ty-y+13*T*T)/T,w15mLeafBall,'w15leafball',{r:0.42,col:'#8fd65a'}); soundAt(e.x); sfx.spit(); }
-defBoss('munch','Colonel Munch','Colonel Munch has eaten his last leaf. The beanstalk is safe!',{
+defBoss('munch','Colonel Munch','Colonel Munch has eaten his last leaf, and a boulder in the giant\'s rockery turns out to be Rocko!',{
   init(e,d){ bossInit(e,d); e.w=2; e.h=1.5; e.st='hump'; e.stT=2.5; e.dir=-1; e.lift=0; e.ph=0; e.spits=0; e.slam=0; e.spiky=true; },
   box:e=>[e.y+e.lift*3.2,e.st==='dizzy'?1.15:1.5],
   mesh(){ const g=new T.Group(), u=g.userData; u.head=vmesh('w15munchHead',w15mMunchHead); g.add(u.head); u.seg=[];
@@ -514,8 +514,76 @@ function w15l3(){
   B.warp(102,2,'hollow',true).coinBox(106,3,108,5).row(111,2,'J').coinCol(111,5,3).row(113,9,'====').coins(113,10,2).drop(115,10).warp(118,2,'back');
   return B.L;
 }
-function w15l4(){ const B=LevelBuilder(64,'beanstalk'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
-function w15l5(){ const B=LevelBuilder(64,'beanstalk'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 15-4: Over the Clouds. Sunset at the top of the stalk, and a run along banks of cloud with nothing under them but
+   the long way down. Dandelion seeds on the wind make a bridge to bounce across, a column of warm air lifts you over
+   a gap (and higher still, to a drop on a puff of cloud nobody else can see from below), clouds that sag away, and a
+   row of peas to bounce over the last gap. A drop over the first gap, and one on a leaf a whirl throws you to. */
+function w15l4(){
+  const B=LevelBuilder(250,'beanstalk',22);
+  B.ground(0,30).ground(36,54).ground(61,82).ground(98,121).ground(134,160).ground(178,200).ground(210,249);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('beanstalkSnail',18).row(22,6,'B?B');
+  /* the first gap, with a drop over it */
+  B.arc(30,5,6).drop(33,7);
+  B.enemy('puff',44,6,{rx:2}).enemy('beanstalkPod',50).row(40,6,'?B?');
+  /* a cloud that rides up and down in the second gap; for Pip, coins far out over it */
+  B.plat(56,3,3,'y',3,1.1).coins(55,11,6);
+  B.enemy('beanstalkSnail',68).row(70,5,'B?B').enemy('buzz',74,9);
+  /* a whirl of leaves throws whoever touches it up to a leaf with a drop on it */
+  B.enemy('whirl',78,2,{rx:1,power:24}).row(76,11,'====').coins(76,12,2).drop(79,12);
+  /* the seed bridge */
+  B.sign(80,'Dandelion seeds on the wind! Bounce from one to the next.');
+  B.flock(83,97,5,1.6,-1,0.5).coins(86,9,3).coins(92,9,3);
+  B.checkpoint(104).row(108,5,'?M?').enemy('beanstalkGreenfly',114,6).enemy('ribbit',118);
+  /* for Pogo: a puff of cloud high over the bank */
+  B.row(100,9,'==').coins(100,10,2);
+  /* warm air rising out of the cloud sea: float up, drift over; ride it to the top for the puff with a drop */
+  B.sign(119,'Warm air rises here. Let it lift you, then drift across.');
+  B.wind(123,0,130,18,0,110).coinCol(126,8,5).row(129,19,'===').drop(130,20);
+  B.enemy('beanstalkPod',146).row(140,5,'B?B').enemy('buzz',152,9);
+  /* for Nutmeg: a Prickle on a shelf of coins */
+  B.row(154,6,'HHHH').enemy('prickle',155,7).coins(157,7,1);
+  /* clouds that sag away under you */
+  B.fall(163,3,3).fall(168,4,3).fall(173,3,3).coins(169,6,2);
+  B.enemy('beanstalkGreenfly',184,6).row(186,5,'?I?').enemy('beanstalkSnail',192);
+  /* for Zig: a cloud nine tiles out, with coins on it */
+  B.row(181,9,'==').row(192,9,'===').coins(192,10,3);
+  /* peas to bounce across the last gap */
+  B.bumper(203,2).bumper(207,3).coins(203,6,1).coins(207,7,1);
+  B.enemy('ribbit',216).stairs(220,3).fill(223,2,223,4,HARD);
+  B.goal(228);
+  return B.L;
+}
+/* 15-5: The Colonel's Cabbage Patch. Moonlight on the top of the beanstalk, lanterns in the rows, and the Colonel's
+   patch to cross: half-eaten cabbages to climb, ditches with nothing under them, a tendril over the widest, pots on a
+   rope, and every creature of the garden on guard. A drop over a cabbage, one in a hollow cabbage with a cracked
+   heart (pound in), one at the top of a cane a cap reaches. Then down the hollow stalk to the Colonel's dining room. */
+function w15l5(){
+  const B=LevelBuilder(172,'beanstalk',20);
+  B.room(0,123).room(126,171);
+  B.ground(0,34).ground(40,62).ground(72,90).ground(100,123);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('beanstalkSnail',16);
+  /* half-eaten cabbages to climb over, a drop over the second */
+  B.ground(20,24,4).ground(27,31,6).drop(29,9).enemy('beanstalkGreenfly',29,11).coins(21,5,3);
+  B.arc(34,7,6).enemy('beanstalkPod',48).enemy('buzz',52,8).row(44,6,'B?B');
+  /* a cap, and a leaf at the top of a cane: the second drop */
+  B.row(56,2,'J').coinCol(56,5,3).fill(59,5,59,10,HARD).row(58,11,'===').drop(59,12);
+  /* the widest ditch: a tendril over it */
+  B.vine(66,13,7).coins(65,5,3);
+  B.checkpoint(75).row(78,5,'?M?').enemy('ribbit',81);
+  /* for Rocko: thistles with coins among them; for Pogo, a leaf high over them */
+  B.spikes(84,87).coins(84,3,4).row(85,9,'==').coins(85,10,2);
+  /* pots on a rope over the last ditch */
+  B.scales(92,4,96,5,2,2.5);
+  B.enemy('dugg',101).enemy('gloop',104);
+  /* a hollow cabbage: pound through its cracked heart for the third drop and a life */
+  B.ground(107,114,6).clear(108,2,113,4).cracked(110,5,111,5).drop(109,2).coins(111,2,2);
+  B.row(108,9,'?L?');
+  B.fill(122,2,123,19,HARD).warp(118,2,'arena');
+  /* the dining room */
+  B.fill(126,2,127,19,HARD).fill(170,2,171,19,HARD).ground(126,171).warp(129,2,'arena',true);
+  B.boss(160,134,168,12,'munch');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 function w15mpStalk(){ const b=[[-8,0,-8,16,1,16,'#6a4428'],[-7,1,-7,14,0.6,14,'#7a5232']], c=['#4f9a32','#5fae3a','#46902e'];

@@ -349,17 +349,17 @@ function w11l1(){
   /* three ropes, short and quick, then long and slow, with an islet halfway */
   B.vine(144,11,5,0.9,2.1).enemy('jungleToucan',150,9,{rx:2});
   B.vine(157,13,7,0.9,1.4).vine(163,12,6,0.9,1.8,0.8).enemy('snapper',160,2,{rise:4.5,phase:0.6});
-  B.enemy('ribbit',172).row(175,5,'?B?B').row(176,9,'I');
+  B.enemy('ribbit',174).row(172,5,'?B?B').row(173,9,'I');
   /* for Tumble: a temple shed with a cracked door; for Blorp, a lone column */
-  B.fill(179,2,183,4,HARD).clear(180,2,182,3).cracked(183,2,183,3).coinBox(180,2,182,3);
-  B.fill(186,2,186,9,HARD).coinCol(186,10,2);
-  B.sign(188,'This pipe goes down to a secret pool...');
-  B.warp(190,2,'in');
-  B.goal(196);
+  B.fill(176,2,180,4,HARD).clear(177,2,179,3).cracked(180,2,180,3).coinBox(177,2,179,3);
+  B.fill(182,2,182,9,HARD).coinCol(182,10,2);
+  B.sign(167,'This pipe goes down to a secret pool...');
+  B.warp(168,2,'in').warp(171,3,'out',true);
+  B.goal(184);
   /* the secret pool: a rope over it to the ledge with the third drop */
   w11Hut(B,207,235,16);
   B.warp(209,2,'in',true).coinBox(212,3,214,4).fill(216,0,226,1,AIR).water(216,0,226,1).vine(221,12,6).coins(219,8,5)
-   .row(228,5,'===').drop(229,7).row(225,9,'?L?').warp(231,2,'out');
+   .row(228,5,'===').drop(229,7).row(212,6,'?L?').warp(231,2,'out');
   return B.L;
 }
 function w11l2(){ const B=LevelBuilder(64,'jungle'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }

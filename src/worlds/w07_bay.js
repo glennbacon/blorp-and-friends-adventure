@@ -434,7 +434,50 @@ function w07l3(){
   B.row(250,8,'?L?').coinBox(259,2,262,3).warp(264,2,'out');
   return B.L;
 }
-function w07l4(){ return stubLevel('bay')(); }
+/* 7-4: The Spring Tide, in the storm. The sea is too rough to swim and the tide is coming in behind you, so up and
+   along a pile of wrecks, each deck higher than the last: swing across on the rigging, climb the yards, mind the
+   cannon firing down the third deck, and dare a crow's nest for a drop while the water climbs. High and dry at the
+   top, the captain's vault has a drum to bounce up to its treasure shelf. */
+function w07l4(){
+  const B=LevelBuilder(232,'bay',34);
+  B.room(0,203).room(208,231,0,33,true);
+  B.rise(0.12,15,6);
+  B.ground(0,25);
+  w07Lamps(B,[4,18]);
+  B.sign(3,'The tide is coming in, and the sea is far too rough to swim. Climb, and keep climbing!');
+  B.coins(6,3,3).row(9,5,'?M?').enemy('snippy',15);
+  /* the first wreck, and the rigging across to the second */
+  B.stairs(22,4).fill(26,0,48,5,HARD).row(31,10,'B?B').enemy('flinger',39,6);
+  w07Masts(B,[[34,6,20]]);
+  B.vine(52,12,5).coins(51,10,3);
+  B.fill(56,0,80,6,HARD).arc(61,9,6).drop(64,10).enemy('snippy',72,7);
+  w07Masts(B,[[70,7,22]]);
+  /* yards on a broken mast up to the third wreck; for Pip, coins far out */
+  B.row(81,9,'===').fill(84,0,112,11,HARD).coins(79,15,6);
+  B.checkpoint(90,12);
+  B.row(94,16,'?M?').enemy('flinger',104,12);
+  w07Masts(B,[[100,12,27]]);
+  /* rigging across to the fourth wreck, where a cannon fires down the deck */
+  B.vine(116,18,5).coins(115,16,3);
+  B.fill(120,0,146,13,HARD).enemy('bayHermit',127,14).cannon(145,14,3.6);
+  /* a crow's nest up the yards, off the way, and the second drop at its top */
+  B.row(134,17,'===').row(137,20,'===').row(134,23,'===').drop(135,25).coins(137,21,3);
+  w07Masts(B,[[136,14,27]]);
+  /* up a yard to the last deck, high and dry */
+  B.row(147,16,'===').fill(150,0,203,17,HARD);
+  /* for Pogo, a ledge too high to jump to; for Blorp, a lone mast; for Tumble, a cabin with a cracked door */
+  B.row(155,24,'HH').coins(155,25,2).enemy('swoop',158,25,{span:8});
+  B.fill(160,18,160,28,HARD).coins(159,29,3);
+  w07Masts(B,[[160,18,28]]);
+  B.fill(163,18,167,20,HARD).clear(164,18,166,19).cracked(163,18,163,19).coinBox(164,18,166,19).enemy('flinger',170,18);
+  B.warp(172,2,'in',false,18).warp(175,3,'out',true,18);
+  B.goal(180,18);
+  /* the captain's vault, high and dry: a drum up to the treasure shelf */
+  B.fill(204,0,207,33,GROUND).fill(208,0,231,17,HARD).fill(208,18,208,33,HARD).fill(231,18,231,33,HARD);
+  B.warp(210,2,'in',true,18).row(215,18,'J').coinCol(215,21,4).row(217,27,'====').drop(219,28).coins(217,28,2);
+  B.row(222,22,'?L?').coinBox(222,18,225,19).warp(227,2,'out',false,18);
+  return B.L;
+}
 function w07l5(){ return stubLevel('bay')(); }
 
 /* ---------- the island on the map ---------- */

@@ -300,7 +300,7 @@ THEMES.foghorn={ music:'foghorn', air:'wind',
     const fb=TH.fogBank||0;
     for(let i=0;i<Math.round(W/12*fb);i++){ const m=new T.Mesh(geo('w10FogBank',()=>[[-8,0,-2,16,2.4,4,'#e8ecee'],[-5,2.2,-1.5,10,1.6,3,'#eef2f4'],[-11,0,-1,5,1.4,2,'#e0e6e8']],1),MAT.soft), x0=R()*W, z=-12-R()*30, y=1.3+R()*2.5, sp=0.25+R()*0.35;
       world.add(m); critters.push({tick(dt,time){ m.position.set(((x0-time*sp)%(W+60)+W+60)%(W+60)-30,y,z); }}); }
-    for(let x=-50;x<W+50;x+=10+R()*12) S.addCloud(x,9+R()*7,-36-R()*44,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.3),TH.gale?1.4+R()*0.8:0.4+R()*0.3);
+    for(let x=-50;x<W+50;x+=10+R()*12) S.addCloud(x,9+R()*Math.max(7,(Lv.H||16)-9),-36-R()*44,R,TH.cloudCol&&mixc(TH.cloudCol,'#ffffff',0.3),TH.gale?1.4+R()*0.8:0.4+R()*0.3);
     if(TH.disc) skyDisc(TH.disc,null,TH.stars?13:9.5);
     /* the weather: spray on the wind always, a gale's flying spume, the storm's rain and lightning */
     S.addWeather('dust',{n:TH.gale?80:40,size:[0.1,0.06],vel:[TH.gale?-7:-2.5,0.4,0],sway:[0.6,0.3,0.8],cols:['#eef4f2','#ffffff','#dfe8e6'],op:0.8});
@@ -308,8 +308,19 @@ THEMES.foghorn={ music:'foghorn', air:'wind',
       const bolt=new T.Mesh(geo('w10Bolt',()=>[[0,0,0,0.5,4,0.3,'#f0f4ff'],[0.4,-3,0,0.5,3.4,0.3,'#f0f4ff'],[-0.4,-6,0,0.5,3.4,0.3,'#e0e8ff'],[0.2,-8.6,0,0.4,2.8,0.3,'#e0e8ff'],[1,-2,0,1.4,0.3,0.3,'#e0e8ff']],1),MAT.glow), sky=new T.Mesh(geo('w10Sheet',()=>[[-30,0,0,60,22,0.5,'#8a9ac8']],1),MAT.soft);
       bolt.visible=false; sky.visible=false; world.add(bolt,sky); let nx=3, on=0;
       critters.push({tick(dt,time){ if(on>0){ on-=dt; const f=on>0.12||(on>0.04&&on<0.08); bolt.visible=sky.visible=f; if(on<=0) nx=time+2.5+Math.random()*5; }
-        else if(time>nx){ on=0.26; const cx=(typeof camX!=='undefined'?camX:W/2)+(Math.random()-0.5)*40; bolt.position.set(cx,17,-60-Math.random()*20); sky.position.set(cx,6,-90); } }}); }
+        else if(time>nx){ on=0.26; const cx=(typeof camX!=='undefined'?camX:W/2)+(Math.random()-0.5)*40; const cy=(typeof camY!=='undefined'?camY:8)+9; bolt.position.set(cx,cy,-60-Math.random()*20); sky.position.set(cx,cy-11,-90); sfx.thunder(); } }}); }
     if(lit) S.addWeather('firefly',{n:14,cols:['#ffe6a8'],op:0.6});
+    /* a cliff of black rock behind a climb, in strata, with turf along its top */
+    if(Lv.cliff){ for(let x=-12;x<W+12;){ const w=2+R()*4, c=pick(R,w10Rock), h=Lv.cliff+R()*1.5; far.push([x,-1,-4.2-R()*1.6,w+0.3,h+1,2.4,c]); far.push([x,h-0.3,-4,w+0.3,0.5,2.2,'#4e5a48']);
+        for(let y=3+R()*3;y<h-2;y+=4+R()*4) far.push([x,y,-3.6,w+0.3,0.25,0.4,shade(c,1.2)]); x+=w; } }
+    /* the wrecks in the lane: planking and ribs behind the hard hull, a broken mast, its spar out over the surf */
+    for(const q of (Lv.wrecks||[])){ const x0=q[0]*8, w=(q[1]-q[0]+1)*8, top=q[2]*8, mx=q[3]*8+4, hx=q[4]*8+4, sy=q[5]*8, b=[];
+      for(let j=0;j*2.6<top+4;j++) b.push([-6,j*2.6,-26,w+12-((j*7)%5),2.4,10,j%2?'#5a4636':'#4e3c2e']);
+      for(let i=0;i<w/8+1;i+=2) b.push([i*8-1,top-2,-17,2,8+(i%3)*3,2,'#3e3026']);
+      b.push([-7,0,-26,2,top+2,10,'#3e3026'],[w+4,0,-26,2,top+6,10,'#3e3026']);
+      put(S.near,b,x0,0,0);
+      put(S.near,[[mx-1.4,top,-15,2.8,sy-top+3,2.8,'#5a4636'],[mx-1.6,top+8,-15.2,3.2,0.8,3.2,'#3e3026'],[Math.min(mx,hx)-1,sy-1,-14.6,Math.abs(hx-mx)+2,1.8,1.8,'#4e3c2e'],[hx-1.4,sy-1.6,-14.8,2.8,2.6,2.2,'#2e3138'],
+        [mx+1.4,sy-14,-14.4,Math.abs(hx-mx)*0.5,10,0.3,'#c9bfa8'],[mx+1.4,sy-18,-14.4,Math.abs(hx-mx)*0.3,4,0.3,'#b8ae98']],0,0,0); }
     /* in the night look, the great lighthouse right behind the boss's deck */
     if(Lv.lamp){ const x=Lv.lamp, k=2, ly=2+48.7*k/8; put(S.near,scaled(w10Light(),k),x*8,16,-12*8); put(S.glow,scaled(w10LightGlow(),k),x*8,16,-12*8);
       lamps.push({x,y:ly,z:-9,col:0xfff0b0,power:2,reach:22});
@@ -362,6 +373,10 @@ function w10Inside(S,R){
 /* ---------- the levels ---------- */
 /* a fisherman's store past the hut: walled in to the top, a pipe in at the left and a pipe out at the right */
 function w10Hut(B,x0,x1,H){ B.fill(x0-4,2,x0-1,H-1,GROUND).ground(x0,x1).fill(x0,2,x0,H-1,HARD).fill(x1,2,x1,H-1,HARD); return B; }
+/* a wreck on the reef: a hull of hard block from x0 to x1 whose deck is at row `top`, and a broken mast standing at
+   `mx` behind the lane with a rope hung from the end of its spar at `hx`, ten tiles over the deck. The scenery draws
+   the planking, the mast and the spar from the note left on the level. */
+function w10Wreck(B,x0,x1,top,mx,hx){ B.fill(x0,0,x1,top-1,HARD).vine(hx,top+10,6); const L=B.L; (L.wrecks=L.wrecks||[]).push([x0,x1,top,mx,hx,top+10]); return B; }
 
 /* 10-1: Foghorn Cove. A grey dawn in the fog along the rocks of the cove, the surf too rough to swim: the first
    Snapjaws, the first thunderplum with a cracked rock to try it on, Volts and urchins to zap, a switch across the
@@ -408,8 +423,81 @@ function w10l1(){
   B.warp(226,2,'w10a',true).coinBox(230,3,234,4).bumper(237,3).coins(237,8,3).row(240,9,'====').coins(240,10,4).row(243,5,'?L?').warp(247,2,'w10b');
   return B.L;
 }
-function w10l2(){ return stubLevel('foghorn')(); }
-function w10l3(){ return stubLevel('foghorn')(); }
+/* 10-2: Gale Jetties. The gale getting up, the cloud racing in: out along the narrow plank jetties into the teeth of
+   the wind, where Honkers blast from the far end; a run of bell buoys to bounce across; then the wrecks on the reef,
+   crossed by ropes swinging from their broken masts, and a door down into the hold of the first one. */
+function w10l2(){
+  const B=LevelBuilder(270,'foghorn');
+  B.room(0,235).room(240,269,0,15,true);
+  B.ground(0,30).ground(93,128).ground(171,235);
+  B.sign(4,'The gale is getting up! It blows hardest out along the jetties.');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('foghornLobster',20).enemy('foghornPetrel',26,7);
+  /* the first jetty, straight into the wind, and a Honker at the far end of it */
+  B.row(34,1,'==============================').wind(40,2,61,9,-12,0);
+  B.sign(36,'Wind! Hold {run} to push into it.',2);
+  B.coins(42,3,3).drop(46,4).enemy('foghornLobster',49,2).coins(53,3,4).enemy('foghornHooter',61,2);
+  B.enemy('snapper',65,2,{rise:4}).row(67,1,'========');
+  /* bell buoys over the surf; hold {jump} on the middle one for the first drop */
+  B.sign(69,'Bell buoys! Land on one to bounce. Hold {jump} for a big bounce.',2);
+  B.bumper(79,3).bumper(84,3).bumper(89,3).arc(77,7,15).drop(84,8);
+  B.enemy('foghornPetrel',98,7,{rx:2}).row(99,5,'B?B');
+  B.checkpoint(104);
+  B.row(107,5,'?M?').enemy('foghornLobster',113).enemy('foghornHooter',124);
+  /* for Pogo: a ledge too high to jump to */
+  B.row(116,9,'==').coins(116,10,2);
+  /* the wrecks: a hull on the reef, a rope from its broken mast, a second hull, a second rope */
+  w10Wreck(B,132,142,5,139,147);
+  B.sign(133,'Jump to the end of the rope to grab it. Press {jump} to let go.',5);
+  B.door(136,5,'w10h');
+  w10Wreck(B,152,160,5,157,165);
+  B.enemy('foghornLobster',157,5).coins(145,11,6).coins(163,11,6);
+  B.enemy('snapper',149,2,{rise:4}).enemy('snapper',168,2,{rise:4,phase:0.7});
+  B.door(176,2,'w10i',true).enemy('foghornHooter',184);
+  /* for Tumble: a cracked rock with a cache in it */
+  B.ground(188,193,5).clear(189,2,192,3).cracked(188,2,188,3).coinBox(189,2,192,3).enemy('foghornLobster',197);
+  /* for Blorp: a lone mooring post */
+  B.fill(201,2,201,12,HARD).coinCol(201,13,2);
+  B.stairs(204,5).fill(209,2,209,6,HARD);
+  B.goal(214);
+  /* the hold of the wreck: dark and dripping, crates to climb, and the last drop up in the rafters */
+  w10Hut(B,240,269,16);
+  B.door(243,2,'w10h',true).coinBox(246,3,249,4).stairs(251,3).fill(254,2,256,4,HARD).row(257,7,'====').drop(259,8).coins(257,8,2).row(262,5,'?L?').door(266,2,'w10i');
+  return B.L;
+}
+/* 10-3: Storm Cliff. The storm at its height, rain driving in and lightning over the sea: from a scrap of beach up the
+   black cliff to the lighthouse road, ledge by ledge, while the tide comes in below and keeps coming. Zappy storm
+   clouds hang over the ledges, Volts pace them, a Honker guards the turn, a chimney in the rock can be kicked up for
+   a drop, and a cracked patch in the clifftop hides a cave. */
+function w10l3(){
+  const B=LevelBuilder(64,'foghorn',54);
+  B.set('cliff',41).rise(0.22,32,10);
+  B.fill(0,0,1,53,GROUND).fill(62,0,63,53,GROUND).ground(2,20);
+  B.sign(5,'The tide is coming in, and fast! Up the cliff, quick.');
+  B.row(7,6,'?M?').coins(12,3,3);
+  /* for Tumble: a cracked door into the first rock */
+  B.fill(22,0,28,4,GROUND).clear(23,2,27,3).cracked(22,2,22,3).coinBox(23,2,27,3).enemy('foghornLobster',26,5);
+  B.fill(31,6,36,7,GROUND).enemy('spikit',34,8);
+  B.fill(40,9,46,10,GROUND).drop(43,12).enemy('zappy',43,16,{rx:4});
+  B.fill(50,12,56,13,GROUND).enemy('volt',53,14);
+  B.fill(57,15,61,16,GROUND);
+  /* a chimney in the rock: kick up it for the second drop */
+  B.fill(58,21,58,29,HARD).coinCol(60,22,5).drop(60,29);
+  B.fill(48,18,53,19,GROUND);
+  /* the wide ledge halfway up */
+  B.fill(34,20,45,21,GROUND).checkpoint(36,22).row(39,26,'?T?').enemy('volt',44,22,{phase:1});
+  B.fill(26,23,31,24,GROUND).enemy('zappy',28,30,{rx:4});
+  B.fill(16,26,22,27,GROUND).enemy('foghornHooter',17,28);
+  /* for Pip: coins out in the rain */
+  B.coins(9,25,5);
+  B.fill(6,29,12,30,GROUND).enemy('foghornLobster',9,31);
+  B.row(2,33,'====').row(8,36,'=====').coins(3,34,2);
+  /* the clifftop, with a cracked patch over a little cave and the last drop inside it */
+  B.fill(15,38,61,40,GROUND).fill(50,37,56,37,GROUND).clear(50,38,56,39).cracked(53,40).drop(55,38).coins(50,38,3);
+  B.sign(18,'Nearly there! The lighthouse is just along the road.',41);
+  B.enemy('foghornLobster',28,41);
+  B.goal(36,41);
+  return B.L;
+}
 function w10l4(){ return stubLevel('foghorn')(); }
 function w10l5(){ return stubLevel('foghorn')(); }
 

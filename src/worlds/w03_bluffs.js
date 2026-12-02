@@ -227,7 +227,7 @@ function w03l1(){
   B.plat(127,3,3,'s',6,1.2).plat(142,3,3,'s',6,1.2,1.4).coins(136,4,2);
   B.row(153,5,'B?B').enemy('buzz',158,7).enemy('bluffsSnail',162);
   /* for Blorp: a lone post; for Tumble: a potting shed with a cracked door */
-  B.fill(168,2,168,12,HARD).coinCol(168,13,2);
+  B.row(166,5,'?H?').fill(167,6,167,12,HARD).coinCol(167,13,2);
   B.fill(172,2,176,4,HARD).clear(173,2,175,3).cracked(172,2,172,3).coinBox(173,2,175,3);
   B.warp(180,2,'in').enemy('gloop',185).warp(189,3,'out',true);
   B.stairs(192,6).fill(198,2,198,7,HARD);
@@ -272,7 +272,7 @@ function w03l2(){
   B.plat(132,3,3,'s',6,1.2).coins(129,11,9);
   B.enemy('buzz',145,7).row(143,5,'?B?');
   /* for Blorp: a lone post; for Tumble: a tool shed with a cracked door */
-  B.fill(150,2,150,12,HARD).coinCol(150,13,2);
+  B.row(149,5,'?H?').fill(150,6,150,12,HARD).coinCol(150,13,2);
   B.fill(154,2,158,4,HARD).clear(155,2,157,3).cracked(158,2,158,3).coinBox(155,2,157,3);
   B.enemy('gloop',163).enemy('bluffsSnail',168);
   B.warp(173,2,'g').fill(177,2,178,15,HARD).warp(181,3,'g',true);
