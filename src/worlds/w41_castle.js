@@ -508,7 +508,42 @@ function w41l4(){
   B.warp(254,2,'c',true).coinBox(258,3,259,4).firebar(264,4,5,1.7).drop(267,3).row(266,7,'L').enemy('bones',270).warp(273,2,'d');
   return B.L;
 }
-const w41l5=stubLevel('castle');
+/* 41-5: The King's Keep. Under a red moon, the last approach, every trick of the castle in tighter turns: two ember
+   chains whose sweeps cross, a bridge of falling ledges stepping up and down over the lava with a chain turning over
+   its middle, Clonks over the yard, the battlements with a cannon and a turret off the way, three chains in a row,
+   and the gate into the throne room, walled to the sky: King Grump stamps, hurls bombs and leaps. */
+function w41l5(){
+  const B=LevelBuilder(218,'castle');
+  B.room(0,187).room(192,217,0,15,true).set('keep',0.55);
+  B.ground(0,47).ground(72,130).ground(135,187);
+  B.sign(3,'The King\'s keep. Grump is near!');
+  B.coins(6,3,3).row(9,5,'?M?').enemy('blob',17);
+  /* two chains whose sweeps cross */
+  B.firebar(28,5,5,1.5).firebar(32,5,5,-1.5,1.6);
+  B.fill(39,2,40,3,HARD).enemy('castleGargoyle',39,4).enemy('castleArmour',44);
+  /* the bridge of falling ledges, a chain over its middle; the first drop over it */
+  B.fall(49,2,2).fall(53,3,2).fall(57,4,2).firebar(60,8,5,1.6).fall(62,4,2).fall(66,3,2).fall(69,2,2).drop(58,7);
+  /* for Pip: coins high over the lava */
+  B.coins(49,11,22);
+  /* Clonks over the yard */
+  B.enemy('clonk',86,7).enemy('clonk',92,7).coins(85,2,9);
+  B.checkpoint(99).row(102,5,'?M?');
+  /* the battlements: a cannon along the walk, and a turret off the way with the second drop by a Gargoyle */
+  B.stairs(105,3).ground(108,130,5).enemy('castleBat',114,9,{rx:3,ry:1}).cannon(129,5,3.2);
+  B.row(111,7,'==').row(115,10,'HHH').drop(116,11).enemy('castleGargoyle',117,11,{range:7});
+  /* for Blorp: a pillar on the battlements */
+  B.fill(121,5,121,13,HARD).coinCol(121,14,2);
+  /* three chains in a row */
+  B.firebar(139,4,4,2).firebar(142,6,4,-2).firebar(145,4,4,2,1).warp(148,2,'e').warp(133,3,'f',true);
+  /* the throne room: a gate at floor level, and walls to the sky */
+  B.sign(151,'Jump his shockwaves. Stomp him when he sees stars!');
+  B.fill(153,5,153,15,HARD).fill(182,2,187,15,HARD);
+  B.boss(175,155,180,15,'grump');
+  /* the cellar: a chain over a pool of lava, and the third drop beyond it */
+  w41Cellar(B,192,217); B.clear(201,0,206,1);
+  B.warp(194,2,'e',true).coinBox(197,3,198,4).row(201,2,'KKKKKK').firebar(203,6,4,1.5).drop(204,4).row(209,5,'?L?').warp(212,2,'f');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the keep: a square tower of dark stone with battlements, four corner turrets with pointed red roofs, lit windows,

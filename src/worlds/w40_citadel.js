@@ -74,7 +74,7 @@ function w40dEmitter(){ return [[-6,0,-3,12,1,6,W40_DEEP],[-5,1,-2.4,10,0.5,4.8,
 function w40fTower(S,R,x,z,base,h,w){ const col=shade('#2a1f5c',0.8+R()*0.5), far=S.far, gf=S.glowFar;
   far.push([x,base,z,w,h,w*0.8,col],[x-0.3,base+h,z-0.3,w+0.6,0.6,w*0.8+0.6,shade(col,1.3)],[x+w*0.25,base+h+0.6,z+0.1,w*0.5,1.5+R()*2,w*0.5,col]);
   const sp=base+h+2+R()*2; gf.push([x+w*0.4,sp,z+w*0.3,w*0.2,1.2+R()*2,w*0.2,pick(R,W40_GLOWS)]);
-  for(let wy=base+1.2;wy<base+h-0.8;wy+=1.8) for(let wx=x+0.4;wx<x+w-0.6;wx+=1.1) if(R()<0.32) gf.push([wx,wy,z+w*0.8+0.02,0.4,0.6,0.1,pick(R,['#ffe680','#7df9ff','#ff9be0'])]); }
+  for(let wy=base+1.2;wy<base+h-0.8;wy+=1.8) for(let wx=x+0.4;wx<x+w-0.6;wx+=1.1) if(R()<0.25) gf.push([wx,wy,z+w*0.8+0.02,0.4,0.6,0.1,pick(R,['#ffe680','#7df9ff','#ff9be0'])]); }
 /* a crystal spire: stacked glowing prisms, narrowing */
 function w40fSpire(S,R,x,z,base,h,c){ let w=2.2+R()*1.4, y=base; const n=4+((R()*3)|0);
   for(let k=0;k<n;k++){ const hh=h/n; S.glowFar.push([x-w/2,y,z-w/2,w,hh,w,k%2?c:shade(c,1.15)]); y+=hh; w*=0.72; }
@@ -297,11 +297,11 @@ THEMES.citadel={ music:'citadel', air:'hum', grav:0.6,
   scenery(S,R){
     const W=S.W, far=S.far, gf=S.glowFar, Lv=S.L, tail=TH.tail||1;
     /* the crust, in broken shelves falling away into the dark */
-    for(let x=-70;x<W+70;x+=6+R()*9){ const z=-9-R()*7, w=5+R()*8, top=-1+R()*3.2, col=pick(R,['#3a4578','#434f85','#3e4a80','#4a5690']);
+    for(let x=-70;x<W+70;x+=8+R()*12){ const z=-14-R()*10, w=5+R()*8, top=-7+R()*4.5, col=pick(R,['#3a4578','#434f85','#3e4a80','#4a5690']);
       far.push([x,top-20,z-3,w,20,4,col],[x+0.5,top,z-2.4,w-1,0.4,3,shade(col,1.25)]);
       if(R()<0.4) far.push([x+1+R()*(w-3),top+0.4,z-1.8,1.2+R(),0.7+R(),1.2,shade(col,1.15)]); }
     /* the citadel: towers in two rows, the near ones bigger */
-    for(let x=-40;x<W+40;x+=9+R()*12) w40fTower(S,R,x,-40-R()*8,-8,10+R()*14,3+R()*3);
+    for(let x=-40;x<W+40;x+=14+R()*16) w40fTower(S,R,x,-40-R()*8,-8,8+R()*12,3+R()*3);
     for(let x=-60;x<W+60;x+=12+R()*12) w40fTower(S,R,x,-64-R()*12,-6,18+R()*16,4+R()*4);
     /* crystal spires behind them; more inside the spire's level */
     for(let x=-50;x<W+50;x+=(TH.spires?16:34)+R()*24) w40fSpire(S,R,x,-72-R()*14,-2,12+R()*14,pick(R,W40_GLOWS));
