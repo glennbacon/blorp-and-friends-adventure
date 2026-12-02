@@ -277,8 +277,6 @@ THEMES.clouds={ music:'clouds', air:'wind',
 };
 
 /* ---------- the levels ---------- */
-function w38stub(boss){ const B=LevelBuilder(boss?120:64,'clouds'); B.ground(0,boss?119:63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?');
-  if(boss){ B.fill(70,2,71,15,HARD).fill(118,2,119,15,HARD).clear(70,2,71,4); B.boss(100,74,116,15,'zappa'); } else B.goal(40); return B.L; }
 /* 38-1: Candyfloss Causeway. A clear morning, hopping from island to island to meet the sky: the edge of the world
    (nothing below), Fleecies whose fleece floats up to be bounced on, the first candyfloss and a long gap where
    gliding is a joy (and ledges that drop away under the feet of those who walk it), a Thunderhead to time, and a
@@ -325,10 +323,152 @@ function w38l1(){
   B.warp(228,2,'w38a',true).spring(234).row(232,9,'===').spring(241).row(239,10,'===').drop(240,14).coinCol(234,4,4).coinCol(241,4,5).coins(232,10,3).row(245,6,'?L?').warp(249,2,'w38b');
   return B.L;
 }
-function w38l2(){ return w38stub(); }
-function w38l3(){ return w38stub(); }
-function w38l4(){ return w38stub(); }
-function w38l5(){ return w38stub(true); }
+/* 38-2: Rainbow Updrafts. A pink noon with rainbows standing in the air. Balloons hang over the void to bounce along,
+   and the rising winds do the crossing: one carries everyone up to a high island, and from its far end a gentle one
+   that only a glider can ride lifts to a drop hung over nothing. Then the rainbow steps, cloud ledges and puffs of
+   cloud strung out over the gap, some of them falling away, and a pipe down to a balloon garden. */
+function w38l2(){
+  const B=LevelBuilder(268,'clouds');
+  B.room(0,232).room(237,267,0,15,true);
+  B.ground(0,28).ground(41,69).ground(92,130).ground(172,232);
+  B.coins(5,3,3).row(10,5,'?F?').enemy('cloudFleecy',18);
+  /* balloons over the first gap */
+  B.sign(23,'Balloons! Each is good for one bounce: hop along them.');
+  B.enemy('balloon',32,4).enemy('balloon',36,4.5).coins(32,7,1).coins(36,7.5,1);
+  B.row(45,5,'B?B').enemy('cloudFleecy',51).enemy('cloudThunder',58,8,{period:3.4});
+  /* for Pogo: a ledge seven up */
+  B.row(63,9,'==').coins(63,10,2);
+  /* the rising wind, up to the high island */
+  B.wind(68,2,69,13,0,110).coinCol(68,5,6).fill(72,9,84,10,GROUND).enemy('cloudFleecy',79,11).coins(74,11,3);
+  /* a gentle updraft over the void that only a glider rises in, with a drop at its top */
+  B.sign(83,'A gentle updraft: glide into it as candyfloss and it lifts you.',11);
+  B.wind(87,3,89,13,0,60).drop(88,13,'fluff').coins(88,9,1).coins(88,11,1);
+  B.checkpoint(98).row(102,5,'?M?').enemy('zappy',110,9,{rx:4}).enemy('cloudFleecy',114);
+  /* for Blorp: a lone pillar */
+  B.row(119,5,'?H?').fill(120,6,120,13,HARD).coinCol(120,14,2);
+  B.enemy('cloudFleecy',126);
+  /* the rainbow steps over the gap */
+  B.row(134,4,'====').row(141,5,'===').enemy('puff',146,8,{rx:1}).row(149,6,'===').drop(150,10);
+  B.fall(154,5,3).fall(159,4,3).row(164,5,'===').coins(154,7,3).coins(159,6,3);
+  /* for Pip: coins far out over the gap, high up */
+  B.coins(138,12,12);
+  B.row(176,5,'B?B').enemy('cloudThunder',182,9,{period:3.2,phase:1}).enemy('cloudFleecy',188);
+  /* for Tumble: a cracked wall with coins behind */
+  B.fill(193,2,197,4,HARD).clear(194,2,196,3).cracked(193,2,193,3).coinBox(194,2,196,3);
+  B.warp(200,2,'w38c').warp(206,3,'w38d',true);
+  B.goal(212);
+  /* the balloon garden: a balloon stair up to the third drop, and a life */
+  B.fill(233,2,236,15,GROUND).ground(237,267).fill(237,2,237,15,HARD).fill(267,2,267,15,HARD);
+  B.warp(239,2,'w38c',true).enemy('balloon',245,4).enemy('balloon',249,7).row(252,9,'===').drop(253,11).coins(252,10,3).row(257,5,'?L?').warp(262,2,'w38d');
+  return B.L;
+}
+/* 38-3: The Rainbow Bridge. Sunset, gold and rose. Gusts that carry a jump across a gap, cloud ledges that drift to and
+   fro and up and down, a flock of swallows to bounce on over a long gap of falling ledges, a little cloud house with
+   a cracked roof to pound through, and a bridge of cloud-puff bumpers to the flag. */
+function w38l3(){
+  const B=LevelBuilder(250,'clouds');
+  B.ground(0,26).ground(39,62).ground(91,122).ground(150,178).ground(201,249);
+  B.coins(5,3,3).row(9,5,'?M?').enemy('cloudFleecy',18);
+  /* a gust across the first gap */
+  B.sign(21,'A gust blows across this gap: jump into it and it carries you.');
+  B.wind(27,3,38,10,45,0); for(let x=28;x<=37;x+=3) B.coins(x,6,1);
+  B.row(44,5,'?B?').enemy('cloudThunder',49,8,{period:3.4}).enemy('cloudThunder',56,8,{period:3.4,phase:1.7}).enemy('cloudFleecy',53);
+  /* for Pogo: a ledge seven up */
+  B.row(59,9,'==').coins(59,10,2);
+  /* drifting cloud ledges */
+  B.plat(65,3,3,'x',3,1.2).plat(73,5,3,'y',2,1).plat(81,3,3,'x',3,1.3,1.5).coins(73,9,3).drop(74,11);
+  B.enemy('zappy',80,10,{rx:3});
+  B.checkpoint(95).row(99,5,'?F?').enemy('cloudFleecy',106).enemy('cloudFleecy',112);
+  /* for Blorp: a lone pillar */
+  B.fill(117,6,117,13,HARD).coinCol(117,14,2);
+  /* the long gap: falling ledges and a flock of swallows above them; the second drop rides high over it */
+  B.sign(119,'Swallows! Bounce off them, one by one, high over the gap.');
+  B.fall(125,3,3).fall(131,4,3).fall(137,3,3).fall(143,4,3).flock(122,150,6,2,-1,0.5).drop(136,11);
+  /* for Pip: coins far out */
+  B.coins(127,13,14);
+  /* the cloud house: pound its cracked roof to get in */
+  B.row(153,5,'B?B').enemy('cloudFleecy',158);
+  B.sign(161,'A roof of cracked marble: pound it from above ({down} in the air).');
+  B.fill(164,2,170,5,HARD).clear(165,2,169,4).cracked(166,5,168,5).drop(167,3).coins(165,2,2).coins(168,2,2);
+  B.enemy('cloudThunder',174,9,{period:3.6});
+  /* the bridge of cloud-puffs */
+  B.bumper(182,2).bumper(187,2).bumper(192,2).bumper(197,2).coins(182,6,1).coins(187,6,1).coins(192,6,1).coins(197,6,1);
+  /* for Rocko: coins on a bed of spikes */
+  B.row(205,5,'?L?').spikes(211,214).coins(211,3,4).enemy('cloudFleecy',219);
+  B.goal(228);
+  return B.L;
+}
+/* 38-4: Up the Thunderhead. The storm front, grey and wet. A thunderplum at the start, and Zappys and Thunderheads
+   to shoot down with its bolt; then the climb up the side of a towering thundercloud, ledge by ledge, past rising
+   winds and springs, Thunderheads striking down the shaft; across its dark top over nothing, and a long ride down on
+   the wind to the flag. */
+function w38l4(){
+  const B=LevelBuilder(220,'clouds',34);
+  B.ground(0,40).ground(46,112).ground(150,219);
+  B.coins(5,3,3).row(9,5,'?T?').enemy('cloudFleecy',17);
+  B.sign(20,'Thunderplum! Press {run} to loose a bolt: it shoots Zappys and Thunderheads down.');
+  B.enemy('zappy',28,9,{rx:3}).enemy('cloudThunder',36,8,{period:3.2}).arc(40,4,6).drop(43,8);
+  /* for Pogo: a ledge seven up */
+  B.row(31,8,'==').coins(31,9,2);
+  B.row(50,5,'B?B').enemy('cloudFleecy',55).enemy('zappy',60,10,{rx:4});
+  /* for Tumble: a cracked wall with coins behind */
+  B.fill(64,2,68,4,HARD).clear(65,2,67,3).cracked(64,2,64,3).coinBox(65,2,67,3);
+  /* the thundercloud: a wall of cloud on the right, ledges up its face */
+  B.checkpoint(72).row(75,5,'?M?');
+  B.fill(100,2,112,27,HARD);
+  B.row(78,5,'====').row(84,8,'====').row(90,11,'=====').enemy('cloudFleecy',92,12);
+  B.sign(93,'A rising wind up the face of the cloud!',12);
+  B.wind(96,12,97,22,0,110).coinCol(96,15,5).row(91,22,'=====');
+  B.row(84,25,'====').row(77,28,'===').drop(78,31).coins(84,26,4);
+  B.row(90,28,'========').enemy('cloudThunder',93,32,{period:3.4}).coins(90,29,3);
+  /* the top of the cloud, and across the void */
+  B.row(104,32,'?L?').enemy('cloudFleecy',109,28);
+  B.row(115,26,'===').row(121,25,'===').enemy('cloudThunder',128,31,{period:3,phase:1}).row(127,25,'===').fall(133,24,3).fall(139,23,3).row(144,22,'====');
+  B.coins(115,27,3).coins(121,26,3).coins(127,26,3);
+  /* for Pip: coins far out */
+  B.coins(116,31,12);
+  /* down on the wind */
+  B.coins(150,18,1).coins(152,15,1).coins(154,12,1).coins(156,9,1);
+  B.row(160,5,'B?B').enemy('cloudFleecy',166).enemy('cloudThunder',172,9,{period:3.4});
+  /* the second drop, behind the shrine of the storm: a cracked floor to pound through */
+  B.fill(178,2,186,7,HARD).clear(179,2,185,6).cracked(181,7,183,7).drop(182,3).coins(179,2,2).coins(184,2,2);
+  /* for Rocko: coins on a bed of spikes */
+  B.spikes(189,191).coins(189,3,3);
+  B.goal(197);
+  return B.L;
+}
+/* 38-5: Zappa's Palace. Dusk, the storm breaking: the last crossing to the palace of cloud. Thunderheads over a run of
+   drifting ledges, Zappys to shoot down, a wind up to the battlements, falling ledges over the moat of sky, a cracked
+   palace wall, and the pipe down into the courtyard where Lord Zappa holds court. */
+function w38l5(){
+  const B=LevelBuilder(186,'clouds');
+  B.room(0,150).room(155,185);
+  B.ground(0,30).ground(42,74).ground(92,150);
+  B.coins(5,3,3).row(9,5,'?T?').enemy('cloudFleecy',17).enemy('zappy',24,9,{rx:3});
+  /* drifting ledges under Thunderheads */
+  B.plat(32,3,3,'x',2,1.1).enemy('cloudThunder',36,9,{period:3.2}).coins(33,6,3);
+  B.row(46,5,'B?B').enemy('cloudFleecy',52).enemy('cloudThunder',58,8,{period:3.2,phase:1.6});
+  /* the first drop high over the gap */
+  B.row(61,6,'HH').row(64,9,'===').drop(65,11).coins(64,10,1);
+  /* for Pogo */
+  B.row(70,9,'==').coins(70,10,2);
+  B.plat(77,4,3,'y',2,1).plat(84,4,3,'x',2,1.2,1).enemy('zappy',82,11,{rx:4});
+  B.checkpoint(96).row(99,5,'?M?').enemy('cloudFleecy',106);
+  /* the wind up the palace wall, to the battlements and the second drop */
+  B.fill(114,2,124,8,HARD).wind(112,2,113,12,0,110).coinCol(112,5,5).row(116,12,'?L?').drop(122,10).enemy('cloudFleecy',119,9);
+  /* the palace storeroom, walled with cracked marble: the storm's bolt breaks in to the third drop */
+  B.fill(127,2,132,5,HARD).clear(128,2,131,3).cracked(127,2,127,3).drop(130,2,'storm').coins(128,2,2);
+  /* for Blorp: a lone tower */
+  B.row(135,5,'?H?').fill(136,6,136,13,HARD).coinCol(136,14,2);
+  B.sign(139,'Lord Zappa! Dodge his bolts. When he lands to laugh, stomp him!');
+  B.row(140,5,'?M?');
+  B.warp(147,2,'w38z');
+  /* the courtyard */
+  B.fill(151,2,154,15,GROUND).ground(155,185).fill(155,2,155,15,HARD).fill(184,2,185,15,HARD);
+  B.warp(156,2,'w38z',true);
+  B.boss(178,159,183,15,'zappa');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:38,name:'Cloud Nine',theme:'clouds',levels:[w38l1,w38l2,w38l3,w38l4,w38l5],

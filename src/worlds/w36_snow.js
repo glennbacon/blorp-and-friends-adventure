@@ -458,7 +458,54 @@ function w36l3(){
   B.drop(243,2).coins(247,2,4).row(249,8,'I').row(250,11,'?').warp(257,2,'out');
   return B.L;
 }
-function w36l4(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 36-4: Avalanche Run. Sunset, and the mountain lets go: from the ski patrol's shelf the way runs downhill, terrace
+   after terrace of ice, with snow cannons at the top of each slope sending snowballs bowling down after the hero.
+   A bridge of crumbling snow over the first chasm, a row of icicles to run under, a stair of crumbling snow that
+   must be climbed without a stop for the second drop, then up over the ridge and down a chasm of crumbling ledges
+   with the snowballs bouncing down behind, and a last dash on the ice to the flag. The patrol hut's cellar is down
+   a pipe at the bottom. */
+function w36l4(){
+  const B=LevelBuilder(268,'snow');
+  B.room(0,236).room(241,267,0,15,true);
+  /* the patrol shelf at the top: a power-up, and the first snow cannon at its edge */
+  B.ground(0,33,10);
+  B.sign(4,'Avalanche! Snowballs roll down after you. Keep moving!',10);
+  B.coins(7,11,3).row(11,13,'?M?').enemy('blob',19,10).enemy('snowPelter',27,10);
+  B.chute(33,10,4,1);
+  /* down the first slope on ice, a Tobogganeer coming up it */
+  B.ground(34,46,8).ice(34,46,7).ground(47,57,6).ice(47,57,5).coins(38,9,4).coins(49,7,4).enemy('snowTobog',55,6);
+  /* a bridge of crumbling snow over the first chasm; the first drop over it */
+  B.row(58,5,'KKKKK').drop(60,9);
+  /* a terrace under a row of icicles, and the second cannon at its edge */
+  B.ground(63,84,4); w36Icicles(B,67,77,9); B.coins(67,5,11).enemy('snowCub',81,4);
+  B.chute(84,4,4.2,1);
+  B.ground(90,128);
+  B.enemy('snowPelter',97);
+  /* for Tumble: the patrol's woodshed, a cracked door at the back */
+  B.fill(102,2,106,4,HARD).clear(103,2,105,3).cracked(106,2,106,3).coinBox(103,2,105,3);
+  B.enemy('blob',110);
+  B.checkpoint(114);
+  B.row(117,5,'?M?');
+  /* a stair of crumbling snow: climb it without stopping for the second drop */
+  B.row(121,4,'KK').row(124,7,'KK').row(127,10,'KK').drop(128,12);
+  /* up over the ridge: a dip of spikes to hop (for Rocko, coins in it), and for Pogo a shelf too high to jump to */
+  B.stairs(131,6).ground(137,152,8);
+  B.clear(141,6,143,7).spikes(141,143,6).coins(141,7,3);
+  B.row(147,14,'==').coins(147,15,2).enemy('snowCub',149,8);
+  B.chute(152,8,3.6,1);
+  /* the chasm of crumbling ledges, stepping down, with the snowballs bouncing down behind */
+  B.row(155,6,'KKK').row(161,5,'KKK').row(167,4,'KKK').row(173,3,'KKK');
+  /* for Pip: coins far out over the chasm */
+  B.coins(156,11,18);
+  /* the last dash on the ice to the flag, and a pipe down into the patrol hut's cellar */
+  B.ground(178,236).ice(180,196).enemy('snowTobog',194).coins(183,3,8);
+  B.warp(200,2,'in').enemy('snowPelter',203).warp(206,3,'out',true);
+  B.goal(216);
+  /* the patrol hut's cellar: a stair up to the third drop, and a life */
+  w36Hut(B,241,267,16);
+  B.warp(243,2,'in',true).coinBox(247,3,249,4).row(250,5,'?L?').stairs(253,5).drop(257,9).coins(255,9,2).warp(263,2,'out');
+  return B.L;
+}
 function w36l5(){ const B=LevelBuilder(64,'snow'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */

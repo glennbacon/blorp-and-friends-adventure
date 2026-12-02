@@ -354,7 +354,7 @@ function w19l1(){
   B.row(67,1,'KKKKKK').drop(70,3).enemy('blob',78);
   /* the stage lift */
   B.sign(81,'A stage lift. Stand on one side to raise the other!');
-  B.scales(84,3,89,4,3,3).coins(93,8,3).enemy('blob',97,7);
+  B.scales(84,3,89,4,3,2).coins(93,8,3).enemy('blob',97,7);
   B.checkpoint(110);
   B.row(114,5,'?M?').spikes(105,107).coins(105,3,3);
   /* a door up to the catwalk in the flies, for the second drop, and back down by the same door */
@@ -364,8 +364,8 @@ function w19l1(){
   B.sign(139,'Snapjaw lives under the stage. When his eyes peek out, wait for the snap!');
   B.enemy('theatreCroc',142,2,{gap:2.4});
   B.enemy('theatreMoth',152,5,{rx:3}).row(149,5,'B?BIB');
-  /* for Blorp: a tall flat with nothing to kick off; for Tumble: a prop store with a cracked door */
-  B.fill(158,2,158,12,HARD).coinCol(158,13,2);
+  /* for Blorp: a tall flat flown in from the flies, nothing to kick off; for Tumble: a prop store with a cracked door */
+  B.fill(158,6,158,12,HARD).coinCol(158,13,2);
   B.fill(163,2,167,4,HARD).clear(164,2,166,3).cracked(163,2,163,3).coinBox(164,2,166,3);
   B.enemy('theatreKnight',170).door(174,2,'s');
   B.stairs(177,5).fill(182,2,182,6,HARD);
@@ -381,8 +381,8 @@ function w19l1(){
    while the curtain is up; the throne room (the checkpoint), with Snapjaw under the boards; and the last scene. */
 function w19l2(){
   const B=LevelBuilder(272,'theatre');
-  /* the throne room comes first, so the checkpoint in it counts */
-  B.room(151,205).room(0,46).room(47,100).room(101,150).room(206,241).room(246,271,0,15,true);
+  /* the five scenes are one stage, walled to the flies between them */
+  B.room(0,241).room(246,271,0,15,true);
   for(const x of [46,47,100,101,150,151,205,206]) B.fill(x,2,x,15,HARD);
   /* scene one: the castle gate */
   B.ground(0,25).ground(32,46);
@@ -456,8 +456,8 @@ function w19l3(){
   B.enemy('theatreCroc',150,2,{gap:2.6});
   /* the second dragon, longer and higher; the second drop is on a perch in the sky above its back */
   w19Dragon(B,161,2,4,[[6,4],[16,0],[6,-4]]).fill(175,9,177,9,HARD).drop(176,10).enemy('theatreBird',186,12,{span:7});
-  /* for Blorp: a lighthouse flat with nothing to kick off */
-  B.enemy('theatreKnight',197).door(200,2,'s').fill(205,2,205,12,HARD).coinCol(205,13,2);
+  /* for Blorp: a lighthouse flat flown in from the flies, with nothing to kick off */
+  B.enemy('theatreKnight',197).door(200,2,'s').fill(205,6,205,12,HARD).coinCol(205,13,2);
   B.goal(211);
   /* the flooded grotto: swim down for the third drop */
   w19Hut(B,235,259,16);
@@ -483,7 +483,7 @@ function w19l4(){
   /* the first wing: a lift up to the fly gallery, spotlights over the floor, and a door at each end of the gallery */
   B.door(44,2,'a');
   B.sign(46,'Spotlights burn! Wait for one to go dark, then pass.');
-  B.scales(48,3,51,5,2,3).fill(54,8,69,8,HARD).coins(56,9,3).drop(61,9).enemy('blob',64,9).door(67,9,'c');
+  B.scales(48,3,51,5,2,2).fill(54,8,69,8,HARD).coins(56,9,3).drop(61,9).enemy('blob',64,9).door(67,9,'c');
   B.laser(58,7,'d',6,3.2,0).laser(63,7,'d',6,3.2,1.6).enemy('theatreKnight',60);
   /* the floor door goes back to the dock */
   B.door(67,2,'z').door(20,2,'z',true);
@@ -499,7 +499,7 @@ function w19l4(){
   B.fill(129,13,150,13,HARD);
   for(let i=0;i<5;i++) B.laser(131+i*4,12,'d',10,3.4,i*0.55,{duty:0.42});
   B.enemy('blob',146).spikes(152,153).coins(152,4,2);
-  B.scales(155,3,158,5,2,4).fill(161,10,170,10,HARD).door(168,11,'e').coins(162,11,4);
+  B.scales(155,3,158,5,2,2).fill(161,10,170,10,HARD).door(168,11,'e').coins(162,11,4);
   B.door(168,2,'f').enemy('theatreMoth',164,6,{rx:2});
   /* the last wing, out onto the stage for the bows */
   B.door(174,2,'e').row(178,5,'B?B').enemy('theatreKnight',182).laser(185,12,'d',10,3,0.8);
@@ -550,8 +550,8 @@ function w19l5(){
   B.fill(156,26,180,26,HARD);
   for(let i=0;i<5;i++) B.laser(158+i*5,25,'d',12,3.4,i*0.6,{duty:0.42});
   B.enemy('theatreKnight',184,14).enemy('theatreMoth',190,18,{rx:3});
-  /* for Blorp: a lone flat on the stage */
-  B.fill(193,14,193,22,HARD).coinCol(193,23,2);
+  /* for Blorp: a lone flat flown in over the stage */
+  B.fill(193,18,193,24,HARD).coinCol(193,25,2);
   B.door(196,14,'c');
   /* below the stage: the prompter's hidey-hole (fall through the trapdoor to find it) with the third drop and a
      door back up */

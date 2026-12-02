@@ -402,9 +402,9 @@ function w16l4(){
   B.fall(35,23,3).fall(30,24,3).enemy('grottoWorm',33,34);
   /* the slab of rock, the checkpoint; for Pogo, a shelf too high to jump to */
   B.fill(4,24,26,26,GROUND).checkpoint(18,27).row(21,30,'?M?').row(11,33,'==').coins(11,34,2);
-  /* a chimney between the wall and a pillar */
+  /* a chimney between the wall and a pillar of rock that stops short of the floor: in under it, and kick up */
   B.sign(6,'Kick from wall to wall to climb the chimney.',27);
-  B.fill(9,27,9,36,HARD).row(4,32,'==').coinCol(6,30,6).row(11,38,'=====').coins(11,39,3).enemy('grottoSporeling',14,39,{rx:1.5,lift:2});
+  B.fill(9,30,9,36,HARD).row(4,32,'==').coinCol(6,30,6).row(11,38,'=====').coins(11,39,3).enemy('grottoSporeling',14,39,{rx:1.5,lift:2});
   /* the top gallery */
   B.fill(20,36,44,39,GROUND).enemy('grottoToddle',26,40);
   B.sign(29,'Rocko walks on spikes. Everyone else, jump!',40).spikes(32,35,40).coins(32,41,4).enemy('grottoSporeling',40,40);
