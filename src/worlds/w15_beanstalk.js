@@ -499,7 +499,7 @@ function w15l3(){
   B.row(66,34,'J').row(67,42,'===').coins(67,43,1).drop(69,43);
   /* a tendril to swing on, out over the drop to a leaf */
   B.sign(52,'Grab the tendril and swing! {jump} lets go.',34);
-  B.vine(42,45,9).fill(20,36,33,37,GROUND).coins(37,37,4);
+  B.vine(44,44,9).fill(20,36,33,37,GROUND).coins(37,37,4);
   B.enemy('gloop',28,38);
   /* a pea-pod that fires whoever climbs in up through the leaves */
   B.sign(30,'Climb into the pod, and up you go!',38);

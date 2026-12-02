@@ -429,7 +429,7 @@ function w28l3(){
 function w28l4(){
   const B=LevelBuilder(262,'pinball');
   B.room(0,227).room(232,261,0,15,true);
-  B.ground(0,45).ground(72,140).ground(172,227);
+  B.ground(0,45).ground(72,140).ground(172,227);B.start(130);/*TMP*/
   B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
   /* the bumper stack: bounce from one to the next, up and over the wall; the first drop at the top */
   B.sign(17,'Bounce up the bumpers and over the wall!');

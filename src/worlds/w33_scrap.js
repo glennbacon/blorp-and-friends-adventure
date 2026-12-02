@@ -419,7 +419,42 @@ function w33l3(){
   B.door(250,2,'b').button(253,2,4).fill(256,9,265,9,HARD).laser(257,9,'d',7,0,0,{sw:'red'}).laser(260,9,'d',7,0,0,{sw:'red'}).laser(263,9,'d',7,0,0,{sw:'red'}).drop(266,3).coinBox(258,2,259,3).row(252,6,'?L?');
   return B.L;
 }
-function w33l4(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
+/* 33-4: The Car Stack. The night shift, a moon over the yard, and the only way out is up: a climb of crushed cars and
+   girders from the yard floor to the top of the stack. Car piles for steps, a Torchbot on the tallest, a wall-kick
+   shaft between a girder post and the yard wall, a crane ledge across the gap at the halfway flag, Magnet Mag swinging
+   over the far ledge, and a shaft of sticky tar to the top. Drops: over the second car pile; over Mag, from a bounce off
+   his top; inside the tall car, through the cracked roof. For Blorp, a mast on nothing; for Rocko, coins on spikes;
+   for Pogo, a girder seven over the halfway flag. */
+function w33l4(){
+  const B=LevelBuilder(56,'scrap',56);
+  B.ground(0,55).fill(0,2,1,55,HARD).fill(54,2,55,55,HARD);
+  B.sign(5,'The only way out of the yard is up. Climb the stack!');
+  B.row(8,5,'?M?').enemy('scrapRat',12);
+  /* car piles for steps, and girders */
+  B.fill(14,2,19,4,HARD).fill(20,2,25,7,HARD).drop(23,10).row(28,10,'=====').coins(29,12,3);
+  /* for Blorp: a mast standing on nothing */
+  B.fill(9,8,10,18,HARD).coins(9,19,2);
+  /* the tall car: a Torchbot on its roof, and a cracked patch in the roof over a hollow with the third drop */
+  B.fill(35,2,41,13,HARD).clear(36,3,40,12).cracked(37,13,39,13).drop(37,4).coinBox(36,6,40,7).door(39,3,'c').door(33,2,'c',true);
+  B.enemy('scrapWelder',40,14);
+  /* for Rocko: coins on a bed of spikes under the girders */
+  B.spikes(43,49).coins(43,3,7);
+  B.row(44,16,'====').row(50,17,'====');
+  /* the shaft: kick up between the girder post and the yard wall */
+  B.sign(51,'Kick from wall to wall to climb.',18);
+  B.fill(49,20,49,34,HARD).coins(51,24,2).coins(51,30,2);
+  B.fill(38,34,48,34,HARD).checkpoint(45,35).row(38,38,'?M?');
+  /* for Pogo: a girder seven over the flag */
+  B.row(45,42,'===').coins(45,43,3);
+  /* a crane ledge across the gap */
+  B.plat(22,35,3,'x',10,0.9).coins(24,38,8);
+  B.fill(2,34,21,34,HARD).enemy('scrapRat',7,35).enemy('scrapMagnet',14,35.6,{len:6,amp:0.6,sp:1.2}).drop(14,40);
+  /* the tar shaft to the top */
+  B.sticky(5,38,5,45).fill(5,46,53,47,GROUND).coins(3,40,2).coins(3,44,2);
+  B.enemy('scrapWelder',16,48).enemy('drone',22,51,{ry:2}).row(12,52,'B?B');
+  B.goal(30,48);
+  return B.L;
+}
 function w33l5(){ const B=LevelBuilder(64,'scrap'); B.ground(0,63).coins(8,3,3).drop(14,3).drop(22,3).drop(30,3).row(18,5,'?M?').goal(40); return B.L; }
 
 /* ---------- the island on the map ---------- */
