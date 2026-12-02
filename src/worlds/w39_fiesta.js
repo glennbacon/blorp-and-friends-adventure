@@ -98,6 +98,15 @@ function w39fShip(c){ const s='#e8e4dc', d='#bcb6ac', b=[];
   b.push([-9.2,-0.15,-2.2,2,0.3,4.4,c],[-9.2,-2.2,-0.15,2,4.4,0.3,c],[-1.8,-2.8,-0.6,4,1.1,1.2,'#5a4a3a'],[-1.6,-2.4,0.62,3.6,0.4,0.05,'#ffe8a0'],[-10,-0.6,-0.1,0.3,1.2,0.2,'#5a5a62']);
   return b; }
 function w39fShipGlow(){ return [[-1.6,-2.45,0.63,3.6,0.45,0.06,'#ffd27a']]; }
+/* an airship over a gondola deck in the lane, from x0 to x1 with its deck's surface at y: a long silver envelope with a
+   band of colour behind the lane, the cables down to the deck, fins at the tail and a keel under the deck */
+function w39Hull(S,x0,x1,y,c,lit){ const far=S.far, s='#e8e4dc', d='#c8c2b8', cx=(x0+x1)/2, L=x1-x0+6, r=2.6, z=-5.5, yc=y+6+r;
+  [[0,0.45],[0.06,0.75],[0.14,0.92],[0.26,1],[0.74,0.92],[0.86,0.75],[0.94,0.45],[1,0]].reduce((a,q)=>{ const xa=cx-L/2+a[0]*L, xb=cx-L/2+q[0]*L, k=Math.max(a[1],q[1])*r;
+    far.push([xa,yc-k,z-k,xb-xa,2*k,2*k,q[0]>0.5?d:s]); return q; });
+  far.push([cx-L*0.1,yc-r-0.05,z-r-0.05,1.2,2*r+0.1,2*r+0.1,c],[cx+L*0.05,yc-r-0.05,z-r-0.05,0.5,2*r+0.1,2*r+0.1,c],[cx-L/2-1.8,yc-0.15,z-2.8,2.4,0.3,5.6,c],[cx-L/2-1.8,yc-2.6,z-0.15,2.4,5.2,0.3,c]);
+  if(lit) for(let x=x0+2;x<x1-1;x+=4) S.glowFar.push([x,yc-r*0.55,z+r*0.92,1,0.6,0.1,'#ffd27a']);
+  for(let x=x0+1;x<=x1;x+=5){ far.push([x,y,-1.6,0.12,yc-r*0.7-y,0.12,'#5a5a62']); }
+  far.push([x0,y-3.2,-1,x1-x0+1,1.2,2,'#8a5a3a'],[x0+2,y-4.2,-0.8,x1-x0-3,1,1.6,'#6a4228'],[x0-0.2,y-2.1,-1.05,x1-x0+1.4,0.2,2.1,'#ffd23e']); }
 /* a festival tent, for the map */
 function w39dTent(c){ const b=[[-5,0,-4,10,4,8,'#fff4e0']]; for(let i=0;i<5;i++) b.push([-5+i*2,0,4,1,4,0.2,c]);
   [[6,1],[4.6,1.4],[3,1.4],[1.4,1.4]].reduce((y,q)=>{ b.push([-q[0],y,-q[0]*0.8,2*q[0],q[1],1.6*q[0],(y|0)%2?c:'#fff4e0']); return y+q[1]; },4);
@@ -264,6 +273,14 @@ THEMES.fiesta={ music:'fiesta', air:'wind',
         const q=w39Cols[Math.floor(cx)%w39Cols.length]; put(S.near,w39Env(q[0],q[1],q[2]),cx*8,top*8+5,-14);
         if(lit) put(S.glow,w39Env(mixc(q[0],'#fff0c0',0.4),mixc(q[1],'#fff0c0',0.4),q[2]).slice(0,30),cx*8,top*8+5,-13.6); }
       else if(d.axis==='s'){ const q=w39Cols[Math.floor(d.x*3)%w39Cols.length]; put(S.near,scaled(w39Env(q[0],q[1],q[2]),0.8),(d.x+d.w/2)*8,(d.y+d.range)*8+2,-13); } }
+    /* the airships whose gondola decks the lane runs along: the envelope over each deck, its cables, and a keel under it */
+    for(const q of (Lv.w39ships||[])) w39Hull(S,q[0],q[1],q[2],w39Cols[q[0]%w39Cols.length][0],lit);
+    /* a propeller at the upwind end of every wind that blows along the lane */
+    for(const w of Lv.winds) if(w.ax){ const px=w.ax<0?w.x1+0.6:w.x0-0.6, py=(w.y0+Math.min(w.y1,w.y0+3))/2+0.4, g=new T.Group();
+      g.add(new T.Mesh(geo('w39Prop',()=>{ const b=[[-0.6,-0.6,-0.6,1.2,1.2,1.2,'#5a5a62']]; for(let k=0;k<3;k++){ const a=k/3*6.283; for(let i=1;i<6;i++) b.push([-0.3,Math.cos(a)*i*1.4-0.7,Math.sin(a)*i*1.4-0.7,0.6,1.4,1.4,i>4?'#e83a3a':'#e8e4dc']); } return b; }),MAT.vox));
+      g.position.set(px,py,-0.2); world.add(g); far.push([px+(w.ax<0?0.2:-1.2),py-0.5,-0.7,1,1,1,'#4a4a52'],[px-0.2,(w.y0|0),-0.3,0.4,py-(w.y0|0),0.4,'#4a4a52']);
+      critters.push({tick(dt,time){ g.rotation.x=time*14; }});
+      for(let i=0;i<14;i++) soft.push([w.x0+R()*(w.x1-w.x0),w.y0+0.4+R()*(w.y1-w.y0-0.8),-0.8-R()*1.5,1.2+R()*1.6,0.05,0.05,'#ffffff']); }
     const bobs=Lv.plats.filter(d=>d.axis==='y');
     if(bobs.length){ const ms=bobs.map(d=>{ const q=w39Cols[Math.floor(d.x*7)%w39Cols.length], m=new T.Mesh(geo('w39Bob'+q[0]+q[1]+q[2],()=>scaled(w39Env(q[0],q[1],q[2]),0.7)),lit?MAT.glow:MAT.vox); world.add(m); m.position.set(d.x+d.w/2,d.y+2.4,-1.6); return m; });
       critters.push({tick(){ if(typeof plats==='undefined') return; let i=0; for(const pl of plats) if(pl.ax==='y'&&ms[i]){ ms[i].position.set(pl.x+pl.w/2,pl.y+2.2,-1.6); i++; } }}); }

@@ -98,6 +98,18 @@ function w44mBrolly(c){ const l=shade(c,1.25), d=shade(c,0.72), b=[];
   b.push([-0.25,-5,-0.25,0.5,9,0.5,'#3a2a20'],[-0.25,-5.4,-0.25,1.8,0.5,0.5,'#3a2a20'],[1.1,-5.4,-0.25,0.5,1.4,0.5,'#3a2a20'],[-0.3,4.3,-0.3,0.6,0.8,0.6,'#ffc928'],
     [-1.6,1.9,1.92,0.7,0.8,0.12,INK],[0.9,1.9,1.92,0.7,0.8,0.12,INK],[-0.6,1.9,1.92,1.2,0.3,0.12,'#ffb3c7']);
   return b; }
+/* a Spooner, the Flinger here: a fledgling with a stolen spoon, which it throws and catches again */
+function w44mSpooner(){ const c=w44C; return [[-2.6,1,-2.4,5.2,4.6,4.8,c.ink],[-2,1.2,2.4,4,2.8,0.3,c.white],[-2.4,5.6,-2,4.8,3,4,c.ink],[-1.6,8.6,-1,1,0.8,1,c.ink],[0.4,8.6,-1.2,0.9,1.1,1,c.ink],
+  [-2,6.6,2,1.4,1.4,0.2,'#ffffff'],[0.6,6.6,2,1.4,1.4,0.2,'#ffffff'],[-1.5,6.8,2.15,0.7,0.8,0.1,INK],[1.1,6.8,2.15,0.7,0.8,0.1,INK],[-2.1,8.1,2.1,1.6,0.35,0.1,INK],[0.5,8.1,2.1,1.6,0.35,0.1,INK],
+  [-0.7,5.6,2,1.4,0.8,2,'#3a3a4a'],[-3.4,2.2,-1.4,0.8,2.6,2.8,c.sheen],[2.6,2.2,-1.4,0.8,2.6,2.8,c.sheen],[-1.6,0,-0.6,1.2,1,1.6,c.leg],[0.4,0,-0.6,1.2,1,1.6,c.leg],
+  [3.2,3.6,0.2,0.6,4,0.6,c.silver],[2.6,7.4,-0.2,1.8,2.2,1.2,c.silver],[2.9,7.8,1,1.2,1.4,0.2,c.silverL],[-0.6,2.4,-4.6,1.2,0.8,2.4,c.ink],[-0.5,2.8,-5.8,1,0.6,1.4,c.sheen]]; }
+/* what a Spooner throws: a silver spoon, turning end over end */
+function w44mSpoonRang(){ const c=w44C; return [[-3.2,-0.4,-0.5,4,0.8,1,c.silver],[0.6,-1.2,-0.6,2.6,2.4,1.2,c.silver],[0.9,-0.8,0.6,2,1.6,0.2,c.silverL],[-3.4,-0.5,-0.55,1,1,1.1,c.silverD]]; }
+/* a Coffer, the Clonk here: a strongbox full of her loot, bound in gold, that drops on whoever walks under */
+function w44mCoffer(){ const c=w44C, w='#6a3a24', wl='#8a5232', wd='#4a2616'; return [[-8,0,-5,16,11,10,w],[-8,11,-5,16,4,10,wl],[-7.4,15,-4.4,14.8,1,8.8,wl],[-8,10.6,-5.05,16,0.8,10.1,wd],
+  [-8.1,0,-5.1,1.6,16,10.2,c.gold],[6.5,0,-5.1,1.6,16,10.2,c.gold],[-1,0,-5.1,2,16,10.2,c.goldD],[-1.6,7.6,5.05,3.2,3.2,0.4,c.gold],[-0.5,8,5.4,1,1.4,0.2,INK],
+  [-6,4.4,5,3.4,2.6,0.3,'#ffffff'],[2.6,4.4,5,3.4,2.6,0.3,'#ffffff'],[-4.8,4.8,5.3,1.6,1.6,0.15,INK],[3.8,4.8,5.3,1.6,1.6,0.15,INK],[-6.2,7.4,5,4,0.8,0.5,wd],[2.2,7.4,5,4,0.8,0.5,wd],
+  [-4,1.4,5,8,1.2,0.3,INK],[-3,2.6,5.2,1.2,0.8,0.15,c.goldL],[1.8,2.6,5.2,1.2,0.8,0.15,c.goldL],[-5,15.6,-2,2,1.2,2,c.goldL],[2,15.8,0,1.6,1,1.6,c.ruby],[-1,15.6,2,1.4,0.9,1.4,c.silverL]]; }
 /* Madam Magpie: glossy black, white across the belly, blue on the crown, and pearls and a tiara because she is worth it */
 function w44bMagpie(){ const c=w44C, k=c.ink, b=[[-2,0,-0.4,0.8,2.6,0.8,c.leg],[1.2,0,-0.4,0.8,2.6,0.8,c.leg],[-2.6,0,0,1.8,0.5,1.8,c.leg],[0.8,0,0,1.8,0.5,1.8,c.leg],
   [-3.6,2.4,-3.8,7.2,5.4,6,k],[-3.2,2,-1.2,6.4,4.8,3.6,c.white],[-3,7.4,-2.6,6,1.4,4.6,k],[-2.4,8.2,-2,4.8,4,4.4,k],[-2.2,12.2,-1.6,4.4,0.5,3.6,c.sheen],[-2.5,9,-1.8,0.2,2.8,3,c.sheen],[2.3,9,-1.8,0.2,2.8,3,c.sheen],
@@ -112,11 +124,20 @@ function w44bWing(){ const c=w44C; return [[0,-1.4,-3.2,5,1.6,5.6,c.ink],[0.6,-0
 function w44bMirror(){ const c=w44C; return [[-0.3,-2.6,-0.3,0.6,2.8,0.6,c.goldD],[-1.6,0,-0.4,3.2,3.8,0.8,c.gold],[-1.2,0.4,0.4,2.4,3,0.15,'#a8d8ff'],[-0.9,2.2,0.55,0.6,0.8,0.1,'#ffffff']]; }
 
 /* Snatcher: a fledgling on foot. It walks its beat, turning at ledges; when the hero is ahead of it and close, on its
-   own level, it squats for half a second and lunges in a long low hop, then has to get its breath back. */
+   own level, it squats for half a second and lunges in a long low hop, then has to get its breath back. A hero who
+   carries a key and is caught by one loses the key instead of his power-up: it is snatched and goes straight back to
+   the hook it hung on, and the Snatcher hops off cawing. */
+function w44Snatch(e){ const p=player; if(p.inv>0||p.star>0||p.dash>0||p.roll||p.dead||p.warp) return false;
+  const k=keys.find(q=>q.got&&!q.used); if(!k) return false;
+  if(!(Math.abs(p.x-e.x)<(p.w+e.w)/2-0.06&&p.y<e.y+e.h&&p.y+p.h>e.y)||(p.vy<0&&p.y>e.y+e.h*0.4)) return false;
+  k.got=false; G.keysGot=Math.max(0,G.keysGot-1); p.inv=1.2; p.vx=sgn(p.x-e.x||1)*6; p.vy=Math.max(p.vy,6); p.onGround=false;
+  e.st=3; e.stT=1.4; e.vx=0; e.face=sgn(e.x-p.x||1); e.loot=1.4;
+  soundAt(e.x); sfx.caw(); popup(e.x,e.y+1.8,'Snatched!','#ffe680'); sparkle(e.x,e.y+1,'#fff0a8',10,3); return true; }
 defEnemy('roostSnatch',{w:0.85,h:0.95,stomp:true,
-  init(e){ e.vx=-1.6; e.st=0; e.stT=0; e.face=-1; },
+  init(e){ e.vx=-1.6; e.st=0; e.stT=0; e.face=-1; e.loot=0; },
   mesh:()=>G1('w44snatch',w44mSnatch),
-  tick(e,dt){ const p=player, dx=p.x-e.x; e.stT-=dt;
+  tick(e,dt){ const p=player, dx=p.x-e.x; e.stT-=dt; e.loot=Math.max(0,e.loot-dt);
+    if(keys.length) w44Snatch(e);
     if(e.st===0){ if(e.vx) e.face=sgn(e.vx);
       if(e.onGround&&e.stT<=0&&!p.dead&&Math.abs(dx)<4.6&&Math.abs(dx)>0.9&&Math.abs(p.y-e.y)<1.4&&sgn(dx)===e.face){ e.st=1; e.stT=0.5; e.vx=0; if(onScreen(e)){ soundAt(e.x); sfx.caw(); } }
       else { if(ledgeAhead(e)) e.vx=-e.vx; walk(e,dt); } }
@@ -124,7 +145,8 @@ defEnemy('roostSnatch',{w:0.85,h:0.95,stomp:true,
     else if(e.st===2){ walk(e,dt); if(e.onGround&&e.stT<=0){ e.st=3; e.stT=0.9; e.vx=0; } }
     else { e.vx=0; walk(e,dt); if(e.stT<=0){ e.st=0; e.vx=e.face*1.6; e.stT=1.3; } } },
   anim(e,m,dt,time){ m.rotation.y=e.face*0.9; const sq=e.st===1?0.78+Math.sin(time*40)*0.03:e.st===3?0.92:1; m.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
-    m.rotation.z=e.st===0?Math.sin(time*12+e.x)*0.08:0; m.rotation.x=e.st===2?0.45:0; }});
+    m.rotation.z=e.st===0?Math.sin(time*12+e.x)*0.08:0; m.rotation.x=e.st===2?0.45:0;
+    if(e.loot>0&&Math.random()<dt*12) spawnPart(e.x+e.face*0.3,e.y+0.8,0.4,'#ffe680',0,1.5,0,0.4,0.08,-1,true); }});
 
 /* ---------- Madam Magpie ---------- */
 /* She circles overhead dropping what she has pinched; then a caw, and a long swoop down across the floor that must be
@@ -229,7 +251,8 @@ THEMES.roost={ music:'roost', air:'wind', kind:'rim',
   cart:['#c9d2e2','#ffc928','#3a2a55'], rail:['#9c7248','#4e3420'], scale:['#ffc928','#9a6a10'], crack:['#b8a070','#e0cc98','#7a6438'], heapCol:'#7a5434',
   kiteCols:['#ff4f7b','#3fa0ff','#ffd23e','#9a6af0','#3fd6a0'], wispCol:0xffe29a, laser:'#ff4f7b',
   bloom:1, hi:0.16, rays:0, vig:0.5, sat:1.08, con:1.05, grade:{shadow:[0.92,0.92,1.12],high:[1.08,1.02,0.92]},
-  skins:{swoop:w44mPincher,swoopWL:()=>w44mPincherWing(-1),swoopWR:()=>w44mPincherWing(1),wisp:w44mStarJar,kite:w44mBrolly},
+  skins:{swoop:w44mPincher,swoopWL:()=>w44mPincherWing(-1),swoopWR:()=>w44mPincherWing(1),wisp:w44mStarJar,kite:w44mBrolly,flinger:w44mSpooner,rang:w44mSpoonRang,clonk:w44mCoffer},
+  rope:['#c9a23a','#8a6a20','#ffc928'], door:['#ffc928','#a8d8ff','#fff0a8'], bumper:['#2f4fb8','#f2f2f8','#ffc928'], stackCols:['#16162a','#2f4fb8','#f2f2f8'],
   looks:[null,
     /* the jeweller's counter: colder, silver light off a sea of cutlery */
     {sky:['#060a1e','#18244a','#46587a'],neb:['#2a4a8a','#4a3a8a'],nebI:0.2,fog:0x202a48,fogNear:20,fogFar:160,hemiSky:0xc8d4f0,hemiGround:0x3a3a50,hemiI:0.84,sunCol:0xe8eeff,sunI:0.6,
@@ -331,6 +354,13 @@ SEMI_LOOKS.roostTwig=function(g,part){
 SEMI_UNDER.roostTwig='#4e3420';
 
 
+/* ---------- the levels ---------- */
+function w44l1(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+function w44l2(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+function w44l3(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+function w44l4(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+function w44l5(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+
 /* ---------- the island on the map ---------- */
 /* the heap of glitter, step on step of coin and cutlery, with the great jar of stars on top */
 function w44mpHeap(){ const c=w44C, cols=[c.gold,c.goldD,c.silver,'#e8c060',c.silverD,'#d8a83a'], b=[];
@@ -340,3 +370,27 @@ function w44mpHeap(){ const c=w44C, cols=[c.gold,c.goldD,c.silver,'#e8c060',c.si
 function w44mpJar(){ const g='#9cc0e0', c=w44C; return [[-4,19,-4,8,1,8,c.silverD],[-4,20,-4,1,12,1,g],[3,20,-4,1,12,1,g],[-4,20,3,1,12,1,g],[3,20,3,1,12,1,g],[-4.4,32,-4.4,8.8,1.6,8.8,c.gold],[-1.4,33.6,-1.4,2.8,1.4,2.8,c.goldD],[-4.2,30.6,-4.2,8.4,0.8,8.4,'#c84a6a']]; }
 function w44mpGlow(){ return [[-2,21,-2,4,8.6,4,'#c8902a'],[-3.6,20,-3.6,7.2,0.4,7.2,'#ffe9a0']]; }
 function w44mpStar(){ return [[-0.9,-4.6,-0.9,1.8,9.2,1.8,'#fffbe0'],[-3.4,-0.9,-0.9,6.8,1.8,1.8,'#fffbe0'],[-0.9,-0.9,-3.4,1.8,1.8,6.8,'#fffbe0'],[-1.8,-1.8,-1.8,3.6,3.6,3.6,'#fff3a0'],[-2.4,1.6,-0.5,1,1,1,'#ffe07a'],[1.4,-2.6,-0.5,1,1,1,'#ffe07a']]; }
+
+defWorld({n:44,name:'The Glitter Roost',theme:'roost',levels:[w44l1,w44l2,w44l3,w44l4,w44l5],
+  map:{
+    /* woven twigs, and drifts of coin in the hollows */
+    ground:(h,p)=>[p<0.18?['#d8a83a','#c99a30']:p<0.5?['#8a6440','#7e5a38']:['#7a5434','#6e4a2c'],['#5c3e26','#4e3420']],
+    pond:['#ffd86a','#e0a830','#a06a10'],
+    under:['#6b4a32','#4e3420','#2e1e12'],
+    scatter(M,c){ const r=c.r;
+      if(r<0.06&&c.clear(1.6)){ M.put(M.land,w44dJar(),c.x,c.y,c.z,0.8); M.put(M.glow,w44dJarStar(),c.x,c.y,c.z,0.8); if(c.r2<0.5) M.lamp(c.x,c.y+0.5,c.z+0.3,0xffdc8a,1,5); }
+      else if(r<0.1&&c.clear(2)) M.put(M.flora,w44dFeather(c.R),c.x,c.y,c.z,0.7,0.4);
+      else if(r<0.16) M.put(M.land,w44dSpoon(),c.x,c.y,c.z,0.8);
+      else if(r<0.22) M.put(M.land,w44dEgg(c.R),c.x,c.y,c.z,0.9);
+      else if(r<0.3) M.put(M.land,w44dCoins(c.R),c.x,c.y,c.z,1);
+      else if(r<0.35) M.put(M.land,w44dCrown(pick(c.R,[w44C.ruby,w44C.emerald,w44C.sapph])),c.x,c.y,c.z,0.9);
+      else if(r<0.42) M.put(M.land,w44dWatch(),c.x,c.y,c.z,0.8);
+      else if(r<0.55) M.put(M.flora,w44dTwigs(c.R),c.x,c.y,c.z,0.8,0.4);
+      if(r>0.92) M.mote({kind:1,x:c.x,y:c.y+0.5+c.r2*0.6,z:c.z,col:'#ffe9a0',size:0.05,span:0.6,rate:0.3}); },
+    /* the heap of glitter, and on top of it the great jar, glowing, with a star turning inside and sparks round it */
+    landmark(M,x,y,z){
+      const k=1.3; M.put(M.land,w44mpHeap(),x,y,z,k); M.put(M.land,w44mpJar(),x,y,z,k); M.put(M.glow,w44mpGlow(),x,y,z,k);
+      M.spin(M.part(w44mpStar(),x,y+25.5/8*k,z,k,MAT.glow),'y',0.8);
+      M.lamp(x,y+3.3*k,z+0.8,0xffdc8a,2.2,11);
+      for(let i=0;i<8;i++){ const a=i/8*6.283; M.mote({kind:1,x:x+Math.cos(a)*1.2,y:y+3.4+(i%3)*0.5,z:z+Math.sin(a)*0.9,col:i%2?'#fff3a0':'#ffffff',size:0.07,span:0.5,rate:0.4+i*0.05}); } }
+  }});
