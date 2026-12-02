@@ -25,6 +25,21 @@ SONGS.bastion=(()=>{
     [{w:'triangle',v:0.22,g:0.6},musArp(ch,8,'1 . 5 . 1 . 5 .','C2')],
     [{dr:1,v:0.9},p+p+'kwx . n . sw . n h '+d+d+d4+d+d+d+d8+p]);
 })();
+/* The Baron's fight: D minor, grand and a little mad. An organ of stacked chords, a tune in long strides, a driving
+   saw bass and timpani rolls at the turns. */
+SONGS.bastionBaron=(()=>{
+  const h='D5 - F5 - A5 - - G5  F5 - E5 - D5 - - .  Bb4 - D5 - F5 - - E5  D5 - C#5 - A4 - - . ';
+  const a=h+'G4 - Bb4 - D5 - - C5  Bb4 - A4 - G4 - Bb4 -  A4 . C#5 . E5 . G5 .  A5 - - - E5 - C#5 - ';
+  const a2=h+'G5 - Bb5 - D6 - - C6  Bb5 - A5 - G5 - E5 -  F5 . A5 . D6 . F6 .  D6 - - - . . A5 . ';
+  const b='F5 - - A5 C6 - - .  E6 - F6 - C6 - A5 .  E5 - - G5 C6 - - .  D6 - E6 - C6 - G5 .  D5 - - F5 Bb5 - - .  A5 - Bb5 - F5 - D5 .  A5 . C#6 . E6 . A6 .  G6 - E6 - C#6 A5 G5 E5 ';
+  const ch='Dm Dm Bb A Gm Gm A A7  Dm Dm Bb A Gm C7 Dm Dm  F F C C Bb Bb A A7  Dm Dm Bb A Gm C7 Dm Dm';
+  return song({key:'D minor',bpm:156,ec:0.5,fb:0.3},
+    [{w:'square',v:0.05,det:10,vib:10,s:0.6,g:0.9,e:1,r:0.3},a+a2+b+a2],
+    [{w:'sawtooth',v:0.014,g:0.9,s:0.8,lp:[3,3],r:0.6},musChord(ch,8,'X - - - X - X -','A3')],
+    [{w:'sawtooth',v:0.06,g:0.6,lp:[8,2]},musArp(ch,8,'1 1 8 1 1 1 8 1','D2')],
+    [{w:'triangle',v:0.22,g:0.8},musArp(ch,8,'1 - . 1 5 - 1 .','D2')],
+    [{dr:1,v:1},'kx h s h k k s h '+'k h s h k k s h '.repeat(6)+'l l m m l m s s '+'kx h s h k k s h '+'k h s h k k s h '.repeat(6)+'k k s s l l m m ']);
+})();
 /* @endsong */
 
 /* ---------- models ---------- */
