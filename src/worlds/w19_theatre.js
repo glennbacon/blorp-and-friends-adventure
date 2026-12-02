@@ -499,7 +499,7 @@ function w19l4(){
   B.fill(129,13,150,13,HARD);
   for(let i=0;i<5;i++) B.laser(131+i*4,12,'d',10,3.4,i*0.55,{duty:0.42});
   B.enemy('blob',146).spikes(152,153).coins(152,4,2);
-  B.scales(155,3,158,5,2,2).fill(161,10,170,10,HARD).door(168,11,'e').coins(162,11,4);
+  B.scales(155,3,158,5,2,2).fill(161,9,170,9,HARD).door(168,10,'e').coins(162,10,4);
   B.door(168,2,'f').enemy('theatreMoth',164,6,{rx:2});
   /* the last wing, out onto the stage for the bows */
   B.door(174,2,'e').row(178,5,'B?B').enemy('theatreKnight',182).laser(185,12,'d',10,3,0.8);
