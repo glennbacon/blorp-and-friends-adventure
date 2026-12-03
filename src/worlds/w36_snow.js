@@ -539,7 +539,7 @@ function w36l5(){
   /* the third ledge, rightward: the checkpoint, a power-up, a chair across a chasm, icicles over the ice, and two
      marshmallows up; bounce high off the second for the second drop */
   B.checkpoint(16,26).row(20,29,'?M?');
-  B.clear(32,24,43,25).plat(32,27,3,'x',9,1).coins(35,30,6);
+  B.clear(32,24,43,25).plat(32,28,3,'x',9,1).coins(35,31,6);
   B.ice(48,64,25).enemy('snowTobog',60,26).enemy('icicle',52,35).enemy('icicle',55,35).enemy('icicle',58,35);
   B.fill(68,25,69,25,BOUNCE).row(72,31,'JJJ').coins(72,33,3).drop(75,40);
   /* the fourth ledge, leftward: snowballs bowling along the ridge, two gaps, icicles, spikes (for Rocko, coins on
