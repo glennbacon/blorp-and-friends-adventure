@@ -374,8 +374,8 @@ function w40l1(){
   B.enemy('citadelJelly',117,5,{ry:1}).enemy('citadelJelly',126,6,{ry:1,phase:1.5}).coins(114,13,16);
   B.checkpoint(138);
   B.row(142,5,'?M?').enemy('drone',152,6);
-  /* for Blorp: a lone pillar */
-  B.fill(158,2,158,13,HARD).coinCol(158,14,2).enemy('blob',164);
+  /* for Blorp: a lone pillar hung over the lane, to walk under */
+  B.fill(158,5,158,13,HARD).coinCol(158,14,2).enemy('blob',164);
   /* a string of asteroids, and a jelly under a high one: bounce with jump held to reach the drop */
   w40Rock(B,176,178,6); w40Rock(B,184,186,9); w40Rock(B,191,193,5);
   B.enemy('citadelJelly',180,10,{ry:0.6}).fill(179,15,181,15,HARD).drop(180,16).coins(176,6,3).coins(184,9,3);
@@ -421,8 +421,8 @@ function w40l2(){
   /* for Pogo: a ledge far overhead */
   B.row(171,15,'==').coins(171,16,2).enemy('blob',174);
   B.enemy('citadelMeteor',178,2,{period:2.4}).enemy('citadelMeteor',182,2,{period:2.4,phase:0.8}).enemy('citadelMeteor',186,2,{period:2.4,phase:1.6});
-  /* for Blorp: a lone pillar */
-  B.fill(192,2,192,14,HARD).coinCol(192,15,2).row(196,5,'B?B');
+  /* for Blorp: a lone pillar hung over the lane, to walk under */
+  B.fill(192,5,192,14,HARD).coinCol(192,15,2).row(196,5,'B?B');
   /* for Pip: coins far out over the last gap */
   B.coins(205,12,8).enemy('puff',210,8,{rx:2});
   B.warp(218,2,'v').warp(223,3,'w',true).enemy('blob',226);
@@ -442,7 +442,7 @@ function w40l3(){
   B.sign(5,'The crystal spire! The way is up.');
   B.row(8,5,'?M?').enemy('blob',17);
   /* for Tumble: a cupboard with a cracked door */
-  B.fill(2,2,5,4,HARD).clear(2,2,4,3).cracked(5,2,5,3).coinBox(2,2,4,3);
+  B.fill(22,2,25,4,HARD).clear(23,2,25,3).cracked(22,2,22,3).coinBox(23,2,25,3);
   /* the crystal store, sealed: a pound breaks its cracked lid */
   B.sign(36,'Cracked crystal gives way to a pound. Jump, then {down}.');
   B.fill(40,2,49,6,HARD).clear(41,2,48,5).cracked(44,6,45,6).drop(47,3).coins(41,2,3).coins(44,2,2);
@@ -534,8 +534,8 @@ function w40l5(){
   /* a tractor beam up to a high rock with the second drop */
   B.wind(103,2,104,12,0,70).coinCol(103,5,5); w40Rock(B,106,111,13); B.drop(110,14).coins(106,13,3);
   B.warp(113,2,'v');
-  /* for Blorp: a lone pillar */
-  B.fill(117,2,117,14,HARD).coinCol(117,15,2);
+  /* for Blorp: a lone pillar hung over the lane, to walk under */
+  B.fill(117,5,117,14,HARD).coinCol(117,15,2);
   /* a pod over the last gap */
   B.pod(120,2,40,19).enemy('blob',136);
   B.warp(139,3,'w',true);

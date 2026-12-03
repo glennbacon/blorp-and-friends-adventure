@@ -545,7 +545,7 @@ function w36l5(){
   /* the fourth ledge, leftward: snowballs bowling along the ridge, two gaps, icicles, spikes (for Rocko, coins on
      them), and a stair of crumbling snow up */
   B.enemy('snowPelter',58,38).clear(48,36,51,37).clear(28,36,31,37);
-  B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',22,47);
+  B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',17,47);
   B.row(38,40,'HHHHH').spikes(39,41,41).coins(39,42,3);
   B.chute(2,38,3.8,1).enemy('blob',20,38);
   B.row(9,40,'KK').row(5,43,'KK').row(9,46,'KK');
