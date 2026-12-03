@@ -403,7 +403,7 @@ function w41l2(){
   B.sign(3,'Over the moat, and onto the walls.');
   B.coins(6,3,3).row(9,5,'?M?').enemy('blob',14);
   /* the moat: a water gate under the wall, opened by the button for six seconds */
-  B.water(30,2,43,7).water(44,2,56,3).water(57,2,89,7).fill(44,4,56,15,HARD).fill(44,2,44,3,RED);
+  B.water(30,2,43,7).water(44,2,56,3).water(57,2,89,7).fill(44,4,56,15,GROUND).fill(44,2,44,3,RED);
   B.sign(25,'The button opens the water gate. Dive, quick!',8).button(28,8,6);
   /* an alcove in the roof of the tunnel, with the second drop */
   B.clear(50,4,51,6).water(50,4,51,6).drop(50,5);

@@ -438,7 +438,76 @@ function w39l3(){
   return B.L;
 }
 
-const w39l4=stubLevel('fiesta'), w39l5=stubLevel('fiesta');
+/* 39-4: The Sundown Race. The balloons black against the setting sun, and the race is on: baskets on cables from deck
+   to deck, banners to hop over as you ride, a Gull and a Sandbag over the course, a relay where one basket hands you to
+   the next in mid-air, a burner by the course for the second drop, kites across the last gap, and a pipe down to the
+   judges' tent, where a basket carries you up to the third drop. */
+function w39l4(){
+  const B=LevelBuilder(286,'fiesta');
+  B.room(0,249).room(256,285,0,15,true);
+  B.ground(0,20).fill(57,4,72,5,GROUND).fill(141,6,160,7,GROUND).ground(206,249);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
+  /* the first leg: a banner across the cable to hop */
+  B.sign(16,'The race! Step into the basket, and hop the banners.');
+  B.cart(21,2,3,[[14,0],[6,4],[12,0]],5).fill(31,4,31,4,HARD).arc(29,5,5).enemy('fiestaGull',42,11,{rx:3});
+  /* the first deck: spikes (for Rocko, coins over them), a burner with the second drop over it, and a Fizzer */
+  B.row(59,10,'?B?').spikes(61,62,6).coins(61,7,2).geyser(66,6,7,4.4).drop(66,13).enemy('fiestaFizz',70,6);
+  /* the second leg, and the relay: the first basket hands you to the next over the gap */
+  B.cart(73,6,3,[[12,0],[8,-4],[14,0]],5.5).fill(81,8,81,8,HARD).drop(78,9).enemy('fiestaSandbag',98,8);
+  B.cart(110,2,3,[[10,0],[8,6],[10,0]],5.5).coins(113,4,6).coins(124,10,6);
+  B.checkpoint(146,8).row(150,12,'?M?').warp(155,2,'h',false,8);
+  /* the third leg, downhill, under a Pilot */
+  B.cart(161,8,3,[[10,0],[10,-5],[8,0]],6).enemy('fiestaPilot',176,12,{rx:5});
+  /* kites across the last gap; for Pip, coins far up */
+  B.flock(193,206,5,1.6,-1,0.5).coins(194,12,10);
+  B.row(210,5,'B?B').enemy('blob',214).warp(218,3,'k',true);
+  /* for Blorp: a mooring post */
+  B.row(221,5,'?H?').fill(222,6,222,13,HARD).coinCol(222,14,2);
+  B.goal(228);
+  /* the judges' tent: a basket up to the rail and the third drop */
+  w39Hut(B,256,285,16);
+  B.warp(258,2,'h',true).coinBox(261,3,263,5).clear(265,0,271,1).cart(265,2,3,[[4,0],[6,6]],4).row(276,7,'====').drop(278,8).row(271,12,'?L?').warp(281,2,'k');
+  return B.L;
+}
+
+/* 39-5: Night Glow. The last night of the fiesta, every balloon lit from inside and fireworks going up, and everything
+   the festival has shown, one after another: a pair of baskets under firework fire, a lantern balloon up to the high
+   deck, a bunting rope down, burners on posts, kites under the rockets, bumpers down to the field, a last run past
+   Fizzers and a cannon to the flag, and a pipe down to the fireworks store, where lanterns rise to the third drop. */
+function w39l5(){
+  const B=LevelBuilder(286,'fiesta',18);
+  B.room(0,250,0,17).room(256,285,0,17,true);
+  B.ground(0,22).fill(36,5,52,6,GROUND).fill(60,10,80,11,GROUND).fill(92,5,104,6,GROUND).ground(108,109).ground(116,117).fill(122,8,140,9,GROUND).fill(161,6,176,7,GROUND).ground(191,250);
+  B.coins(5,3,3).row(8,5,'?M?').enemy('blob',14);
+  B.sign(17,'The night glow! Watch out for the fireworks.');
+  /* a pair of baskets, and a cannon at the far end of the deck */
+  B.scales(26,4,32,4,3,3).coins(29,9,2).enemy('fiestaFizz',44,7).cannon(52,7,3.6);
+  /* a lantern balloon up to the high deck; the first drop at the top */
+  B.bubbles(56,1,14,1.7).drop(58,15);
+  /* a party balloon over the deck, for the second drop */
+  B.enemy('balloon',68,14).drop(71,16).enemy('fiestaGull',75,16,{rx:2});
+  /* a bunting rope down to the next deck; for Pip, coins far out */
+  B.vine(86,17,6).coins(83,16,8);
+  B.row(95,11,'?B?').enemy('fiestaSandbag',100,12);
+  /* burners on posts, with a firework cannon high on the right */
+  B.geyser(108,2,8,4.4,0).geyser(116,2,9,4.4,2.2).cannon(141,14,3.8);
+  B.checkpoint(126,10).row(130,14,'?M?').enemy('fiestaFizz',136,10);
+  /* kites across the gap under the rockets */
+  B.flock(143,161,8,1.7,-1,0.5).cannon(165,15,3.2,1).coins(150,15,4);
+  B.enemy('fiestaPilot',168,13,{rx:5});
+  /* for Nutmeg: a Prickle on a shelf of coins */
+  B.row(170,12,'HHHH').coins(170,13,2).enemy('prickle',172,13);
+  /* bumpers down to the field */
+  B.bumper(181,6).bumper(186,5);
+  /* the last run: Fizzers, a cannon on the field, a cracked crate for Tumble, and a post for Blorp */
+  B.enemy('fiestaFizz',200).row(204,5,'B?B').warp(208,2,'h').enemy('fiestaFizz',214);
+  B.fill(218,2,222,4,HARD).clear(219,2,221,3).cracked(218,2,218,3).coinBox(219,2,221,3).cannon(227,2,3.4).warp(229,3,'k',true);
+  B.goal(232);
+  /* the fireworks store: lanterns rising to the third drop */
+  w39Hut(B,256,285,18);
+  B.warp(258,2,'h',true).coinBox(261,3,263,5).bubbles(266,1,10,1.6).row(269,10,'=====').drop(271,11).row(275,5,'?L?').warp(281,2,'k');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 defWorld({n:39,name:'Balloon Fiesta',theme:'fiesta',levels:[w39l1,w39l2,w39l3,w39l4,w39l5],

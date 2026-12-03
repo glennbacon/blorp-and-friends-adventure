@@ -163,6 +163,8 @@ THEMES.bastion={ music:'bastion', air:'wind', kind:'walls',
   liquid:{kind:'void',a:'#0b0720',b:'#b58cff'},
   bounce:{kind:'bastion',cols:['#7a3fd1','#b58cff','#3a2a6b']}, bounceCol:'#b58cff', sticky:['#2a1f4a','#6a55b8','#120c26'], stickyCol:'#6a55b8',
   laser:'#ff4f7b', wispCol:0xffd66a, rollerCol:'#7a7896',
+  rope:['#3a3456','#1d1830','#e0bd6a'], crack:['#5e5886','#7a74a4','#2e2846'], bumper:['#6a4fa8','#e0bd6a','#ffd23e'], door:['#6a4e1c','#3a2a6b','#e0bd6a'],
+  cart:['#3a3456','#c79a3e','#1d1830'], rail:['#6a4e1c','#2a2444'],
   bloom:1, hi:0.12, rays:0.3, vig:0.5, sat:1.08, con:1.05, grade:{shadow:[0.9,0.9,1.14],high:[1.08,1.0,0.92]},
   skins:{wisp:w43Wisp,saw:w43Gear,bones:w43Guard,roller:w43Ball,drone:w43Drone},
   looks:[null,
@@ -352,7 +354,51 @@ defBoss('baron','Baron Blackout','Baron Blackout tumbles off his cloud and into 
     bossBlink(e,m,time); }});
 
 /* ---------- the levels ---------- */
-const w43l1=stubLevel('bastion');
+/* 43-1: The Eclipse Walls. Out along the battlements under the black sun, to meet what lives here: Glims, the sparks
+   the Baron has not caught, hung over the gaps in the walls to bounce across, and Snuffers that hop over and put them
+   out. Beams on the clock along the wall-walk, stampers, a cannon, and a chain to swing on over the storm. */
+function w43l1(){
+  const B=LevelBuilder(272,'bastion');
+  B.room(0,241).room(246,271,0,15,true);
+  B.ground(0,30).ground(36,60).ground(73,99).ground(112,175).ground(188,245);
+  B.sign(4,'The Baron\'s walls. Not a lamp lit for miles: only his jars of stolen sun, and the Glims he has not caught.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('bones',19);
+  B.sign(23,'A Glim! Land on it and it bounces you on. Snuffers hop over and put Glims out: they still bounce.');
+  B.enemy('bastionSnuff',27,2,{span:1.5}).enemy('bastionGlim',33,3).coins(32,6,3);
+  /* beams on the clock along the wall-walk */
+  B.laser(43,9,'d',7,3,0,{duty:0.42}).laser(48,9,'d',7,3,1.5,{duty:0.42}).coins(44,3,4);
+  B.row(52,5,'B?B').enemy('bastionSnuff',57,2,{span:1.5});
+  /* the first wide gap: three Glims, the first drop over the middle one, and for Pip coins high over it all */
+  B.enemy('bastionGlim',63,3).enemy('bastionGlim',66.5,4).enemy('bastionGlim',70,3).drop(66.5,8).coins(61,12,11);
+  B.row(77,5,'?B?').enemy('bones',82);
+  /* for Blorp: a lone pillar with coins on top */
+  B.fill(86,2,86,11,HARD).coinCol(86,12,3);
+  B.fill(92,2,92,2,HARD).cannon(92,3,3.4).enemy('bastionSnuff',96,2,{span:1.5});
+  /* a chain over the storm */
+  B.sign(97,'Grab the chain\'s ring in the air, and jump to let go.').vine(105,10,6).coins(102,8,2).coins(108,8,2);
+  B.checkpoint(116).row(120,5,'?M?').coins(124,3,3);
+  /* stampers on the wall-walk, a Snuffer between them */
+  B.enemy('clonk',130,8).enemy('bastionSnuff',134,2,{span:1.5}).enemy('clonk',138,8).coins(131,3,2).coins(137,3,2);
+  /* the second drop: a Glim by a ledge high on the tower wall, and a Snuffer that will not leave it be */
+  B.fill(146,2,147,9,HARD).row(148,9,'==').enemy('bastionGlim',143,5).enemy('bastionSnuff',141,2,{span:1.5}).drop(148.5,10);
+  /* for Pogo: a grating too high to jump to */
+  B.row(154,9,'===').coins(154,10,3);
+  B.row(157,5,'BLB').enemy('bones',162);
+  /* for Tumble: a cracked wall into a little store */
+  B.fill(165,2,169,4,HARD).clear(166,2,168,3).cracked(165,2,165,3).coinBox(166,2,168,3);
+  B.laser(171,9,'d',7,3,0.8,{duty:0.42}).coins(170,6,3);
+  /* two lamps that swing, over the gap */
+  B.plat(178,3,3,'s',5,1.3).plat(183,3,3,'s',5,1.3,1.6).coins(179,6,2).coins(184,6,2);
+  B.row(192,5,'?B?').enemy('bastionSnuff',196,2,{span:1.5});
+  B.warp(200,2,'in').enemy('bones',205).enemy('bastionGlim',209,5).warp(213,3,'out',true);
+  B.stairs(216,4).fill(220,2,220,5,HARD);
+  B.goal(222);
+  /* the lamp store: a cage of Glims to climb by, and the third drop at the top */
+  B.fill(242,2,245,15,GROUND).ground(246,271).fill(246,2,246,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(248,2,'in',true).warp(267,2,'out').coinBox(252,3,255,4);
+  B.enemy('bastionGlim',258,4).row(260,7,'==').enemy('bastionGlim',263,9).row(260,12,'===').drop(261,13).coins(264,4,2);
+  return B.L;
+}
 const w43l2=stubLevel('bastion');
 const w43l3=stubLevel('bastion');
 const w43l4=stubLevel('bastion');

@@ -355,7 +355,52 @@ SEMI_UNDER.roostTwig='#4e3420';
 
 
 /* ---------- the levels ---------- */
-function w44l1(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+/* 44-1: The Slipping Heap. Out on the rim at midnight, over heaps of loot that will not keep still: the coins and
+   spoons slide like belts, back against the hero on the first heap and on toward the edge on the second; crowns stuck
+   in the weave are ledges that crumble under a hero's weight; a cascade of sliding steps runs down at him; and two
+   heaps hang over the last drop, sliding opposite ways. The second drop hangs over the crowns; the third is through a
+   mirror, in her dressing room. For Blorp a pillar at the start, for Pogo a high ledge, for Pip coins over the drop,
+   for Tumble a cracked strongbox. */
+function w44l1(){
+  const B=LevelBuilder(260,'roost');
+  B.room(0,229).room(234,259,0,15,true);
+  B.ground(0,30).ground(35,52).ground(57,70).ground(84,96).ground(100,124).ground(131,150).ground(167,229);
+  /* for Blorp: a lone pillar at the edge of the nest */
+  B.fill(1,2,1,12,HARD).coinCol(1,13,2);
+  B.sign(4,'Madam Magpie\'s nest. Her loot slides about underfoot, and her crowns crumble.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('roostSnatch',22);
+  /* the first heap slides back against the hero, over gaps of four */
+  B.conveyor(35,52,1,-1).row(40,5,'B?B').enemy('roostSnatch',48);
+  /* the second slides on toward the edge, and the first drop rides it */
+  B.conveyor(57,70,1,1).drop(64,3).coins(60,3,2);
+  /* crowns in the weave, which crumble: the second drop hangs over them */
+  B.row(73,4,'KK').row(77,5,'KK').row(81,4,'KK').drop(79,9).enemy('swoop',86,10,{span:9});
+  B.row(88,5,'?B?').enemy('flinger',94);
+  B.checkpoint(103);
+  B.row(107,5,'?M?').row(111,6,'I');
+  /* the cascade: steps of loot that all slide down toward the hero */
+  B.fill(113,2,116,2,HARD).conveyor(113,116,3,-1).fill(117,2,120,4,HARD).conveyor(117,120,5,-1).fill(121,2,124,6,HARD).conveyor(121,124,7,-1);
+  B.enemy('roostSnatch',122,8).coins(118,7,2).coins(122,9,2);
+  /* for Pogo: a ledge high over the road */
+  B.row(135,8,'===').coins(135,9,3);
+  B.enemy('roostSnatch',141).enemy('clonk',146,8);
+  /* two heaps hung over the drop, sliding opposite ways */
+  B.row(153,4,'>>>>').row(160,5,'<<<<').enemy('swoop',163,11,{span:8});
+  /* for Pip: coins far out over the drop */
+  B.coins(153,10,10);
+  B.row(171,5,'?B?').enemy('roostSnatch',176);
+  /* for Tumble: a strongbox with a cracked side and coins in it */
+  B.fill(180,2,184,4,HARD).clear(181,2,183,3).cracked(180,2,180,3).coinBox(181,2,183,3);
+  /* her dressing mirror: a way through to the third drop */
+  B.sign(187,'A mirror is a doorway. Stand at one and press {down}.');
+  B.door(190,2,'w44a').enemy('roostSnatch',196);
+  B.door(198,2,'w44b',true);
+  B.goal(205);
+  /* the dressing room: a heap that slides, crowns up to the drop, and the mirror home */
+  B.fill(230,2,233,15,GROUND).ground(230,259).fill(234,2,234,15,HARD).fill(259,2,259,15,HARD);
+  B.door(236,2,'w44a',true).conveyor(238,248,1,-1).coins(239,3,8).row(246,5,'KK').row(249,8,'KK').row(252,11,'HH').drop(252,12).coins(253,12,1).door(256,2,'w44b');
+  return B.L;
+}
 function w44l2(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
 function w44l3(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
 function w44l4(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
