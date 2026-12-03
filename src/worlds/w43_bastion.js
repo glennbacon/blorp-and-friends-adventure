@@ -472,8 +472,8 @@ function w43l3(){
   B.locks(140,2,140,4).fill(140,5,140,15,HARD);
   /* for Rocko: coins on a short bed of spikes; for Pogo, a grating seven up */
   B.spikes(144,146).coins(144,3,3).row(149,7,'===').coins(149,8,3).row(152,6,'I');
-  /* the long pit, three Glims across */
-  B.enemy('bastionGlim',161,3.5).enemy('bastionGlim',165,4.5).enemy('bastionGlim',169,3.5).coins(160,12,12);
+  /* the long pit, three Glims across, and the second drop high over the middle one */
+  B.enemy('bastionGlim',161,3.5).enemy('bastionGlim',165,4.5).enemy('bastionGlim',169,3.5).drop(165,9).coins(160,12,12);
   /* for Blorp: a wall hung over the lane, too tall to jump, coins on top */
   B.fill(178,6,178,13,HARD).coinCol(178,14,2);
   /* the cellar: pound through the cracked lid for the third drop, and out by the pipe */
@@ -489,9 +489,9 @@ function w43l3(){
    through the boards, stampers, a Snuffer in every corner, a cracked cupboard in the wall for the sun form's dash,
    and a pipe to a dry store. The flag is on the top floor, under the roof. */
 function w43l4(){
-  const B=LevelBuilder(68,'bastion',60);
-  B.room(0,39,0,59).room(44,67,0,15,true).set('dark',0.6).set('lightR',4.6).rise(0.18,48,12);
-  B.fill(0,0,1,59,GROUND).fill(34,0,67,59,GROUND).ground(2,33).clear(46,2,65,13);
+  const B=LevelBuilder(68,'bastion',64);
+  B.room(0,39,0,63).room(44,67,0,15,true).set('dark',0.6).set('lightR',4.6).rise(0.18,48,12);
+  B.fill(0,0,1,63,GROUND).fill(34,0,67,63,GROUND).ground(2,33).clear(46,2,65,13);
   /* the floors: holes at the right end, then the left, by turns; and two gratings up through each hole */
   const up=(s,right)=>{ if(right) B.fill(2,s+7,27,s+7,GROUND).row(28,s+2,'===').row(31,s+5,'===');
     else B.fill(8,s+7,33,s+7,GROUND).row(5,s+2,'===').row(2,s+5,'==='); };
