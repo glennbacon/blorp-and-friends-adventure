@@ -379,8 +379,8 @@ function w42l1(){
   B.coins(8,3,3).row(12,6,'?M?').enemy('moonBoing',22);
   /* a crater to dip through */
   B.clear(26,1,31,1).coins(27,2,4);
-  /* for Blorp: a lone pillar of moon-rock */
-  B.fill(35,2,35,12,HARD).coinCol(35,13,2);
+  /* for Blorp: a lone pillar of moon-rock hanging over the path */
+  B.fill(35,6,35,13,HARD).coinCol(35,14,2);
   /* the first leap over the void */
   B.arc(41,6,8);
   B.sign(51,'A Mochi pounds the floor with his mallet. Jump the ripple, then stomp him!');
@@ -401,7 +401,7 @@ function w42l1(){
   B.sign(126,'A Lumoth means no harm. Bounce off one to cross the void!');
   B.enemy('moonMoth',136,5,{rx:1.2,ry:0.4}).enemy('moonMoth',145,6,{rx:1.2,ry:0.4,phase:1.5}).coins(135,9,2).coins(144,10,2);
   /* falling slabs up to the second drop */
-  B.enemy('moonBoing',158).fall(163,6,3).fall(168,9,3).fall(173,12,2).drop(174,15);
+  B.enemy('moonBoing',155).fall(163,6,3).fall(168,9,3).fall(173,12,2).drop(174,15);
   B.clear(176,1,180,1).coins(176,2,5).enemy('moonMochi',183);
   /* for Tumble: a cracked door in a moon-rock hut */
   B.fill(158,2,162,4,HARD).clear(159,2,161,3).cracked(158,2,158,3).coinBox(159,2,161,3);

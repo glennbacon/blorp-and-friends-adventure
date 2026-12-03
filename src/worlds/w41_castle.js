@@ -270,7 +270,7 @@ THEMES.castle={ music:'castle', air:'embers', w41:0,
     /* 41-2: the moat and the battlements by moonlight */
     {w41:1, sky:['#070a20','#1c2450','#5a3a6a'], skyMid:0.7, fog:0x1c2040, glowCol:0x9aa8ff, sunGlow:0.5, stars:0.85, shoot:1,
       hemiSky:0x9aa8e8, hemiGround:0x6a4a5a, hemiI:0.6, sunI:0.5, sunCol:0xc8d0ff, sunDir:[-0.4,0.7,0.5],
-      disc:['#eef0ff','#ffffff','#9aa2d0'], cloudTint:'#2a2c50', embers:30, air:'wind', grade:{shadow:[0.9,0.94,1.14],high:[1.04,1.02,1.0]}},
+      disc:['#e8ecff',null,'#e8ecff'], cloudTint:'#2a2c50', embers:30, air:'wind', grade:{shadow:[0.9,0.94,1.14],high:[1.04,1.02,1.0]}},
     /* 41-3: inside the great tower */
     {w41:2, inside:true, sky:['#120a18','#2a1428','#4a2030'], fog:0x1a1020, fogNear:6, fogFar:60, hemiSky:0xb8a8d8, hemiGround:0xff7a3a, hemiI:0.52, sunI:0.4, sunCol:0xffc890, sunDir:[-0.3,0.8,0.5],
       sunGlow:0, embers:70, vig:0.6, air:'embers'},
@@ -280,7 +280,7 @@ THEMES.castle={ music:'castle', air:'embers', w41:0,
     /* 41-5: the keep under a red moon */
     {w41:4, sky:['#12040e','#4a0c1c','#c83a2a'], skyMid:0.75, fog:0x3a0c1a, glowCol:0xff4a2a, sunGlow:1, stars:0.5,
       hemiSky:0xc8a0c0, hemiGround:0xff5a3a, hemiI:0.62, sunI:0.5, sunCol:0xffa080, sunDir:[-0.45,0.6,0.55],
-      disc:['#ff5a3a','#ff9a6a','#7a1408'], cloudTint:'#3a0c1c', embers:120, grade:{shadow:[0.96,0.9,1.04],high:[1.1,0.98,0.92]}}],
+      disc:['#ff6a4a',null,'#ff6a4a'], cloudTint:'#3a0c1c', embers:120, grade:{shadow:[0.96,0.9,1.04],high:[1.1,0.98,0.92]}}],
   /* Outside: a lava moat right behind the lane, the curtain wall beyond it with banners and torches, round towers
      along it, the keep far off with its windows lit, mountains on the skyline, bats crossing the sky. Inside: walls of
      stone courses, pillars with torches, banners, slits of window, and in the dungeon, chains. */
@@ -325,7 +325,7 @@ THEMES.castle={ music:'castle', air:'embers', w41:0,
      in the dungeon, more skulls and fewer torches. */
   decor(S,D,R){
     if(D.wet) return;
-    const r=R(), y=D.ty*8, look=S.TH.w41, dark=look===3;
+    const bs=S.L.boss, r=bs&&D.x>=bs.x0-3&&D.x<=bs.x1+1?0.25+R()*0.75:R(), y=D.ty*8, look=S.TH.w41, dark=look===3; /* nothing tall in the throne room */
     if(r<(dark?0.03:0.05)&&D.free(2)&&D.open){ const x=D.jx(), z=D.zb(1.8,3.2); w41Put2(S,w41dTorch(),x,y,z); w41Lamp(x/8,D.ty+1.7,z/8+0.4,1.3,0xffa040,7); }
     else if(r<0.09&&D.free(2)&&D.open) put(S.near,w41dArmour(),D.jx(),y,D.zb(2.6,4.6));
     else if(r<0.13&&D.free(1)) put(S.near,w41dBarrel(),D.jx(),y,D.zb(1.6,4.8));

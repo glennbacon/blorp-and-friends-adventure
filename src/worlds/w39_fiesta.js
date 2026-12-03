@@ -303,7 +303,9 @@ THEMES.fiesta={ music:'fiesta', air:'wind',
      cylinders, coils of rope, picnic hampers and inflator fans; party balloons on the lip; lanterns at night. */
   decor(S,D,R){
     if(D.wet||[3,4,5,6].some(k=>tileAt(D.x,D.ty+k)===GROUND)) return;
-    const r=R(), y=D.ty*8, lit=!!TH.lit;
+    const r=R(), y=D.ty*8, lit=!!TH.lit, cp=S.L.checkpoint;
+    /* nothing but small things by the checkpoint flag, wherever its deck is */
+    if(cp&&Math.abs(D.x+0.5-cp.x)<3.5&&Math.abs(D.ty-cp.y)<1) return;
     if(r<0.05&&D.free(6)&&D.open){ const q=pick(R,w39Cols), x=D.jx(), z=D.zb(4.6,5.6), k=0.8; put(S.near,scaled(w39Balloon(q[0],q[1],q[2]),k),x,y+11*k,z);
       if(lit){ put(S.glow,scaled(w39Env(mixc(q[0],'#fff0c0',0.35),mixc(q[1],'#fff0c0',0.35),q[2]).slice(0,30),k),x,y+11*k,z+0.4); lamps.push({x:x/8,y:D.ty+2.5,z:z/8+1,col:0xffb860,power:1.1,reach:7}); }
       put(TH.lit?S.glow:S.near,scaled(w39Flame(),k),x,y+11*k,z); }
@@ -413,7 +415,7 @@ function w39l3(){
   B.set('w39ships',[[30,68,6],[81,108,11],[124,158,9],[180,198,8]]);
   B.coins(5,3,3).row(9,5,'?M?').enemy('blob',15);
   /* the first deck: a propeller blowing against you, a Fizzer, and a cannon at the far end */
-  B.sign(32,'A propeller! Lean into the wind.',6).wind(42,6,52,10,-40,0).coins(43,7,8);
+  B.sign(32,'A propeller! Lean into the wind.',6).wind(42,6,52,10,-16,0).coins(43,7,8);
   B.sign(55,'A Fizzer rushes at you. Jump it, or stomp it!',6).enemy('fiestaFizz',60,6).cannon(69,6,3.6);
   /* lantern balloons rising to the higher deck; the first drop at the top */
   B.bubbles(74,1,13,1.7).drop(76,15);
@@ -425,7 +427,7 @@ function w39l3(){
   B.vine(116,18,7).coins(112,17,8);
   /* the flagship: spikes on deck (for Rocko, coins over them), a propeller, two Fizzers, a cannon, and the door to the hold */
   B.spikes(128,130,9).coins(128,11,3).enemy('fiestaFizz',136,9);
-  B.door(141,9,'c').wind(146,9,154,13,-40,0).enemy('fiestaFizz',152,9).cannon(159,9,3.4,1.2);
+  B.door(141,9,'c').wind(146,9,154,13,-16,0).enemy('fiestaFizz',152,9).cannon(159,9,3.4,1.2);
   /* bumpers to the last deck */
   B.bumper(164,7).bumper(169,8).bumper(174,9).coins(168,13,7);
   B.enemy('fiestaPilot',190,13,{rx:6}).door(196,8,'d',true);

@@ -401,8 +401,91 @@ function w44l1(){
   B.door(236,2,'w44a',true).conveyor(238,248,1,-1).coins(239,3,8).row(246,5,'KK').row(249,8,'KK').row(252,11,'HH').drop(252,12).coins(253,12,1).door(256,2,'w44b');
   return B.L;
 }
-function w44l2(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
-function w44l3(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+/* 44-2: The Hall of Mirrors, under the jeweller's cold silver light. Ideas: mirrors that are doorways, and keys
+   that must be carried past Snatchers. In the first hall the high mirror goes on and the low one goes back outside; a
+   key hangs on its chain over the Snatchers' floor, for the padlock in the far wall. Out on the counter, a key hangs
+   over the drop, to be caught in the leap; behind its gate a mirror climbs to a shelf with the next key, and the last
+   key, high over the crowns, opens the cage that holds the second drop. The third is behind a mirror in a strongroom.
+   For Blorp a hanging pillar, for Pogo a high ledge, for Nutmeg a Spikit on a ledge of coins, for Tumble a low tunnel. */
+function w44l2(){
+  const B=LevelBuilder(262,'roost');
+  B.room(0,233).room(238,261,0,15,true);
+  B.ground(0,96).ground(103,140).ground(146,233);
+  B.sign(4,'A Snatcher who catches you takes your key, and it flies back to its hook.');
+  B.coins(8,3,3).row(11,5,'?M?').enemy('roostSnatch',19);
+  /* the first hall: walled to the sky, the way in a mirror; the low mirror inside only leads back out */
+  B.fill(30,2,30,15,HARD).fill(47,2,47,15,HARD).fill(64,5,64,15,HARD).locks(64,2,64,4);
+  B.door(24,2,'w44h3').door(27,2,'w44h1').door(32,2,'w44h1').door(45,2,'w44h3');
+  B.row(35,5,'===').row(39,8,'===').row(42,11,'====').door(44,12,'w44h2').enemy('flinger',38).coins(39,9,3);
+  /* the second chamber: the key on its chain over the Snatchers */
+  B.door(49,2,'w44h2',true).row(51,5,'===').row(55,8,'===').key(57,11).coinCol(57,12,2).enemy('roostSnatch',54).enemy('roostSnatch',61);
+  /* out on the counter */
+  B.row(70,5,'?B?').drop(74,3).enemy('swoop',79,10,{span:9}).enemy('roostSnatch',84);
+  /* for Blorp: a pillar hung from nothing, high enough to walk under */
+  B.fill(88,6,88,13,HARD).coinCol(88,14,2);
+  B.row(99,4,'K').enemy('roostSnatch',110);
+  B.checkpoint(106);
+  B.row(112,5,'?M?');
+  /* for Pogo: a ledge high over the road */
+  B.row(117,9,'===').coins(117,10,3);
+  /* for Nutmeg: a Spikit pacing a ledge of coins */
+  B.row(128,6,'HHHHH').enemy('spikit',130,7).coins(128,7,5);
+  B.enemy('roostSnatch',137);
+  /* a key on its chain over the drop: catch it in the leap */
+  B.key(143,7).coinCol(143,9,3);
+  B.fill(156,5,156,15,HARD).locks(156,2,156,4).enemy('roostSnatch',151);
+  /* behind the first gate: a mirror up to the shelf and the next key, and Snatchers below */
+  B.door(159,2,'w44k').fill(166,9,175,9,HARD).door(174,10,'w44k',true).key(169,10).coins(171,10,2);
+  B.enemy('roostSnatch',164).enemy('roostSnatch',171);
+  B.fill(176,5,176,15,HARD).locks(176,2,176,4);
+  /* the cage with the second drop in it, and its key high over the crowns */
+  B.locks(181,2,183,4).clear(182,3,182,3).drop(182,3);
+  B.conveyor(186,195,1,-1).row(188,5,'KK').row(191,7,'KK').key(193,11).enemy('swoop',196,12,{span:8});
+  /* for Tumble: a tunnel one tile high under a heap of coins */
+  B.fill(199,3,203,4,HARD).coins(199,2,5).enemy('roostSnatch',206);
+  B.door(209,2,'w44s').door(212,2,'w44t',true);
+  B.goal(215);
+  /* the strongroom */
+  B.fill(234,2,237,15,GROUND).ground(234,261).fill(238,2,238,15,HARD).fill(261,2,261,15,HARD);
+  B.door(240,2,'w44s',true).row(243,4,'K').row(246,6,'K').row(249,8,'K').row(252,10,'HH').drop(252,11).coins(253,11,1).coinBox(255,2,257,3).door(258,2,'w44t');
+  return B.L;
+}
+/* 44-3: The Chandelier Cellar. Under the heap, in the dark, with her star jars to see by. Ideas: the chandeliers she
+   stole, hung over the drop, to swing on from ring to ring; and long dim stretches where the jars are few and only her
+   captive stars circle. A chandelier over the first drop, two in a row over the second with the trick drop in the air
+   between them, then the long drop: three chandeliers and a crown to rest on. The third drop is under a cracked floor
+   in a heap of coin. For Pip coins over the long drop, for Pogo a high ledge, for Tumble a cracked strongbox. */
+function w44l3(){
+  const B=LevelBuilder(232,'roost');
+  B.set('dark',0.5).set('lightR',5).set('roostDim',[[100,118],[160,185]]);
+  B.ground(0,26).ground(41,61).ground(89,121).ground(151,157).ground(158,159,4).ground(160,180,6).ground(181,231);
+  B.sign(4,'Her chandeliers hang over the dark. Leap for a ring; {jump} lets go.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('roostSnatch',21).enemy('wisp',17,7,{rx:1.4,sp:1.1});
+  /* the first chandelier */
+  B.vine(33,10,6).coins(32,3,3);
+  B.drop(47,3).enemy('roostSnatch',52).row(55,5,'B?B').enemy('wisp',57,8,{rx:1.4,sp:1.2});
+  /* two in a row, and a drop in the air between them */
+  B.vine(66,10,6).vine(78,10,6).drop(72,9).enemy('swoop',84,12,{span:9});
+  B.checkpoint(92);
+  B.row(96,5,'?M?');
+  /* the dim stretch: Spooners, Coffers and a captive star */
+  B.enemy('flinger',104).enemy('clonk',109,8).enemy('wisp',113,6,{rx:1.4,sp:1.2}).enemy('roostSnatch',117);
+  /* the long drop: three chandeliers and a crown to rest on */
+  B.vine(126,10,6).row(133,4,'KK').vine(139,10,6).vine(147,11,6).enemy('swoop',143,13,{span:8});
+  /* for Pip: coins out over it */
+  B.coins(128,11,8);
+  B.row(153,5,'?B?');
+  /* the heap of coin: a cracked floor in it, and the third drop below */
+  B.clear(162,2,176,4).cracked(166,5,167,5).drop(171,2).coinBox(163,2,169,3).row(174,4,'I').door(176,2,'w44c').enemy('roostSnatch',172,6);
+  B.door(184,2,'w44c',true).enemy('wisp',176,9,{rx:1.4,sp:1.2});
+  /* for Pogo: a ledge high over the road */
+  B.row(190,9,'===').coins(190,10,3);
+  /* for Tumble: a strongbox with a cracked side */
+  B.fill(194,2,198,4,HARD).clear(195,2,197,3).cracked(194,2,194,3).coinBox(195,2,197,3);
+  B.enemy('roostSnatch',203);
+  B.goal(208);
+  return B.L;
+}
 function w44l4(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
 function w44l5(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
 
