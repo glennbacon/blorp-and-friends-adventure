@@ -345,9 +345,9 @@ function w30l1(){
   B.ground(61,63,7).ground(64,66,5).ground(67,69,3).ground(70,96);
   /* prize blocks, and one that is not */
   B.row(74,5,'B?B').enemy('mimic',79);
-  /* a trampoline under a high shelf: hold jump to reach it */
+  /* a trampoline, and a high shelf back over the prize blocks: hold jump and steer back onto it */
   B.sign(84,'A trampoline! Hold {jump} as you land on it to go high.');
-  B.row(87,2,'JJ').coinCol(87,5,3).coinCol(88,5,3).row(89,10,'====').coins(89,11,4).row(91,14,'I');
+  B.row(87,2,'JJ').coinCol(87,5,3).coinCol(88,5,3).row(81,10,'====').coins(81,11,4).row(80,14,'I');
   /* for Blorp: a lone pole with a lamp of coins on top */
   B.fill(94,2,94,9,HARD).coinCol(94,10,3);
   /* two wheels side by side: ride the first, change cars in the air, and the second carries on up */
@@ -517,7 +517,9 @@ function w30l5(){
   B.sign(64,'Into the cannon! It fires you across to the next.',7);
   w30Cannons(B,68,7,[[40,20,0.95],[25,22]]);
   B.drop(86,14);
-  B.ground(92,128,8).enemy('mimic',100,8).row(97,12,'?B?');
+  /* posts out of the sea for a shot that falls short; the second shot comes down on the pier's near end */
+  B.ground(84,85,4).ground(87,88,6);
+  B.ground(89,128,8).enemy('mimic',100,8).row(97,12,'?B?');
   B.ground(129,130,6).ground(131,132,4).ground(133,184);
   /* the clowns' alley */
   B.checkpoint(108,8).row(112,12,'?M?').enemy('stack',118,8).enemy('saw',123,11,{ry:-2.5,sp:1.3});

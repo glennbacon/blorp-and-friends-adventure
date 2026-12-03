@@ -453,7 +453,7 @@ function w42l2(){
   /* a Zapbot over the last of the falling slabs */
   B.enemy('drone',190,10,{ry:3}).fall(184,8,2).fall(189,7,2).fall(194,6,2).fall(199,5,2).plat(203,3,3,'x',5,1.3);
   B.warp(215,2,'w42in').row(218,6,'B?B').warp(221,3,'w42out',true).enemy('moonMochi',226);
-  B.stairs(228,3).fill(231,2,231,4,HARD);
+  B.stairs(226,3).fill(229,2,229,4,HARD);
   B.goal(232);
   /* the crystal hollow: Lumoths up to the third drop, and a life */
   B.fill(250,2,253,19,GROUND).ground(254,281).fill(254,2,254,19,HARD).fill(281,2,281,19,HARD);
@@ -505,7 +505,7 @@ function w42l3(){
   B.door(185,2,'w42t').door(198,2,'w42u',true).door(202,2,'w42f').coinCol(202,5,3).fill(206,2,207,17,HARD);
   /* hall 5: home stretch */
   B.door(210,2,'w42f',true).enemy('moonMochi',215);
-  B.goal(219);
+  B.goal(220);
   /* the treasury: heaps of coins, a life, and the third drop on a stack of gold */
   B.fill(244,2,247,17,GROUND).ground(248,271).fill(248,2,248,17,HARD).fill(271,2,271,17,HARD).fill(248,15,271,17,GROUND);
   B.door(251,2,'w42t',true).coinBox(254,2,258,4).stairs(260,4).drop(263,8).row(266,6,'?L?').door(268,2,'w42u');
