@@ -454,26 +454,6 @@ SONGS.boss=(()=>{
     [{w:'sawtooth',v:0.06,g:0.6,lp:[7,1.5]},musArp(ch,8,'1 1 8 1 1 8 1 5','C2')],
     [{dr:1,v:1},(c+g.repeat(6)+f).repeat(2)+cB+gB.repeat(6)+fB+c+g.repeat(6)+'kh kh sh sh kl kl sx . ']);
 })();
-/* the last fight: Madam Magpie. B minor on a grid of sixteenths, sly and grand at once: a wavering, singing lead that
-   tiptoes up the chord and slips in a chromatic grace note, high plucked glitter falling like stolen stars, a held
-   organ, a bass that struts in threes, and a habanera of kick and snare. The middle section turns to D major and
-   preens down a stately bass line, timpani rolling, before F#7 slinks back into the minor. */
-SONGS.magpie=(()=>{
-  const h='B4 . . D5 F#5 . . F5  F#5 - - E5 D5 - B4 .  G4 . . B4 E5 . . D#5  E5 - C#5 . A#4 - F#4 . ';
-  const a=h+'B4 . . D5 F#5 . . A5  B5 - - A5 F#5 - D5 .  D5 - G5 - B5 - - A5  A#5 - - - C#6 - A#5 . ';
-  const a2=h+'D6 - - B5 G5 - - D5  E5 - G5 - B5 - - G5  F#5 . A#5 . C#6 - A#5 .  B5 - - F#5 B4 - . . ';
-  const b='F#5 - - - A5 - - -  A5 - - - E5 - C#5 -  D5 - - - F#5 - B5 -  A5 - - - F#5 - - .  G5 - - - B5 - D6 -  D6 - - - A5 - F#5 -  E5 - G5 - B5 - - -  C#6 - A#5 - F#5 - E5 - ';
-  const cA='Bm Bm Em F#7 Bm Bm G F#7  Bm Bm Em F#7 G Em F#7 Bm', cB='D A Bm F#m G D Em F#7', cA2=cA.split(/\s+/).slice(8).join(' ');
-  const gl='. . . . . . . . . . . . 1 3 5 8 . . . . . . . . 8 . 5 . 3 . . . ', glB='5 . 8 . 3^ . 8 . 5 . 8 . 3^ . 8 . ';
-  const dA='k . h . s . h . k . h k s . h h ', dX='kx . h . s . h . k . h k s . h h ', dF='k . h . s . s s m . m . l . l . ';
-  const dB='l . . . p . . . l . l . p . . . ', dY='lx . . . p . . . l . l . p . . . ', dG='l . m . l . m . s s s s m m l l ';
-  return song({key:'B minor',bpm:152,spb:4,ec:0.75,fb:0.34},
-    [{w:'sine',v:0.11,h:2,vib:18,vr:5.2,s:0.7,a:0.015,g:0.9,e:1,r:0.35},musX2(a+a2+b+a2)],
-    [{w:'triangle',v:0.05,h:3,g:0.35,lp:[8,2],e:1,pan:0.4,r:0.3},musArp(cA,16,gl,'F#4')+' '+musArp(cB,16,glB,'F#4')+' '+musArp(cA2,16,gl,'F#4')],
-    [{w:'square',v:0.01,a:0.06,s:0.8,g:1,lp:[2,2.5],r:0.6,pan:-0.25},musChord(cA,16,'x - - - - - - . x - - . x - - .','F#3')+' '+musChord(cB,16,'X - - - - - - - - - - - - - - -','F#3')+' '+musChord(cA2,16,'x - - - - - - . x - - . x - - .','F#3')],
-    [{w:'sawtooth',v:0.055,g:0.5,lp:[5,1.2]},musArp(cA,16,'1 . . 1 . . 5 . 1 . . 8 . . 5 .','B1')+' '+musArp(cB,16,'1 - - - 5 - - - 8 - - - 5 - - -','B1')+' '+musArp(cA2,16,'1 . . 1 . . 5 . 1 . . 8 . . 5 .','B1')],
-    [{dr:1,v:0.9},(dX+dA.repeat(6)+dF).repeat(2)+dY+dB.repeat(6)+dG+dX+dA.repeat(6)+'k . h . s . s s m m m m l l x . ']);
-})();
 /* secret coin rooms: sixteen giddy bars of E major, all tumbling arpeggios on a bright chip pluck with a marimba
    bubbling under it, congas and hand claps, a leap to the top at the end and round again before you know it */
 SONGS.bonus=(()=>{

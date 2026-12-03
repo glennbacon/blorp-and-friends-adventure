@@ -25,7 +25,7 @@ const SFX=[...new Set([...game.matchAll(/\bsfx\.([A-Za-z_]\w*)\(/g)].map(m=>m[1]
 const NEW_SFX=['swap','toss','zap','grab','bumper','door'];
 /* every world's theme names its tune */
 const LEVELS=[...new Set(wfiles.flatMap(t=>[...t.matchAll(/\bmusic:'(\w+)'/g)].map(m=>m[1])))];
-const SONG_NAMES=['title','map','boss','magpie','bonus'].concat(LEVELS);
+const SONG_NAMES=['title','map','boss','bonus'].concat(LEVELS);
 const LONG_OK=['win','clear','over','die','bossDown','gate','worldClear','dawn'];
 const OWNED='clamp sgn rng pick T G L W H M V $ input player step'.split(' ');
 const KEPT='AU NF voice tone hiss jingle parseTrack song SONGS mus musicTick sfx'.split(' ').concat(FNS);
