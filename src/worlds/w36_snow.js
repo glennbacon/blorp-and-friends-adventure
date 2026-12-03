@@ -547,7 +547,7 @@ function w36l5(){
   B.enemy('snowPelter',58,38).clear(48,36,51,37).clear(28,36,31,37);
   B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',17,47);
   B.row(38,40,'HHHHH').spikes(39,41,41).coins(39,42,3);
-  B.chute(2,38,3.8,1).enemy('blob',20,38);
+  B.chute(2,38,5,1).enemy('blob',20,38);
   B.row(9,40,'KK').row(5,43,'KK').row(9,46,'KK');
   /* the top, rightward: a chair, the gale, a shelf for Pogo, the pipe to the summit cabin, and the flag */
   B.coins(16,51,4).clear(24,48,33,49).plat(24,51,3,'x',7,1).coins(26,54,6);
