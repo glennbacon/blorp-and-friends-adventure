@@ -4,6 +4,8 @@ A voxel platformer with a 2.5D side-scrolling view, built with [three.js](https:
 
 The whole game is one HTML file. There are no image or sound files: every model is built in code from boxes, every texture is drawn on a 16×16 canvas, and all music and sound effects are synthesized with the Web Audio API.
 
+![The title screen; the eight friends to choose from; Nutmeg swinging on a rope over a pond in Hometree Hollow; Zig in the storm form on The Glitch Grid; Blorp facing Emperor Humdrum in The Colourless Keep; and the map of Playland](screenshot.png)
+
 ## Play
 
 To run it from a copy of this repository, open `index.html` in a current version of Chrome, Safari, Firefox or Edge. Nothing needs installing. An internet connection is needed because three.js and the fonts load from CDNs.
@@ -121,6 +123,7 @@ Walking, running, skidding and jumping use the NES Super Mario Bros. speeds and 
 | `src/z_flow.js` | Level loading, animation, screens, choosing friends, the atlas, saving, input and the main loop |
 | `src/tail.html` | Closing markup |
 | `build.sh` | Joins the pieces in `src/` into `index.html` |
+| `screenshot.png` | The picture at the top of this page |
 | `tools/` | Checks that run in Node, and a camera (see below) |
 
 ## Build
@@ -164,6 +167,8 @@ node tools/shot.js out.png atlas               # the atlas
 ```
 
 Where the network cannot reach the CDN that three.js loads from, set `THREE_JS` to a local copy of `three.min.js` (r128).
+
+The same browser can be sent round the whole game. `node tools/check-browser.js` opens the built page, loads every level in turn as a different friend in a different form, moves the hero along it, swaps leader and buddy, and fails any level where the page reports an error: it catches a model or a piece of scenery that the real renderer chokes on, which the checks in Node cannot see. `--page file.html` looks at another built page, and two numbers limit it to a run of levels (counting from 0).
 
 ## Making levels
 
