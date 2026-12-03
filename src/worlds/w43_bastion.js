@@ -399,7 +399,51 @@ function w43l1(){
   B.enemy('bastionGlim',258,4).row(260,7,'==').enemy('bastionGlim',263,9).row(260,12,'===').drop(261,13).coins(264,4,2);
   return B.L;
 }
-const w43l2=stubLevel('bastion');
+/* 43-2: The Lamp Works. Down among the furnaces, where the Baron's men blew every bulb. The red and blue blocks turn
+   over on the works' clock, and they show only where a light falls on them: stepping stones over the pit, a stair to
+   the high store, and a gallery of beams that take turns with them. Belts that run against you, with stampers over
+   them. The sun form shines further than anyone, and there is a sunbloom in the first block. */
+function w43l2(){
+  const B=LevelBuilder(272,'bastion');
+  B.room(0,241).room(246,271,0,15,true).set('dark',0.62).set('lightR',4.4).beat(2.4);
+  B.ground(0,38).ground(60,112).ground(122,245);
+  B.sign(4,'The lamp works, every bulb blown. A sunbloom shines further in the dark than anyone.');
+  B.row(9,5,'?O?').coins(14,3,3).enemy('bastionSnuff',20,2,{span:1.5});
+  /* a belt toward the pit, under two stampers */
+  B.sign(23,'Stampers drop as you pass under. Their tops are safe to ride.');
+  B.conveyor(25,34,1,1).enemy('clonk',28,8).enemy('clonk',32,8).coins(27,3,2);
+  /* stepping stones on the clock, a hard perch between, and the first drop over the perch */
+  B.sign(36,'Red and blue turn over on the clock: three ticks, then go. Your own light shows them.');
+  B.row(40,3,'RR').row(44,4,'UU').fill(48,5,49,5,HARD).row(52,4,'UU').row(56,3,'RR').drop(48.5,9).coins(48,7,2);
+  /* for Pogo: a grating seven up, with coins */
+  B.row(64,8,'===').coins(64,9,3);
+  B.enemy('bones',67).row(70,5,'B?B');
+  /* the gallery: red beams and blue beams by turns, four tiles apart. Stand between, and go as the next one goes out */
+  B.sign(72,'Beams that keep the clock: red, then blue. Wait between them.');
+  B.fill(75,11,96,15,HARD);
+  B.laser(78,10,'d',8,0,0,{sw:'red'}).laser(82,10,'d',8,0,0,{sw:'blue'}).laser(86,10,'d',8,0,0,{sw:'red'}).laser(90,10,'d',8,0,0,{sw:'blue'}).laser(94,10,'d',8,0,0,{sw:'red'});
+  B.coins(79,3,2).coins(87,3,2).coins(91,3,2);
+  B.checkpoint(101).row(105,5,'?O?').coins(108,3,3);
+  /* a gap with a Glim to bounce over it; for Pip, coins high over it */
+  B.enemy('bastionGlim',117,3.5).coins(113,10,8);
+  /* for Rocko: coins on a bed of spikes, short enough to jump */
+  B.spikes(126,128).coins(126,3,3).enemy('bastionSnuff',131,2,{span:1.5});
+  /* the belt hall: a long belt running back at you, with stampers over it */
+  B.conveyor(136,160,1,-1).enemy('clonk',141,9).enemy('clonk',147,9).enemy('clonk',153,9).coins(143,3,3).coins(155,3,2);
+  /* the high store: a stair of red and blue up to the second drop, one step a turn */
+  B.row(164,3,'RR').row(167,5,'UU').row(170,7,'RR').row(173,9,'UU').row(176,11,'RR').drop(177,14).coins(173,11,2);
+  /* for Blorp: a wall hung over the lane, too tall to jump, coins on top */
+  B.fill(182,6,182,12,HARD).coinCol(182,13,2);
+  B.row(186,5,'?L?').enemy('bastionSnuff',190,2,{span:1.5});
+  /* for Tumble: a cracked wall into a little store */
+  B.fill(194,2,198,4,HARD).clear(195,2,197,3).cracked(194,2,194,3).coinBox(195,2,197,3);
+  B.warp(203,2,'in').enemy('bones',208).warp(213,3,'out',true).coins(209,5,3);
+  B.goal(222);
+  /* the fuse room: the third drop at the end of a belt, under a stamper */
+  B.fill(242,2,245,15,GROUND).fill(246,2,246,15,HARD).fill(271,2,271,15,HARD);
+  B.warp(248,2,'in',true).warp(267,2,'out').conveyor(252,263,1,-1).enemy('clonk',257,9).drop(262,3).coins(253,3,3).row(258,6,'?i?');
+  return B.L;
+}
 const w43l3=stubLevel('bastion');
 const w43l4=stubLevel('bastion');
 const w43l5=stubLevel('bastion');

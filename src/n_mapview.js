@@ -106,7 +106,7 @@ function mpGate(){ const b=[[-4.4,0,-1,1.6,9,2,'#fff2c2'],[2.8,0,-1,1.6,9,2,'#ff
   return b; }
 function mapViewBuild(){
   mapBuilt=true; mapShown=MAPREALM;
-  const I=ISLE, W=MAP_W, D=MAP_D, R=rng(2026+MAPREALM*17), G_=mapMesher(), land=[], flora=[], glow=[], soft=[], dark=[], lava=mapMesher(), pond=mapMesher(), keep=new Set();
+  const I=ISLE, W=MAP_W, D=MAP_D, R=rng(2026+MAPREALM*17), G_=mapMesher(), land=[], flora=[], glow=[], soft=[], dark=[], lava=mapMesher(), goos=new Map(), pond=mapMesher(), keep=new Set();
   const inMap=(x,z)=>x>=0&&z>=0&&x<W&&z<D, at=(x,z)=>z*W+x;
   const kindAt=(x,z)=>inMap(x,z)?I.kind[at(x,z)]:MK_SEA;
   const hAt=(x,z)=>I.h[at(Math.floor(x),Math.floor(z))]*MAP_STEP;
@@ -139,9 +139,10 @@ function mapViewBuild(){
     if(kd===MK_LAND) G_.top(x,top,z,cap,shades(x,z,top));
     else if(kd===MK_POND){ const s=wet[k]||3, pc=mapLook(w).pond||['#35b8e0','#1d7fd0','#12489f']; G_.top(x,top,z,pc[Math.min(s,3)-1],shades(x,z,top));
       if(top+0.25>MAP_SEA_Y+0.1) pond.top(x,top+0.25,z,WHITE,[1,1,1,1]); }
-    else { lava.top(x,top,z,WHITE,[1,1,1,1]);
-      for(const d of SIDES){ const n=at(x+d[0],z+d[1]); if((I.kind[n]===MK_LAVA||I.kind[n]===MK_GOO)&&ty[n]<top-0.05) glow.push([x+(d[0]>0?0.98:0),ty[n],z+(d[1]>0?0.98:0),d[0]?0.04:1,top-ty[n],d[1]?0.04:1,odd?'#ff7a1f':'#ff9a2e']); }
-      if(j<0.3) mapMotes.push({kind:0,x:x+0.2+j*2,y:top,z:z+0.5,col:'#ffb02e',size:0.07,span:1.6+j*3,rate:0.3+j,ph:j*9}); }
+    else { /* lava glows orange; goo is its own green, or whatever three colours the world's `pond` gives */
+      const isGoo=kd===MK_GOO, gc=mapLook(w).pond||['#7dff5a','#3fbf4a','#1f7a3a']; if(isGoo&&!goos.has(w)) goos.set(w,mapMesher()); (isGoo?goos.get(w):lava).top(x,top,z,WHITE,[1,1,1,1]);
+      for(const d of SIDES){ const n=at(x+d[0],z+d[1]); if((I.kind[n]===MK_LAVA||I.kind[n]===MK_GOO)&&ty[n]<top-0.05) glow.push([x+(d[0]>0?0.98:0),ty[n],z+(d[1]>0?0.98:0),d[0]?0.04:1,top-ty[n],d[1]?0.04:1,isGoo?(odd?gc[0]:gc[1]):odd?'#ff7a1f':'#ff9a2e']); }
+      if(j<0.3) mapMotes.push({kind:0,x:x+0.2+j*2,y:top,z:z+0.5,col:isGoo?gc[0]:'#ffb02e',size:0.07,span:1.6+j*3,rate:0.3+j,ph:j*9}); }
     /* walls: wherever the neighbour stands lower. A cap's width of the top colour, then earth that darkens downward */
     SIDES.forEach((d,s)=>{ const nx=x+d[0], nz=z+d[1], nk=inMap(nx,nz)?at(nx,nz):-1, low=nk<0||I.kind[nk]===MK_SEA?y0:Math.max(ty[nk],y0);
       if(low>=top-0.001) return;
@@ -220,6 +221,9 @@ function mapViewBuild(){
   const sea=new T.Mesh(new T.PlaneGeometry(420,420),flatten(liquidMat({kind:'water',a:'#2aa2f0',b:'#e6fbff',op:0.6,flow:0.5},0))); sea.rotation.x=-Math.PI/2; sea.position.set(W/2,MAP_SEA_Y,D/2); sea.renderOrder=2;
   const lavaM=new T.Mesh(lava.geo(),liquidMat({kind:'lava',a:'#ff5a14',b:'#ffd23e',op:1,mask:0.3,flow:0.35},0)); lavaM.material.userData.tmp=false;
   const pondM=new T.Mesh(pond.geo(),flatten(liquidMat({kind:'water',a:'#2fc4d0',b:'#e6fffb',op:0.62,flow:0.3},0))); pondM.renderOrder=2;
+  /* each world's goo is a mesh of its own, in that world's colours */
+  for(const [gw,gm] of goos){ const gc=mapLook(gw).pond||['#7dff5a','#3fbf4a','#1f7a3a'];
+    const gooM=new T.Mesh(gm.geo(),liquidMat({kind:'goo',a:gc[1],b:gc[0],op:1,mask:0.3,flow:0.22},0)); gooM.material.userData.tmp=false; mapRoot.add(gooM); }
   mapRoot.add(bed,sea,lavaM,pondM);
 
   /* ---- clouds: a few low over open water where they cover nothing, and a sheet of unseen ones high up, there
