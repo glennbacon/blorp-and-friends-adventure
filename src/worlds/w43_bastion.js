@@ -370,8 +370,8 @@ function w43l1(){
   /* the first wide gap: three Glims, the first drop over the middle one, and for Pip coins high over it all */
   B.enemy('bastionGlim',63,3).enemy('bastionGlim',66.5,4).enemy('bastionGlim',70,3).drop(66.5,8).coins(61,12,11);
   B.row(77,5,'?B?').enemy('bones',82);
-  /* for Blorp: a lone pillar with coins on top */
-  B.fill(86,2,86,11,HARD).coinCol(86,12,3);
+  /* for Blorp: a wall hung over the lane, too tall to jump, coins on top */
+  B.fill(86,6,86,13,HARD).coinCol(86,14,2);
   B.fill(92,2,92,2,HARD).cannon(92,3,3.4).enemy('bastionSnuff',96,2,{span:1.5});
   /* a chain over the storm */
   B.sign(97,'Grab the chain\'s ring in the air, and jump to let go.').vine(105,10,6).coins(102,8,2).coins(108,8,2);
