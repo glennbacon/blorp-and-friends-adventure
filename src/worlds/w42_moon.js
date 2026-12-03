@@ -452,7 +452,7 @@ function w42l2(){
   B.fill(173,8,180,9,GROUND).coins(174,10,4);
   /* a Zapbot over the last of the falling slabs */
   B.enemy('drone',190,10,{ry:3}).fall(184,8,2).fall(189,7,2).fall(194,6,2).fall(199,5,2).plat(203,3,3,'x',5,1.3);
-  B.warp(215,2,'w42in').row(218,6,'B?B').warp(221,3,'w42out',true).enemy('moonMochi',226);
+  B.warp(215,2,'w42in').row(218,6,'B?B').warp(221,3,'w42out',true).enemy('moonMochi',224);
   B.stairs(226,3).fill(229,2,229,4,HARD);
   B.goal(232);
   /* the crystal hollow: Lumoths up to the third drop, and a life */
@@ -577,10 +577,10 @@ function w42l5(){
   B.coins(120,13,15);
   /* for Rocko: coins on spikes */
   B.spikes(139,141).coins(139,3,3).enemy('moonMochi',146);
-  /* the pod across the last gap */
-  B.pod(149,3,58,20).coins(155,8,6);
-  /* the third drop on a beam high over the pod's gap */
-  B.row(158,11,'===').drop(159,12);
+  /* the pod across the last gap: it fires high in this gravity */
+  B.pod(149,3,45,24).coins(153,7,4);
+  /* the third drop at the top of the pod's flight, for a hero who holds {jump} all the way */
+  B.drop(162,10);
   B.sign(170,'Queen Grizzle! Jump her bombs and her charge. When she hits the wall and sees stars, stomp her!');
   B.warp(176,2,'w42throne');
   /* the throne room */
