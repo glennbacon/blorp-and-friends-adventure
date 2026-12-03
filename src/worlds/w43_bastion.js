@@ -6,7 +6,6 @@
    out whatever shines; lasers, stampers and blocks that change on the clock keep the halls; and on the roof, the Baron. */
 
 /* ---------- the tune ---------- */
-/* ---------- the tune ---------- */
 /* @song */
 /* C minor, a dark march: a reedy lead that climbs by steps and falls by leaps, low brass that swells open on every
    chord, an organ holding the chords stacked, a wood block and a rim ticking like a clock, and timpani at the ends of
@@ -416,7 +415,7 @@ function w43l2(){
   B.sign(36,'Red and blue turn over on the clock: three ticks, then go. Your own light shows them.');
   B.row(40,3,'RR').row(44,4,'UU').fill(48,5,49,5,HARD).row(52,4,'UU').row(56,3,'RR').drop(48.5,9).coins(48,7,2);
   /* for Pogo: a grating seven up, with coins */
-  B.row(64,8,'===').coins(64,9,3);
+  B.row(64,7,'===').coins(64,8,3);
   B.enemy('bones',67).row(70,5,'B?B');
   /* the gallery: red beams and blue beams by turns, four tiles apart. Stand between, and go as the next one goes out */
   B.sign(72,'Beams that keep the clock: red, then blue. Wait between them.');
@@ -444,9 +443,117 @@ function w43l2(){
   B.warp(248,2,'in',true).warp(267,2,'out').conveyor(252,263,1,-1).enemy('clonk',257,9).drop(262,3).coins(253,3,3).row(258,6,'?i?');
   return B.L;
 }
-const w43l3=stubLevel('bastion');
-const w43l4=stubLevel('bastion');
-const w43l5=stubLevel('bastion');
+/* 43-3: The Dungeons. Darker than anywhere yet, and the darkness is the puzzle: a block of cells where only some doors
+   lead on, Glims hung over the pits to see by and to bounce on, and Snuffers that hop up and put them out. Firebars
+   light their own way round; the key to the dungeon gate hangs over a grating, and the last drop is in a cellar under
+   a cracked lid. */
+function w43l3(){
+  const B=LevelBuilder(250,'bastion');
+  B.set('dark',0.76).set('lightR',4.2);
+  B.ground(0,58).ground(71,157).ground(172,249);
+  B.sign(4,'The dungeons. Glims light the dark, until a Snuffer gets to them.');
+  B.row(10,5,'?O?').coins(15,3,3).enemy('bastionSnuff',20,2,{span:1.5});
+  /* the cells: a wall to the sky, two floors, and doors. Not every door goes on */
+  B.sign(24,'The cells. Press {down} at a door. Not every door goes on.');
+  B.fill(30,2,30,15,HARD).fill(50,2,50,15,HARD).fill(31,7,49,7,HARD);
+  B.door(27,2,'w43a').door(32,2,'w43a');
+  B.enemy('bones',41).coins(35,2,2).door(38,2,'w43b').door(46,2,'w43c').door(22,2,'w43c',true);
+  B.door(34,8,'w43b').coins(37,8,3).drop(42,9).enemy('bastionSnuff',44,8,{span:1.5}).door(47,8,'w43d').door(53,2,'w43d');
+  /* a pit, Glims either side of a pillar, and a Snuffer on the pillar that will not leave them be; for Pip, coins high */
+  B.fill(64,0,65,2,HARD).enemy('bastionSnuff',64.5,3,{span:0.3}).enemy('bastionGlim',61.5,4).enemy('bastionGlim',68,4).coins(59,11,11);
+  /* firebars, which at least bring their own light */
+  B.firebar(80,6,4,1.6).enemy('bones',86).firebar(92,6,4,-1.6,1.5).coins(85,3,3);
+  B.checkpoint(100).row(104,5,'?M?');
+  /* the key over the grating: bounce up from the Glim, if the Snuffer has not put it out (it bounces you all the same) */
+  B.enemy('bastionSnuff',112,2,{span:1.5}).enemy('bastionGlim',114.5,4.5).row(117,8,'====').key(119,9).coins(117,10,2);
+  /* beams on the clock, and the gate */
+  B.laser(126,9,'d',7,3,0,{duty:0.45}).laser(132,9,'d',7,3,1.5,{duty:0.45}).coins(128,3,3);
+  B.sign(137,'The dungeon gate is locked. The key is back over the grating.');
+  B.locks(140,2,140,4).fill(140,5,140,15,HARD);
+  /* for Rocko: coins on a short bed of spikes; for Pogo, a grating seven up */
+  B.spikes(144,146).coins(144,3,3).row(149,7,'===').coins(149,8,3).row(152,6,'I');
+  /* the long pit, three Glims across */
+  B.enemy('bastionGlim',161,3.5).enemy('bastionGlim',165,4.5).enemy('bastionGlim',169,3.5).coins(160,12,12);
+  /* for Blorp: a wall hung over the lane, too tall to jump, coins on top */
+  B.fill(178,6,178,13,HARD).coinCol(178,14,2);
+  /* the cellar: pound through the cracked lid for the third drop, and out by the pipe */
+  B.stairs(183,4).fill(187,2,206,6,HARD).clear(188,2,205,5).cracked(192,6,193,6);
+  B.sign(190,'A cracked lid! Press {down} in the air to pound through it.',7);
+  B.drop(203,2).coins(195,2,4).warp(199,2,'w43e').warp(212,2,'w43e',true).enemy('bastionSnuff',196,7,{span:1.5});
+  B.row(216,5,'?B?').enemy('bones',220);
+  B.goal(226);
+  return B.L;
+}
+/* 43-4: The Ink Well. A shaft up through the bastion, floor over floor, and the ink climbing it behind you from the
+   start. Each floor has a hole at one end to climb through: by gratings, by a Glim, by kicking up a chimney. Beams
+   through the boards, stampers, a Snuffer in every corner, a cracked cupboard in the wall for the sun form's dash,
+   and a pipe to a dry store. The flag is on the top floor, under the roof. */
+function w43l4(){
+  const B=LevelBuilder(68,'bastion',60);
+  B.room(0,39,0,59).room(44,67,0,15,true).set('dark',0.6).set('lightR',4.6).rise(0.18,48,12);
+  B.fill(0,0,1,59,GROUND).fill(34,0,67,59,GROUND).ground(2,33).clear(46,2,65,13);
+  /* the floors: holes at the right end, then the left, by turns; and two gratings up through each hole */
+  const up=(s,right)=>{ if(right) B.fill(2,s+7,27,s+7,GROUND).row(28,s+2,'===').row(31,s+5,'===');
+    else B.fill(8,s+7,33,s+7,GROUND).row(5,s+2,'===').row(2,s+5,'==='); };
+  /* the bottom, first under */
+  up(2,true);
+  B.sign(4,'The ink is rising! Climb, and do not stop.');
+  B.row(8,5,'?M?').coins(12,2,3).enemy('bastionSnuff',17,2,{span:1.5});
+  /* the first floor, leftward: beams through the boards, a short bed of spikes (coins on it for Rocko), and the pipe to the store */
+  up(10,false);
+  B.laser(26,16,'d',5,3,0,{duty:0.45}).laser(14,16,'d',5,3,1.5,{duty:0.45}).spikes(18,19,10).coins(18,11,2).warp(21,2,'w43f',false,10).enemy('bastionSnuff',10,10,{span:1.5});
+  /* the second floor, rightward: spikes under Glims, the first drop over them */
+  up(18,true);
+  B.spikes(11,19,18).enemy('bastionGlim',12,20).enemy('bastionGlim',15.5,20.5).enemy('bastionGlim',19,20).drop(15.5,23).coins(4,18,3);
+  /* the third floor, leftward: the halfway flag, a sunbloom, and a cracked cupboard for the sun form, whose top is the step up */
+  B.fill(8,33,33,33,GROUND).row(2,31,'===');
+  B.checkpoint(24,26).row(15,29,'?O?').enemy('bones',11,26);
+  B.fill(2,26,7,28,HARD).clear(2,26,6,27).cracked(7,26,7,27).drop(3,26,'sun').coins(4,26,2);
+  /* the fourth floor, rightward: stampers, and a chimney to kick up instead of gratings */
+  B.fill(2,41,29,41,GROUND).enemy('clonk',12,39).enemy('clonk',20,39).coins(15,34,4).fill(30,35,30,41,HARD).coinCol(32,36,4);
+  B.sign(24,'Kick from wall to wall to climb the chimney.',34);
+  /* the fifth floor, leftward: a cannon, a Snuffer, a Glim over the hole */
+  up(42,false);
+  B.cannon(28,42,3.6).enemy('bastionSnuff',18,42,{span:2}).row(12,45,'?B?').enemy('bastionGlim',5,46);
+  /* the top floor, under the roof: for Pogo, a grating seven up; the flag */
+  B.row(26,55,'===').coins(26,56,3).coins(8,51,3);
+  B.goal(12,50);
+  /* the dry store: the third drop, and a life */
+  B.warp(48,2,'w43f',true).row(52,5,'?L?').stairs(56,3).fill(59,2,62,4,HARD).drop(61,6).coins(56,6,2).warp(63,2,'w43g');
+  B.warp(24,2,'w43g',true,10);
+  return B.L;
+}
+/* 43-5: The Baron's Roof. Out on the leads under the eclipse, in the storm: a chain over the drop, beams and a cannon,
+   Glims round a Snuffer's pillar, stampers, crumbling ledges with a Zappy over them, and a chimney with a cracked
+   pot. Then in under the gate of his tower, where Baron Blackout rides his thundercloud. */
+function w43l5(){
+  const B=LevelBuilder(206,'bastion');
+  B.ground(0,26).ground(39,70).ground(83,111).ground(125,205);
+  B.sign(3,'The Baron\'s roof. He is waiting at the top of his tower.');
+  B.row(9,5,'?O?').coins(14,3,3).enemy('bastionSnuff',20,2,{span:1.5});
+  /* a chain over the drop, the first drop on its swing; for Pip, coins high over it */
+  B.vine(32,10,6).coins(26,13,12).drop(42,4);
+  /* beams and a cannon */
+  B.laser(46,9,'d',7,2.8,0,{duty:0.45}).laser(51,9,'d',7,2.8,1.4,{duty:0.45}).coins(47,3,4);
+  B.cannon(57,2,3.2).enemy('bones',62).row(64,5,'?B?');
+  /* a Snuffer's pillar in the gap, a Glim either side */
+  B.fill(76,0,77,2,HARD).enemy('bastionSnuff',76.5,3,{span:0.3}).enemy('bastionGlim',73.5,4).enemy('bastionGlim',80,4);
+  B.checkpoint(88).row(92,5,'?M?');
+  /* stampers, and a Snuffer between them */
+  B.enemy('clonk',99,8).enemy('bastionSnuff',103,2,{span:1.5}).enemy('clonk',107,8).coins(100,3,2).coins(106,3,2);
+  /* crumbling ledges over the drop, a Zappy over them, and the second drop high over the middle one */
+  B.fall(113,3,2).fall(117,4,2).fall(121,3,2).enemy('zappy',117,11,{rx:4}).drop(118,9);
+  /* a chimney with a cracked pot: pound in for the third drop, and out by the side */
+  B.fill(130,2,136,5,HARD).clear(131,2,135,4).clear(136,2,136,3).cracked(133,5,133,5).drop(132,2).coins(133,2,2);
+  /* for Pogo: a grating seven up; for Blorp, a wall hung over the lane */
+  B.row(140,7,'===').coins(140,8,3).fill(146,6,146,13,HARD).coinCol(146,14,2);
+  B.row(150,5,'?L?');
+  B.sign(153,'Baron Blackout! Jump his swoop, and stomp him while he sees stars.');
+  /* the tower top: in under the gate, stone to the sky at the far end */
+  B.fill(158,5,158,15,HARD).fill(192,2,205,15,HARD);
+  B.boss(184,160,190,18,'baron');
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the Baron's tower: black stone banded in brass, a cage at the top with the stolen sun in it */

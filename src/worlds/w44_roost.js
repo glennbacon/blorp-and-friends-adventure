@@ -471,7 +471,7 @@ function w44l3(){
   /* the dim stretch: Spooners, Coffers and a captive star */
   B.enemy('flinger',104).enemy('clonk',109,8).enemy('wisp',113,6,{rx:1.4,sp:1.2}).enemy('roostSnatch',117);
   /* the long drop: three chandeliers and a crown to rest on */
-  B.vine(126,10,6).row(133,4,'KK').vine(139,10,6).vine(147,11,6).enemy('swoop',143,13,{span:8});
+  B.vine(126,10,6).row(132,3,'KK').vine(139,10,6).vine(147,11,6).enemy('swoop',143,13,{span:8});
   /* for Pip: coins out over it */
   B.coins(128,11,8);
   B.row(153,5,'?B?');
@@ -486,8 +486,88 @@ function w44l3(){
   B.goal(208);
   return B.L;
 }
-function w44l4(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
-function w44l5(){ const B=LevelBuilder(64,'roost'); B.ground(0,63).row(10,5,'?M?').drop(14,3).drop(22,3).drop(30,3).goal(40); return B.L; }
+/* 44-4: The Clock Heap. High on the heap where she piles the clocks she has taken, and the wind is worst. Ideas: the
+   clocks keep the beat, and their red and blue faces come and go under the hero's feet, over the drop and up a stair
+   of them; and her stolen umbrellas fly in flocks on the wind, to be bounced on across the widest drop of all. The
+   jeweller's balance hangs between. The first drop sits on the road, the second high over the clock stair, the third
+   in a padlocked cage behind a mirror. For Pip coins over the umbrellas, for Pogo a high ledge, for Tumble a cracked
+   strongbox, for Blorp a pillar hung over the road. */
+function w44l4(){
+  const B=LevelBuilder(258,'roost');
+  B.room(0,227).room(232,257,0,15,true).beat(2.4);
+  B.ground(0,30).ground(45,70).ground(84,112).ground(132,160).ground(181,227);
+  B.sign(4,'Her clocks keep time: red and blue swap on every tick.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('roostSnatch',22);
+  /* clock faces over the first drop */
+  B.row(33,3,'RRR').row(37,4,'UUU').row(41,3,'RRR').coins(37,6,3);
+  B.drop(56,3).enemy('flinger',62).enemy('swoop',52,10,{span:8}).row(58,5,'B?B');
+  /* the jeweller's balance */
+  B.scales(73,4,79,5,3,2.5).coins(73,6,3);
+  B.enemy('roostSnatch',92).row(96,5,'?L?');
+  B.checkpoint(100);
+  B.row(104,5,'?M?');
+  /* the umbrellas on the wind, and a crown to rest on */
+  B.sign(109,'Stolen umbrellas ride the wind. Bounce on one.');
+  B.flock(110,134,4,1.8,-1,0.5).row(121,4,'KK');
+  /* for Pip: coins far out over it */
+  B.coins(116,10,10);
+  B.enemy('roostSnatch',140).enemy('clonk',144,8);
+  /* for Pogo: a ledge high over the road */
+  B.row(148,9,'===').coins(148,10,3);
+  /* for Tumble: a strongbox with a cracked side */
+  B.fill(152,2,156,4,HARD).clear(153,2,155,3).cracked(152,2,152,3).coinBox(153,2,155,3);
+  /* the clock stair, and the second drop high over it */
+  B.row(163,3,'RR').row(166,5,'UU').row(169,4,'RR').row(172,6,'UU').row(175,4,'RR').row(178,3,'UU').drop(172,10);
+  /* for Blorp: a pillar hung from nothing, high enough to walk under */
+  B.fill(188,6,188,13,HARD).coinCol(188,14,2);
+  B.door(192,2,'w44p').enemy('roostSnatch',198);
+  B.door(202,2,'w44q',true);
+  B.goal(206);
+  /* the clockmaker's cupboard: a key on its chain, and the cage with the third drop */
+  B.fill(228,2,231,15,GROUND).ground(228,257).fill(232,2,232,15,HARD).fill(257,2,257,15,HARD);
+  B.door(234,2,'w44p',true).row(238,4,'==').row(241,7,'==').key(242,10).coins(244,8,3).enemy('roostSnatch',247);
+  B.locks(250,2,252,4).clear(251,3,251,3).drop(251,3).door(254,2,'w44q');
+  return B.L;
+}
+/* 44-5: The Top of the Heap. The last climb to her nest, under the blackest sky. Ideas: a ride up the heap on a
+   twig rail, and a boost along the rim over a drop too wide to walk; then her padlocked gate, kept by Snatchers, and
+   the nest itself. The first drop rides over the rail, the second is up a stair of crowns that crumble, the third in
+   her jewel box, through a mirror. For Pip coins over the boost, for Pogo a high ledge, for Tumble a cracked strongbox,
+   for Nutmeg a Spikit on a ledge of coins. */
+function w44l5(){
+  const B=LevelBuilder(232,'roost');
+  B.room(0,195).room(200,231,0,15,true);
+  B.ground(0,24).ground(68,95).ground(105,142);
+  B.sign(4,'The top of the heap. Madam Magpie is waiting.');
+  B.coins(8,3,3).row(12,5,'?M?').enemy('roostSnatch',20);
+  /* the twig rail up and over the heap */
+  B.cart(25,2,3,[[10,0],[6,4],[8,0],[6,-4],[10,0]]).coins(42,8,3).drop(46,8).enemy('swoop',52,12,{span:8});
+  B.row(74,5,'B?B').enemy('flinger',80).enemy('roostSnatch',86);
+  /* her jewel box, through a mirror */
+  B.door(77,2,'w44j');
+  /* the boost along the rim, over a wide drop */
+  B.boost(89,93,1).coins(98,8,4);
+  /* for Pip: coins far out over the drop */
+  B.coins(97,11,6);
+  B.checkpoint(109);
+  B.row(113,5,'?M?');
+  /* a stair of crowns that crumble, and the second drop at its head */
+  B.row(117,4,'KK').row(120,6,'KK').row(123,8,'KK').drop(126,11);
+  /* for Nutmeg: a Spikit pacing a ledge of coins */
+  B.row(127,6,'HHHH').enemy('spikit',129,7).coins(127,7,4);
+  /* her gate, and its key on a chain over the Snatchers */
+  B.key(131,6).enemy('roostSnatch',134).fill(138,5,138,15,HARD).locks(138,2,138,4);
+  B.warp(140,2,'w44nest');
+  /* the nest: walls to the sky, in by the pipe */
+  B.fill(143,2,146,15,HARD).ground(143,195).fill(187,2,195,15,HARD);
+  B.warp(148,2,'w44nest',true);
+  B.boss(172,151,184,18,'magpie');
+  /* the jewel box: a heap that slides, crowns, and a mirror back */
+  B.fill(196,2,199,15,GROUND).ground(196,231).fill(200,2,200,15,HARD).fill(231,2,231,15,HARD);
+  B.door(202,2,'w44j',true).conveyor(205,214,1,-1).coins(206,3,8).row(216,4,'KK').row(219,7,'KK').row(222,10,'HH').drop(222,11).coins(223,11,1).row(226,5,'L').door(228,2,'w44k');
+  B.door(84,2,'w44k',true);
+  return B.L;
+}
 
 /* ---------- the island on the map ---------- */
 /* the heap of glitter, step on step of coin and cutlery, with the great jar of stars on top */
