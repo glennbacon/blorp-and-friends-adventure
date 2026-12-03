@@ -521,8 +521,8 @@ function w42l4(){
   B.ground(0,20);
   B.sign(3,'Up the palace wall to the gate at the very top!');
   B.coins(5,3,3).row(7,6,'?M?').enemy('moonMochi',17);
-  /* for Blorp: a lone flagpole */
-  B.fill(12,2,12,14,HARD).coinCol(12,15,2);
+  /* for Blorp: a lone flagpole, hung high enough to walk under */
+  B.fill(12,6,12,14,HARD).coinCol(12,15,2);
   /* a ledge, then falling slabs up to the gallery */
   B.fill(24,5,31,5,HARD).coins(25,6,4);
   B.fall(34,8,2).fall(38,11,2).fill(42,13,53,13,HARD).drop(46,17).enemy('moonBoing',44,14);
@@ -543,7 +543,7 @@ function w42l4(){
   B.fill(18,44,29,44,HARD).enemy('moonBoing',22,45).enemy('drone',24,50,{ry:2});
   B.warp(27,2,'w42in',false,45);
   /* the pod up to the gate */
-  B.pod(19,46,32,22).sign(17,'The pod fires you up to the gate.',45);
+  B.pod(19,46,32,22).sign(21,'The pod fires you up to the gate.',45);
   B.fill(34,50,69,51,GROUND).warp(36,2,'w42out',true,52).enemy('moonMochi',41,52);
   B.goal(46,52);
   /* the turret room: Lumoths up to the third drop, and a life */

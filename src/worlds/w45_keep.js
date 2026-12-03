@@ -391,7 +391,7 @@ THEMES.keep={ music:'keep', air:'wind', keepKind:'gate',
       far.push([-60,-3,-30,W+120,1,6,'#b8b8bc'],[-60,-5,-29.5,W+120,2,5,'#8a8a90'],[-60,-7,-29,W+120,2,4,'#7c7c82'],[-60,-9,-28.5,W+120,2,3,'#8a8a90']); for(let x=-60;x<W+60;x+=4){ far.push([x,-2,-27,4.05,4,2,'#a4a4aa'],[x+0.3,2,-26.4,1.4,0.7,1.4,'#b4b4ba'],[x+2.3,2,-26.4,1.4,0.7,1.4,'#b4b4ba']); }
       for(let x=-50;x<W+50;x+=28+R()*20){ w45Tower(S,x,2,-28.5,2.6,9+R()*7,R); if(R()<0.6) w45Shelf(S,x+2,2.02,-25.4,5,R); }
       if(kind==='gate') w45Bridge(S,W);
-      else if(Lv.boss){ const bx=(Lv.boss.x0+Lv.boss.x1)/2; w45Wringer(S,bx,-2,-34,1.4); w45PipeRun(S,-40,bx-12,4,-30,R); }
+      else if(Lv.boss){ const bx=(Lv.boss.x0+Lv.boss.x1)/2; w45Wringer(S,bx,-6,-56,2.1); w45PipeRun(S,-40,bx-12,4,-30,R); }
       S.addWeather('dust',{n:50,size:[0.07,0.07],vel:[-0.6,-0.1,0],sway:[0.5,0.3,0.6],cols:['#ffffff','#d8d8dc'],op:0.7});
       skyDisc(TH.disc,null,15);
     }
@@ -472,7 +472,7 @@ function w45l1(){
   /* for Pogo: a drawer nine up */
   B.row(56,9,'==').coins(56,10,2);
   /* two chains in a row, and the second drop in the air between them */
-  B.vine(66,10,6).vine(78,10,6).drop(72,9).coins(68,13,8);
+  B.vine(66,10,6).row(71,3,'HH').vine(78,10,6).drop(72,9).coins(68,13,8);
   B.checkpoint(92).row(96,5,'?M?').drop(101,3).enemy('keepClerk',106);
   /* bumpers over the void; for Pip, coins far up over them */
   B.bumper(115,3).bumper(120,4).bumper(125,3).coins(114,7,2).coins(124,7,2).coins(113,12,12);
@@ -670,7 +670,7 @@ function w45mpJars(){ const b=[]; for(let i=0;i<6;i++) b.push([-10.6+i*4.2,0.8,1
 defWorld({n:45,name:'The Colourless Keep',theme:'keep',levels:[w45l1,w45l2,w45l3,w45l4,w45l5],
   map:{
     /* grey flagstones in two tones, paler on the heights */
-    ground:(h,p)=>[p>0.7?['#d4d4d8','#cacace']:h>2?['#c8c8cc','#bebec2']:['#bcbcc0','#b2b2b6'],['#8a8a90','#7e7e84']],
+    ground:(h,p)=>[p>0.7?['#b4b4b8','#acacb0']:h>2?['#a8a8ac','#a0a0a4']:['#9c9ca0','#949498'],['#76767c','#6c6c72']],
     under:['#9a9aa0','#76767c','#56565c'],
     pond:['#ececf0','#c4c4ca','#9a9aa0'],
     scatter(M,c){ const r=c.r;

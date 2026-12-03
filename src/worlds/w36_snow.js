@@ -289,9 +289,9 @@ THEMES.snow={ music:'snow', air:'bells',
     else if(r<0.1&&D.free(7)&&D.open) put(S.flora,w36dPine(R),D.jx(),y,D.zb(3.6,5.4),0.12);
     else if(r<0.125&&D.free(5)&&D.open&&D.x%3===0){ const x=D.jx(), z=D.zb(4.6,5.4); put(S.near,w36dCabin(),x,y,z); put(S.glow,w36dCabinGlow(),x,y,z); if(lit) lamps.push({x:x/8,y:D.ty+0.8,z:z/8+1.4,col:0xffc870,power:1.2,reach:6}); }
     else if(r<0.15&&D.free(2)&&D.open) put(S.near,w36dSnowman(pick(R,w36Syrups)),D.jx(),y,D.zb(1.8,3.6));
-    else if(r<0.18&&D.free(2)) put(S.near,w36dSkis(pick(R,w36Syrups)),D.jx(),y,D.zb(1.6,3.4));
+    else if(r<0.18&&D.free(2)&&D.open) put(S.near,w36dSkis(pick(R,w36Syrups)),D.jx(),y,D.zb(1.6,3.4));
     else if(r<0.2) put(S.near,w36dSled(),D.jx(),y,D.zb(1.5,3.4));
-    else if(r<0.24&&D.free(2)) put(S.near,w36dPole(),D.jx(),y,D.zb(1.4,2.4));
+    else if(r<0.24&&D.free(2)&&D.open) put(S.near,w36dPole(),D.jx(),y,D.zb(1.4,2.4));
     else if(r<0.28) put(S.near,w36dCone(pick(R,w36Syrups)),D.jx(),y,D.zb(1.4,3.6));
     else if(r<0.4) put(S.near,w36dDrift(R),D.jx(),y,D.zb(1.5,4.6));
     else if(r<0.44) put(S.glow,w36dCrystal('#bfe8ff'),D.jx(),y,D.zb(1.4,3));
@@ -522,7 +522,7 @@ function w36l5(){
   B.sign(4,'The summit! Climb all the way to the top.');
   B.coins(6,3,3).row(9,5,'?N?').enemy('blob',16);
   B.clear(26,0,29,1).clear(46,0,49,1).ice(18,25).ice(30,40);
-  B.enemy('icicle',22,11).enemy('icicle',33,11).enemy('icicle',37,11).enemy('snowTobog',39);
+  B.enemy('icicle',18,11).enemy('icicle',25,11).enemy('icicle',33,11).enemy('snowTobog',39);
   /* for Pip: coins high over the first pit */
   B.coins(26,8,4);
   B.enemy('snowCub',52);
@@ -540,18 +540,18 @@ function w36l5(){
      marshmallows up; bounce high off the second for the second drop */
   B.checkpoint(16,26).row(20,29,'?M?');
   B.clear(32,24,43,25).plat(32,27,3,'x',9,1).coins(35,30,6);
-  B.ice(48,64,25).enemy('snowTobog',60,26).enemy('icicle',50,35).enemy('icicle',54,35).enemy('icicle',58,35);
+  B.ice(48,64,25).enemy('snowTobog',60,26).enemy('icicle',52,35).enemy('icicle',55,35).enemy('icicle',58,35);
   B.fill(68,25,69,25,BOUNCE).row(72,31,'JJJ').coins(72,33,3).drop(75,40);
   /* the fourth ledge, leftward: snowballs bowling along the ridge, two gaps, icicles, spikes (for Rocko, coins on
      them), and a stair of crumbling snow up */
   B.enemy('snowPelter',58,38).clear(48,36,51,37).clear(28,36,31,37);
-  B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',24,47);
+  B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',22,47);
   B.row(38,40,'HHHHH').spikes(39,41,41).coins(39,42,3);
   B.chute(2,38,3.8,1).enemy('blob',20,38);
   B.row(9,40,'KK').row(5,43,'KK').row(9,46,'KK');
   /* the top, rightward: a chair, the gale, a shelf for Pogo, the pipe to the summit cabin, and the flag */
   B.coins(16,51,4).clear(24,48,33,49).plat(24,51,3,'x',7,1).coins(26,54,6);
-  B.enemy('snowPelter',37,50).wind(39,50,57,58,-16,0);
+  B.enemy('snowPelter',37,50).wind(39,50,57,58,-12,0);
   B.row(42,56,'==').coins(42,57,2);
   B.warp(46,2,'in',false,50).warp(52,3,'out',true,50);
   B.goal(59,50);

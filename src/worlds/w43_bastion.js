@@ -378,8 +378,8 @@ function w43l1(){
   B.checkpoint(116).row(120,5,'?M?').coins(124,3,3);
   /* stampers on the wall-walk, a Snuffer between them */
   B.enemy('clonk',130,8).enemy('bastionSnuff',134,2,{span:1.5}).enemy('clonk',138,8).coins(131,3,2).coins(137,3,2);
-  /* the second drop: a Glim by a ledge high on the tower wall, and a Snuffer that will not leave it be */
-  B.fill(146,2,147,9,HARD).row(148,9,'==').enemy('bastionGlim',143,5).enemy('bastionSnuff',141,2,{span:1.5}).drop(148.5,10);
+  /* the second drop: a Glim by a step of the tower wall and a grating high over it, and a Snuffer that will not leave it be */
+  B.fill(146,2,147,5,HARD).row(148,9,'==').enemy('bastionGlim',143,5).enemy('bastionSnuff',141,2,{span:1.5}).drop(148.5,10);
   /* for Pogo: a grating too high to jump to */
   B.row(154,9,'===').coins(154,10,3);
   B.row(157,5,'BLB').enemy('bones',162);
@@ -517,7 +517,7 @@ function w43l4(){
   B.cannon(28,42,3.6).enemy('bastionSnuff',18,42,{span:2}).row(12,45,'?B?').enemy('bastionGlim',5,46);
   /* the top floor, under the roof: for Pogo, a grating seven up; the flag */
   B.row(26,55,'===').coins(26,56,3).coins(8,51,3);
-  B.goal(12,50);
+  B.goal(14,50);
   /* the dry store: the third drop, and a life */
   B.warp(48,2,'w43f',true).row(52,5,'?L?').stairs(56,3).fill(59,2,62,4,HARD).drop(61,6).coins(56,6,2).warp(63,2,'w43g');
   B.warp(24,2,'w43g',true,10);
