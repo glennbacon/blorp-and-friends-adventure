@@ -23290,11 +23290,11 @@ THEMES.snow={ music:'snow', air:'bells',
 function w36Lift(S,Lv){
   if(!Lv.lift) return;
   const up=3.4, cab='#3a3a5a', hang=[];
-  const cable=(x0,y0,x1,y1)=>{ const len=Math.hypot(x1-x0,y1-y0), m=new T.Mesh(geo('w36Cable'+len.toFixed(2),()=>[[0,-0.6,-0.6,len*8,1.2,1.2,cab]],1),MAT.vox); m.position.set(x0,y0,-0.3); m.rotation.z=Math.atan2(y1-y0,x1-x0); world.add(m); };
+  const cable=(x0,y0,x1,y1)=>{ const len=Math.hypot(x1-x0,y1-y0), m=new T.Mesh(geo('w36Cable'+len.toFixed(2),()=>[[0,-0.6,-0.6,len*8,1.2,1.2,cab]],S8),MAT.vox); m.position.set(x0,y0,-0.3); m.rotation.z=Math.atan2(y1-y0,x1-x0); world.add(m); };
   for(const d of Lv.plats){
     if(d.axis==='x'){ cable(d.x+d.w/2-1,d.y+up,d.x+d.range+d.w/2+1,d.y+up); hang.push({d}); }
     else if(d.axis==='r'){ let x=d.x+d.w/2, y=d.y; for(const leg of d.path){ cable(x,y+up,x+leg[0],y+leg[1]+up); x+=leg[0]; y+=leg[1]; } hang.push({d}); } }
-  for(const h of hang){ const m=new T.Mesh(geo('w36Hanger',()=>[[-0.4,0,-0.4,0.8,up*8-1,0.8,'#6a7490'],[-1.6,up*8-1.6,-1.2,3.2,2.4,2.4,cab],[-0.8,up*8-1.2,-1.6,1.6,1.6,0.4,'#ffd23e']],1),MAT.vox); m.position.set(h.d.x+h.d.w/2,h.d.y,-0.3); world.add(m); h.m=m; }
+  for(const h of hang){ const m=new T.Mesh(geo('w36Hanger',()=>[[-0.4,0,-0.4,0.8,up*8-1,0.8,'#6a7490'],[-1.6,up*8-1.6,-1.2,3.2,2.4,2.4,cab],[-0.8,up*8-1.2,-1.6,1.6,1.6,0.4,'#ffd23e']],S8),MAT.vox); m.position.set(h.d.x+h.d.w/2,h.d.y,-0.3); world.add(m); h.m=m; }
   critters.push({tick(){ if(typeof plats==='undefined') return; for(const h of hang){ if(!h.pl){ for(const pl of plats) if(pl.ox===h.d.x&&pl.oy===h.d.y&&pl.w===h.d.w) h.pl=pl; if(!h.pl) continue; } h.m.position.set(h.pl.x+h.pl.w/2,h.pl.y,-0.3); } }});
 }
 
@@ -23523,20 +23523,20 @@ function w36l5(){
      marshmallows up; bounce high off the second for the second drop */
   B.checkpoint(16,26).row(20,29,'?M?');
   B.clear(32,24,43,25).plat(32,28,3,'x',9,1).coins(35,31,6);
-  B.ice(48,64,25).enemy('snowTobog',60,26).enemy('icicle',52,35).enemy('icicle',55,35).enemy('icicle',58,35);
+  B.ice(48,64,25).enemy('snowCub',62,26).enemy('icicle',52,35).enemy('icicle',55,35).enemy('icicle',58,35);
   B.fill(68,25,69,25,BOUNCE).row(72,31,'JJJ').coins(72,33,3).drop(75,40);
-  /* the fourth ledge, leftward: snowballs bowling along the ridge, two gaps, icicles, spikes (for Rocko, coins on
-     them), and a stair of crumbling snow up */
-  B.enemy('snowPelter',58,38).clear(48,36,51,37).clear(28,36,31,37);
+  /* the fourth ledge, leftward: a gap, a snowdrift wall where the snowballs bowling along the ridge break, icicles,
+     spikes (for Rocko, coins on them), and a stair of crumbling snow up */
+  B.enemy('snowPelter',58,38).clear(48,36,51,37).fill(46,38,47,39,HARD);
   B.enemy('icicle',44,47).enemy('icicle',36,47).enemy('icicle',17,47);
   B.row(38,40,'HHHHH').spikes(39,41,41).coins(39,42,3);
   B.chute(2,38,5,1).enemy('blob',20,38);
   B.row(9,40,'KK').row(5,43,'KK').row(9,46,'KK');
   /* the top, rightward: a chair, the gale, a shelf for Pogo, the pipe to the summit cabin, and the flag */
   B.coins(16,51,4).clear(24,48,33,49).plat(24,51,3,'x',7,1).coins(26,54,6);
-  B.enemy('snowPelter',37,50).wind(39,50,57,58,-12,0);
-  B.row(42,56,'==').coins(42,57,2);
-  B.warp(46,2,'in',false,50).warp(52,3,'out',true,50);
+  B.warp(37,2,'in',false,50).warp(42,3,'out',true,50);
+  B.enemy('snowPelter',46,50).wind(47,50,57,58,-12,0);
+  B.row(49,56,'==').coins(49,57,2);
   B.goal(59,50);
   /* the summit cabin: a marshmallow up to the third drop on a stack of logs, and a life */
   w36Hut(B,84,109,16);
