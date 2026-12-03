@@ -89,6 +89,8 @@ New: ropes to swing on; doors, in pairs, to step through; timed buttons that tur
 | 8 **The High Places** | 36 Snowcone Summit (1) · 37 Glacier Glide (4) · 38 Cloud Nine (2) · 39 Balloon Fiesta *(new)* · 40 Comet Citadel (1) |
 | 9 **Rogues' Reach** | 41 Castle Crumble (1) · 42 Lunar Palace (2) · 43 Blackout Bastion (3) · 44 The Glitter Roost (4) · 45 The Colourless Keep *(new)* |
 
+**Bosses.** Twenty-one: the sixteen of the four games, each in the world it always guarded, and five new ones (Admiral Inkwell, Sir Scorchalot, Captain Crash, Professor Pulsar and Emperor Humdrum). They take from three stomps to seven. The four old rogues wait in the last realm, one lair each, with the Emperor beyond them.
+
 **Sound.** Every world has a tune of its own on the third game's sequencer: tracks of notes and chords, a filter on each instrument that can pluck or swell, a room to play in, and instruments placed from left to right. Effects come from the side of the screen they happen on, and every world has small sounds of its own under the music.
 
 ## Saved progress
@@ -302,14 +304,31 @@ Kites come from `flock`, and boomerangs from Flingers. Every monster can be froz
 
 Bosses, for `boss(x,x0,x1,hp,kind)`. An arena is flat floor from `x0` to `x1`, at least 24 tiles of it, with a wall at each end that reaches the top of the level (Blorp can climb any wall that stops short) and nothing overhead for 10 tiles. With walls like that the way in is a pipe that drops the hero inside (a room of its own: see `warp` and `room`), or a gate in the wall open at floor level. The level has no flag; the fight starts when the hero is 6 tiles from `x0`.
 
-| Kind | Hit points | How it fights |
-| --- | --- | --- |
-| `windup` Major Windup | 9 | Marches at the hero stamping (with shockwaves once he is angry) and fires corks along the floor, which must be jumped. After every second volley his spring runs down and he topples onto his face: stomp him then |
-| `crumple` Crumple | 9 | Hovers out of reach spitting balls of paper, then swoops the length of the arena, low (jump him) and high (stay down) by turns. After the last swoop of a round he lands and lies unfolded: stomp him then |
-| `munch` Colonel Munch | 12 | Humps toward the hero, too spiky to touch anywhere along his length, spits balls of chewed leaf, then rears up and crashes down, sending a shockwave both ways. After the crash his head lies on the floor seeing stars: stomp it |
-| `brrr` Big Brrr | 12 | Lobs huge snowballs in high arcs, belly-slides the length of the arena (jump him), then beats the ice so that icicles fall where the sparkles show. After that he sits down out of breath: stomp him then |
-| `rex` Rex Rattle | 12 | Stamps after the hero (with shockwaves once he is angry), roars, then charges the wall with his head down, to be jumped. He hits it and falls to pieces: stomp the skull where it lies |
-| `magpie` Madam Magpie | 18 | Circles overhead dropping stolen trinkets, then dives in a long swoop that skims the floor and must be jumped; later she also darkens the arena, and later still brings down a row of crowns with gaps to stand in. After every swoop she lands to preen: stomp her then. When she falls, the stars come back |
+| Kind | Boss | World | Stomps |
+| --- | --- | --- | --- |
+| `grannySmash` | Granny Smash (from the third game) | 5 Caramel Orchard | 3 |
+| `inkwell` | Admiral Inkwell (new) | 10 Foghorn Point | 4 |
+| `bongo` | Big Bongo (second game) | 11 Jellybean Jungle | 3 |
+| `croak` | King Croak (third game) | 14 Firefly Fen | 4 |
+| `munch` | Colonel Munch (fourth game) | 15 Beanstalk Heights | 4 |
+| `boohoo` | Count Boohoo (second game) | 18 Spooky Hollow | 4 |
+| `rex` | Rex Rattle (fourth game) | 20 Midnight Museum | 4 |
+| `scorchalot` | Sir Scorchalot (new) | 25 Magma Mountain | 4 |
+| `windup` | Major Windup (fourth game) | 26 Toybox Tumble | 4 |
+| `crumple` | Crumple (fourth game) | 27 Papercraft Peaks | 4 |
+| `razzle` | Ringmaster Razzle (third game) | 30 Popcorn Park | 5 |
+| `crash` | Captain Crash (new) | 34 The Glitch Grid | 4 |
+| `wokbot` | Wokbot 3000 (third game) | 35 Neon Noodletown | 5 |
+| `brrr` | Big Brrr (fourth game) | 37 Glacier Glide | 5 |
+| `zappa` | Lord Zappa (second game) | 38 Cloud Nine | 5 |
+| `pulsar` | Professor Pulsar (new) | 40 Comet Citadel | 5 |
+| `grump` | King Grump (first game) | 41 Castle Crumble | 5 |
+| `grizzle` | Queen Grizzle (second game) | 42 Lunar Palace | 5 |
+| `baron` | Baron Blackout (third game) | 43 Blackout Bastion | 6 |
+| `magpie` | Madam Magpie (fourth game) | 44 The Glitter Roost | 6 |
+| `humdrum` | Emperor Humdrum (new, the last) | 45 The Colourless Keep | 7 |
+
+Hit points are three times the stomps. Every fight has the same grammar: a tell before each attack, something to jump or dodge, and then a second or two when the boss is open to a stomp. How each one fights is described in a comment above it in its world's file.
 
 A boss lives in the file of the world it guards, and is made with `defBoss(kind, name, line, K)`: its name for the boss bar, what the clear screen says once it is beaten, and what `defEnemy` takes (see below). The ones here are the examples to copy.
 
