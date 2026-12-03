@@ -8,7 +8,9 @@ The whole game is one HTML file. There are no image or sound files: every model 
 
 ## Play
 
-To run it from a copy of this repository, open `index.html` in a current version of Chrome, Safari, Firefox or Edge. Nothing needs installing. An internet connection is needed because three.js and the fonts load from CDNs.
+Play online at <https://glennbacon.github.io/arcade/blorp-and-friends-adventure/>.
+
+To run it from a copy of this repository, open `index.html` in a current version of Chrome, Safari, Firefox or Edge. Nothing needs installing. An internet connection is needed either way because three.js and the fonts load from CDNs.
 
 ## The story
 
